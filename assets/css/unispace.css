@@ -606,7 +606,7 @@ html[data-bs-theme] .sh-brand-title,
 html[data-bs-theme] .us-wordmark {
   color: var(--text);
   font-weight: 900;
-  letter-spacing: -1.4px;
+  letter-spacing: -0.2px;
   line-height: 1.05;
 }
 
@@ -634,6 +634,7 @@ html[data-bs-theme] .us-tagline {
 .us-lockup__text {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 3px;
   min-width: 0;
 }
