@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<!--
+  ⚠️ SECURITY & BACKEND HANDOFF NOTICE:
+  Access to this Admin Console is guided on the client for UX, but MUST BE
+  STRICTLY ENFORCED on the backend. The backend must verify that the session/JWT
+  belongs to an authorized admin (role === 'admin') for every request to /admin/* endpoints.
+-->
+<html lang="ar" dir="rtl" data-bs-theme="dark" data-theme="dark" data-sh-page="admin">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B3B3D" />
+  <meta name="description" content="لوحة تحكم الإدارة والإشراف — منصة UniSpace." />
+  <meta property="og:title" content="UniSpace | لوحة تحكم الأدمن" />
+  <meta property="og:description" content="إدارة توثيق الطلاب، البلاغات، والإعلانات الرسمية في UniSpace." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <title>UniSpace | لوحة تحكم الأدمن</title>
+
+  <link rel="stylesheet" href="assets/vendor/fonts/fonts.css" />
+  <link id="bootstrap-css" rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.rtl.min.css" />
+  <script src="assets/js/core/boot-guard.js"></script>
+  <script src="assets/js/config/env.js"></script>
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/splash.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/components/navbar.css" />
+  <link rel="stylesheet" href="assets/css/components/post-card.css" />
+  <link rel="stylesheet" href="assets/css/components/stories.css" />
+  <link rel="stylesheet" href="assets/css/components/messenger.css" />
+  <link rel="stylesheet" href="assets/css/unispace.css" />
+</head>
+<body>
+
+  <!-- UniSpace boot splash: static markup so it paints before any app JS runs -->
+  <div id="us-splash" class="us-splash" role="presentation" aria-hidden="true">
+    <div class="us-splash__wrap">
+      <div class="us-orb us-orb--a"></div>
+      <div class="us-orb us-orb--b"></div>
+      <div class="us-orb us-orb--c"></div>
+      <div class="us-splash__stage">
+        <div class="us-splash__hero">
+          <div class="us-splash__glow" id="us-splash-glow"></div>
+          <div class="us-splash__dust" id="us-splash-dust"></div>
+          <span class="us-splash__ring" id="us-splash-ring"></span>
+          <div class="us-splash__logoBox" id="us-splash-tile">
+            <svg id="us-splash-logo" class="us-splash__logo us-logo" viewBox="0 0 96 96" role="img" aria-label="UniSpace"><defs><linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4FBF5"/></linearGradient><linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFF2EA"/><stop offset="1" stop-color="#8FDCCB"/></linearGradient><linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8E3D6"/><stop offset="1" stop-color="#3E9E8E"/></linearGradient><linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786A"/><stop offset="1" stop-color="#0B3B3D"/></linearGradient><linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3D"/><stop offset="1" stop-color="#072B2C"/></linearGradient><linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A3436"/><stop offset="1" stop-color="#08302F"/></linearGradient></defs><path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/><polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/><polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/><circle cx="48" cy="37" r="4" fill="#18B9A6"/><path d="M48 37 L80 40" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><g class="us-tassel"><path d="M80 40 L80 66" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18B9A6"/></g></svg>
+          </div>
+        </div>
+        <div class="us-splash__word" id="us-splash-word"><span class="us-w">U</span><span class="us-w">n</span><span class="us-w">i</span><span class="us-g">S</span><span class="us-g">p</span><span class="us-g">a</span><span class="us-g">c</span><span class="us-g">e</span></div>
+        <div class="us-splash__tag" id="us-splash-tag">Your Campus, Connected</div>
+        <div class="us-splash__rule" id="us-splash-rule"></div>
+      </div>
+      <div class="us-splash__foot">UNIVERSITY SOCIAL &amp; STUDY PLATFORM</div>
+    </div>
+  </div>
+  <noscript>
+    <div class="alert alert-warning text-center m-3 rounded-3" role="alert">
+      <strong>تنبيه:</strong> يتطلب موقع UniSpace تفعيل JavaScript في المتصفح للعمل بشكل صحيح. (JavaScript is required to run UniSpace).
+    </div>
+  </noscript>
+  <!-- Unified Navbar Mount -->
+  <header id="sh-shared-navbar"></header>
+
+  <main class="container-xxl py-4">
+    <section id="view-admin">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+          <h4 class="fw-bold mb-1">
+            <i class="bi bi-shield-check text-primary me-2"></i>
+            <span data-i18n="adminTitle">لوحة تحكم إدارة UniSpace</span>
+          </h4>
+          <p class="text-body-secondary mb-0 small" data-i18n="adminSubtitle">
+            مراجعة طلبات الكارنيه الجامعي، معالجة بلاغات المحتوى، وإدارة الإعلانات الرسمية.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="index.html" class="btn btn-outline-primary">
+            <i class="bi bi-mortarboard-fill me-1"></i>
+            <span data-i18n="viewCampusAsAdmin">تصفح المنصة كطالب</span>
+          </a>
+          <button type="button" class="btn btn-primary" id="admin-jump-announcements-btn">
+            <i class="bi bi-megaphone-fill me-1"></i>
+            <span data-i18n="publishOfficialBtn">نشر إعلان رسمي جديد</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4" id="admin-kpi-row"></div>
+
+      <ul class="nav nav-pills mb-3 gap-2" id="adminTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active fw-semibold" id="admin-tab-verifications" data-bs-toggle="pill" data-bs-target="#admin-pane-verifications" type="button" role="tab">
+            <i class="bi bi-person-badge me-1"></i>
+            <span data-i18n="adminTabVerifs">مراجعة الكارنيهات</span>
+            <span class="badge rounded-pill text-bg-warning ms-1" id="admin-verif-badge">0</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-semibold" id="admin-tab-reports" data-bs-toggle="pill" data-bs-target="#admin-pane-reports" type="button" role="tab">
+            <i class="bi bi-flag-fill me-1"></i>
+            <span data-i18n="adminTabReports">إدارة البلاغات</span>
+            <span class="badge rounded-pill text-bg-danger ms-1" id="admin-reports-badge">0</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-semibold" id="admin-tab-announcements" data-bs-toggle="pill" data-bs-target="#admin-pane-announcements" type="button" role="tab">
+            <i class="bi bi-megaphone-fill me-1"></i>
+            <span data-i18n="adminTabAnnouncements">الإعلانات الرسمية</span>
+            <span class="badge rounded-pill text-bg-primary ms-1" id="admin-ann-badge">0</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link fw-semibold" id="admin-tab-users" data-bs-toggle="pill" data-bs-target="#admin-pane-users" type="button" role="tab">
+            <i class="bi bi-people-fill me-1"></i>
+            <span data-i18n="adminTabUsers">إدارة الحسابات</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Section 1: ID Verifications -->
+        <div class="tab-pane fade show active" id="admin-pane-verifications" role="tabpanel">
+          <div class="card sh-card">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th data-i18n="colStudent">الطالب</th>
+                      <th data-i18n="colUniversity">الجامعة والكلية</th>
+                      <th data-i18n="colSubmittedAt">تاريخ التقديم</th>
+                      <th data-i18n="colStatus">الحالة</th>
+                      <th class="text-end" data-i18n="colActions">الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-verifications-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Content Reports -->
+        <div class="tab-pane fade" id="admin-pane-reports" role="tabpanel">
+          <div class="card sh-card">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th data-i18n="colReporter">المُبلِّغ</th>
+                      <th data-i18n="colReportedPost">المحتوى المُبلَّغ عنه</th>
+                      <th data-i18n="colReason">سبب البلاغ</th>
+                      <th data-i18n="colStatus">الحالة</th>
+                      <th class="text-end" data-i18n="colActions">الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-reports-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Official Announcements -->
+        <div class="tab-pane fade" id="admin-pane-announcements" role="tabpanel">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-5">
+              <div class="card sh-card p-4">
+                <h6 class="fw-bold mb-3">
+                  <i class="bi bi-megaphone-fill text-primary me-2"></i>
+                  <span data-i18n="publishOfficialBtn">نشر إعلان رسمي جديد</span>
+                </h6>
+                <form id="admin-inline-announcement-form" novalidate>
+                  <div class="mb-3">
+                    <label for="inline-ann-title" class="form-label small fw-semibold" data-i18n="annTitleLabel">عنوان الإعلان</label>
+                    <input
+                      type="text"
+                      id="inline-ann-title"
+                      class="form-control"
+                      data-i18n-placeholder="annTitlePlaceholder"
+                      placeholder="مثال: جدول امتحانات منتصف الفصل الدراسي"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="inline-ann-dept" class="form-label small fw-semibold" data-i18n="annDeptLabel">الجهة المُعلِنة</label>
+                    <input
+                      type="text"
+                      id="inline-ann-dept"
+                      class="form-control"
+                      data-i18n-placeholder="annDeptPlaceholder"
+                      placeholder="مثال: إدارة شؤون الطلاب"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="inline-ann-body" class="form-label small fw-semibold" data-i18n="annBodyLabel">نص الإعلان</label>
+                    <textarea
+                      id="inline-ann-body"
+                      class="form-control"
+                      rows="4"
+                      data-i18n-placeholder="annBodyPlaceholder"
+                      placeholder="اكتب تفاصيل الإعلان الرسمي الذي سيظهر في الشريط الجانبي للطلاب..."
+                      required
+                    ></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                    <i class="bi bi-send-fill me-1"></i>
+                    <span data-i18n="publishAnnSubmitBtn">نشر وتثبيت في واجهة الطلاب</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="card sh-card">
+                <div class="card-header bg-transparent border-bottom py-3 d-flex justify-content-between align-items-center">
+                  <h6 class="mb-0 fw-bold" data-i18n="publishedAnnouncementsListTitle">الإعلانات الرسمية المنشورة حالياً</h6>
+                  <span class="badge text-bg-primary-soft" data-i18n="visibleToStudentsBadge">ظاهرة للطلاب</span>
+                </div>
+                <div class="card-body p-3 d-flex flex-column gap-3" id="admin-announcements-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Accounts -->
+        <div class="tab-pane fade" id="admin-pane-users" role="tabpanel">
+          <div class="card sh-card">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th data-i18n="colStudent">الطالب</th>
+                      <th data-i18n="colEmail">البريد الجامعي</th>
+                      <th data-i18n="colRole">الدور</th>
+                      <th data-i18n="colStatus">الحالة</th>
+                      <th class="text-end" data-i18n="colActions">الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-users-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Publish Official Announcement Modal -->
+  <div class="modal fade" id="announcementModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-megaphone-fill text-primary me-2"></i>
+            <span data-i18n="publishOfficialBtn">نشر إعلان رسمي جديد</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="admin-announcement-form" novalidate>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="ann-title-input" class="form-label fw-semibold" data-i18n="annTitleLabel">عنوان الإعلان</label>
+              <input type="text" id="ann-title-input" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="ann-dept-input" class="form-label fw-semibold" data-i18n="annDeptLabel">الجهة المُعلِنة</label>
+              <input type="text" id="ann-dept-input" class="form-control" required />
+            </div>
+            <div class="mb-0">
+              <label for="ann-body-input" class="form-label fw-semibold" data-i18n="annBodyLabel">نص الإعلان</label>
+              <textarea id="ann-body-input" class="form-control" rows="3" required></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="cancelBtn">إلغاء</button>
+            <button type="submit" class="btn btn-primary fw-semibold" data-i18n="publishPostBtn">نشر الإعلان</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inspect ID Card Modal -->
+  <div class="modal fade" id="idInspectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-person-vcard text-primary me-2"></i>
+            <span data-i18n="inspectIdTitle">فحص صورة الكارنيه الجامعي</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="id-inspect-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script defer src="assets/js/core/i18n.js"></script>
+  <script defer src="assets/js/core/http.js"></script>
+  <script defer src="assets/js/core/store.js"></script>
+  <script defer src="assets/js/core/ui-utils.js"></script>
+  <script defer src="assets/js/core/brand.js"></script>
+  <script defer src="assets/js/core/splash.js"></script>
+  <script defer src="assets/js/services/authService.js"></script>
+  <script defer src="assets/js/services/adminService.js"></script>
+  <script defer src="assets/js/modules/layout.js"></script>
+  <script defer src="assets/js/modules/navbar.js"></script>
+  <script defer src="assets/js/modules/authVerification.js"></script>
+  <script defer src="assets/js/modules/admin.js"></script>
+  <script defer src="assets/js/modules/themeLanguage.js"></script>
+  <script defer src="assets/js/modules/adminEvents.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark" data-theme="dark" data-sh-page="student">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B3B3D" />
+  <meta name="description" content="UniSpace — الشبكة الأكاديمية والاجتماعية الخاصة بطلاب الجامعات لتبادل الملخصات، المناقشات الدراسية، والتواصل الطلابي الآمن." />
+  <meta property="og:title" content="UniSpace | الشبكة الأكاديمية لطلاب الجامعات" />
+  <meta property="og:description" content="منصة طلابية موثقة لتبادل الملخصات الدراسية، الأسئلة الأكاديمية، والمجموعات الجامعية." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <title>UniSpace | الشبكة الأكاديمية لطلاب الجامعات</title>
+
+  <!-- Self-hosted fonts (Cairo for Arabic, Inter for English) -->
+  <link rel="stylesheet" href="assets/vendor/fonts/fonts.css" />
+  <!-- Bootstrap 5.3.3 CSS (local copy, swapped RTL/LTR at runtime) -->
+  <link id="bootstrap-css" rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.rtl.min.css" />
+  <script src="assets/js/core/boot-guard.js"></script>
+  <script src="assets/js/config/env.js"></script>
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+
+  <!-- Modular Design Tokens, Motion & Theme CSS -->
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/splash.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/components/navbar.css" />
+  <link rel="stylesheet" href="assets/css/components/post-card.css" />
+  <link rel="stylesheet" href="assets/css/components/stories.css" />
+  <link rel="stylesheet" href="assets/css/components/messenger.css" />
+  <link rel="stylesheet" href="assets/css/unispace.css" />
+</head>
+<body>
+
+  <!-- UniSpace boot splash: static markup so it paints before any app JS runs -->
+  <div id="us-splash" class="us-splash" role="presentation" aria-hidden="true">
+    <div class="us-splash__wrap">
+      <div class="us-orb us-orb--a"></div>
+      <div class="us-orb us-orb--b"></div>
+      <div class="us-orb us-orb--c"></div>
+      <div class="us-splash__stage">
+        <div class="us-splash__hero">
+          <div class="us-splash__glow" id="us-splash-glow"></div>
+          <div class="us-splash__dust" id="us-splash-dust"></div>
+          <span class="us-splash__ring" id="us-splash-ring"></span>
+          <div class="us-splash__logoBox" id="us-splash-tile">
+            <svg id="us-splash-logo" class="us-splash__logo us-logo" viewBox="0 0 96 96" role="img" aria-label="UniSpace"><defs><linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4FBF5"/></linearGradient><linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFF2EA"/><stop offset="1" stop-color="#8FDCCB"/></linearGradient><linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8E3D6"/><stop offset="1" stop-color="#3E9E8E"/></linearGradient><linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786A"/><stop offset="1" stop-color="#0B3B3D"/></linearGradient><linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3D"/><stop offset="1" stop-color="#072B2C"/></linearGradient><linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A3436"/><stop offset="1" stop-color="#08302F"/></linearGradient></defs><path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/><polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/><polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/><circle cx="48" cy="37" r="4" fill="#18B9A6"/><path d="M48 37 L80 40" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><g class="us-tassel"><path d="M80 40 L80 66" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18B9A6"/></g></svg>
+          </div>
+        </div>
+        <div class="us-splash__word" id="us-splash-word"><span class="us-w">U</span><span class="us-w">n</span><span class="us-w">i</span><span class="us-g">S</span><span class="us-g">p</span><span class="us-g">a</span><span class="us-g">c</span><span class="us-g">e</span></div>
+        <div class="us-splash__tag" id="us-splash-tag">Your Campus, Connected</div>
+        <div class="us-splash__rule" id="us-splash-rule"></div>
+      </div>
+      <div class="us-splash__foot">UNIVERSITY SOCIAL &amp; STUDY PLATFORM</div>
+    </div>
+  </div>
+  <noscript>
+    <div class="alert alert-warning text-center m-3 rounded-3" role="alert">
+      <strong>تنبيه:</strong> يتطلب موقع UniSpace تفعيل JavaScript في المتصفح للعمل بشكل صحيح. (JavaScript is required to run UniSpace).
+    </div>
+  </noscript>
+  <!-- Unified Shared Navbar Mount -->
+  <header id="sh-shared-navbar"></header>
+
+  <!-- =========================================================
+       MAIN VIEWPORT CONTAINER
+       ========================================================= -->
+  <main class="container-xxl py-4">
+    <!-- =======================================================
+         VIEW 1: STUDENT VIEW
+         ======================================================= -->
+    <section id="view-student" class="role-view">
+      <!-- Unified Student Navigation Bar (All Screens; Icons-only on Mobile) -->
+      <div class="mb-3" id="student-tabs-bar">
+        <div class="card sh-card p-1 sh-fb-tabs-card">
+          <div class="nav nav-pills nav-fill gap-1 sh-fb-tabs" id="mobile-student-tabs" role="tablist" aria-label="أقسام الموقع">
+            <button type="button" class="nav-link active py-2 px-2 small fw-semibold" role="tab" aria-selected="true" data-student-tab="feed" data-i18n-title="tabFeed" title="الرئيسية">
+              <i class="bi bi-house-door-fill fs-5"></i><span class="d-none d-sm-inline ms-1" data-i18n="tabFeed">الرئيسية</span>
+            </button>
+            <button type="button" class="nav-link py-2 px-2 small fw-semibold" role="tab" aria-selected="false" data-student-tab="groups" data-i18n-title="tabGroups" title="الجروبات">
+              <i class="bi bi-collection-fill fs-5"></i><span class="d-none d-sm-inline ms-1" data-i18n="tabGroups">الجروبات</span>
+            </button>
+            <button type="button" class="nav-link py-2 px-2 small fw-semibold" role="tab" aria-selected="false" data-student-tab="profile" data-i18n-title="tabProfile" title="الملف الشخصي">
+              <i class="bi bi-person-fill fs-5"></i><span class="d-none d-sm-inline ms-1" data-i18n="tabProfile">الملف الشخصي</span>
+            </button>
+            <button type="button" class="nav-link py-2 px-2 small fw-semibold position-relative" role="tab" aria-selected="false" data-student-tab="chat" data-i18n-title="tabChat" title="الشات">
+              <i class="bi bi-chat-dots-fill fs-5"></i><span class="d-none d-sm-inline ms-1" data-i18n="tabChat">الشات</span>
+              <span id="chat-tab-unread-badge" class="badge rounded-pill bg-danger ms-1 d-none" style="font-size:0.65rem;">0</span>
+            </button>
+            <button type="button" class="nav-link py-2 px-2 small fw-semibold" role="tab" aria-selected="false" data-student-tab="settings" data-i18n-title="tabSettings" title="الإعدادات">
+              <i class="bi bi-gear-fill fs-5"></i><span class="d-none d-sm-inline ms-1" data-i18n="tabSettings">الإعدادات</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 1A: NEWS FEED (3-Column Grid; Mobile shows Center only) -->
+      <div id="student-subview-feed" class="student-subview">
+        <div class="row g-4 align-items-start">
+          <!-- LEFT SIDEBAR (col-md-4 col-xl-3): Profile, Navigation & Groups -->
+          <aside class="col-md-4 col-xl-3 sh-sticky-col d-none d-md-block" id="feed-left-sidebar">
+            <!-- Mini Profile Card -->
+            <div class="card sh-card mb-3 overflow-hidden">
+              <div class="sh-profile-cover"></div>
+              <div class="card-body pt-0 text-center">
+                <div class="sh-avatar sh-avatar-lg bg-primary text-white fw-bold mx-auto sh-avatar-ring sh-clickable-author" id="sidebar-avatar" data-student-tab="profile">
+                  أع
+                </div>
+                <div class="mt-2 d-flex align-items-center justify-content-center gap-1">
+                  <button type="button" class="btn btn-link p-0 fw-bold text-body text-decoration-none" id="sidebar-user-name" data-student-tab="profile">
+                    أحمد علاء الدين
+                  </button>
+                  <i class="bi bi-patch-check-fill text-primary" data-i18n-title="verifiedStudent" title="طالب موثق"></i>
+                </div>
+                <p class="text-body-secondary small mb-2" id="sidebar-user-faculty">
+                  كلية الهندسة - جامعة القاهرة • الفرقة الثالثة
+                </p>
+                <p class="small text-body-secondary mb-3 px-2" id="sidebar-user-bio">
+                  طالب هندسة حاسبات، مهتم بتطوير الويب والذكاء الاصطناعي.
+                </p>
+
+                <div class="row g-2 border-top pt-3 text-center">
+                  <div class="col-4">
+                    <div class="fw-bold text-primary" id="stat-posts-count">4</div>
+                    <div class="x-small text-body-secondary" data-i18n="postsCountLabel">منشور</div>
+                  </div>
+                  <div class="col-4 border-start border-end">
+                    <div class="fw-bold text-primary" id="stat-friends-count">4</div>
+                    <div class="x-small text-body-secondary" data-i18n="friendsCountLabel">صديق</div>
+                  </div>
+                  <div class="col-4">
+                    <div class="fw-bold text-primary" id="stat-groups-count">3</div>
+                    <div class="x-small text-body-secondary" data-i18n="groupsCountLabel">مجموعة</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Navigation -->
+            <div class="card sh-card mb-3">
+              <div class="card-body p-2">
+                <div class="list-group list-group-flush sh-nav-list" id="left-nav-list">
+                  <button type="button" class="list-group-item list-group-item-action active d-flex align-items-center justify-content-between" data-feed-scope="all">
+                    <span><i class="bi bi-house-door-fill me-2"></i><span data-i18n="navFeed">آخر المنشورات</span></span>
+                    <span class="badge rounded-pill text-bg-primary-soft" id="nav-all-count">5</span>
+                  </button>
+                  <button type="button" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between" data-feed-scope="saved">
+                    <span><i class="bi bi-bookmark-star-fill me-2"></i><span data-i18n="navSaved">المحفوظات والملخصات</span></span>
+                    <span class="badge rounded-pill text-bg-secondary" id="nav-saved-count">1</span>
+                  </button>
+                  <button type="button" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between" data-feed-scope="mine">
+                    <span><i class="bi bi-person-lines-fill me-2"></i><span data-i18n="navMyPosts">منشوراتي</span></span>
+                  </button>
+                  <button type="button" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between" data-open-discover-people="1">
+                    <span><i class="bi bi-person-plus-fill me-2"></i><span data-i18n="peopleMayKnowTitle">أشخاص قد تعرفهم</span></span>
+                    <i class="bi bi-chevron-left x-small opacity-50"></i>
+                  </button>
+                  <button type="button" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between" data-student-tab="groups">
+                    <span><i class="bi bi-grid-fill me-2"></i><span data-i18n="browseGroupsBtn">تصفح كل الجروبات</span></span>
+                    <i class="bi bi-chevron-left x-small opacity-50"></i>
+                  </button>
+                  <button type="button" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between" data-student-tab="settings">
+                    <span><i class="bi bi-gear-fill me-2"></i><span data-i18n="tabSettings">الإعدادات</span></span>
+                    <i class="bi bi-chevron-left x-small opacity-50"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Academic Groups -->
+            <div class="card sh-card">
+              <div class="card-header bg-transparent border-bottom d-flex align-items-center justify-content-between py-3">
+                <h6 class="mb-0 fw-bold">
+                  <i class="bi bi-collection-fill text-primary me-1"></i>
+                  <span data-i18n="academicGroupsTitle">المجموعات الأكاديمية</span>
+                </h6>
+                <span class="badge text-bg-primary-soft" id="joined-groups-badge">3</span>
+              </div>
+              <div class="card-body p-2" id="groups-sidebar-list"></div>
+            </div>
+          </aside>
+
+          <!-- CENTER COLUMN (col-12 col-md-8 col-xl-6): Stories, Composer, Filters & News Feed -->
+          <div class="col-12 col-md-8 col-xl-6" id="feed-center-col">
+            <!-- Stories Horizontal Strip -->
+            <div id="stories-strip-card" class="card sh-card mb-3 p-3"></div>
+
+            <!-- Active Filter Banner -->
+            <div id="feed-context-banner" class="alert alert-primary d-none align-items-center justify-content-between py-2 px-3 mb-3">
+              <div class="small fw-semibold" id="feed-context-text"></div>
+              <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" id="reset-feed-filter-btn" data-i18n="showAllPosts">
+                عرض الكل
+              </button>
+            </div>
+
+            <!-- Post Composer Card (Facebook-Style Compact Bar) -->
+            <div class="card sh-card mb-3 sh-composer-card">
+              <div class="card-body p-3">
+                <div class="d-flex align-items-center gap-2 gap-sm-3">
+                  <div class="sh-avatar sh-avatar-md bg-primary text-white fw-bold flex-shrink-0" id="composer-avatar">
+                    أع
+                  </div>
+                  <div class="flex-grow-1 min-w-0">
+                    <textarea
+                      id="new-post-content"
+                      class="form-control sh-composer-input sh-fb-composer-input"
+                      rows="1"
+                      data-i18n-placeholder="composerPlaceholder"
+                      placeholder="بم تفكر؟"
+                    ></textarea>
+                  </div>
+                  <button
+                    type="button"
+                    id="publish-post-btn"
+                    class="btn btn-primary sh-composer-send-btn flex-shrink-0"
+                    data-icon-only="1"
+                    data-i18n-title="publishPostBtn"
+                    title="نشر المنشور"
+                    aria-label="نشر المنشور"
+                  >
+                    <i class="bi bi-send-fill"></i>
+                  </button>
+                </div>
+
+                <!-- Attachment Preview inside Composer -->
+                <div id="composer-attachment-preview" class="d-none mt-2 p-2 rounded-3 bg-body-tertiary border"></div>
+
+                <div class="d-flex align-items-center justify-content-between gap-2 pt-2 mt-2 border-top sh-composer-footer">
+                  <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                    <label for="new-post-media-input" class="btn btn-sm sh-composer-tool mb-0 fw-semibold text-nowrap" data-i18n-title="composerMediaBtn" title="صورة / فيديو">
+                      <i class="bi bi-images text-success"></i>
+                      <span class="d-none d-sm-inline ms-1" data-i18n="composerMediaBtn">صورة / فيديو</span>
+                    </label>
+                    <input type="file" id="new-post-media-input" class="d-none" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/ogg" />
+
+                    <label for="new-post-pdf-input" class="btn btn-sm sh-composer-tool mb-0 fw-semibold text-nowrap" data-i18n-title="composerPdfBtn" title="ملف PDF">
+                      <i class="bi bi-file-earmark-pdf-fill text-danger"></i>
+                      <span class="d-none d-sm-inline ms-1" data-i18n="composerPdfBtn">ملف PDF</span>
+                    </label>
+                    <input type="file" id="new-post-pdf-input" class="d-none" accept=".pdf,application/pdf" />
+
+                    <button
+                      type="button"
+                      id="composer-emoji-btn"
+                      class="btn btn-sm sh-composer-tool mb-0 fw-semibold text-nowrap"
+                      data-emoji-trigger="composer"
+                      data-i18n-title="emojiPickerTitle"
+                      title="إدراج إيموجي"
+                      aria-label="إدراج إيموجي"
+                    >
+                      <i class="bi bi-emoji-smile text-warning"></i>
+                    </button>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-1 gap-sm-2 justify-content-end min-w-0">
+                    <select id="new-post-type" class="form-select form-select-sm sh-composer-select" aria-label="Post Type">
+                      <option value="question" data-i18n="typeQuestion">سؤال أكاديمي</option>
+                      <option value="summary" data-i18n="typeSummary">ملخص محاضرة</option>
+                      <option value="academic" data-i18n="typeAcademic">نقاش دراسي</option>
+                      <option value="social" data-i18n="typeSocial">نشاط طلابي</option>
+                    </select>
+                    <select id="new-post-visibility" class="form-select form-select-sm sh-composer-select" aria-label="Visibility">
+                      <option value="public" data-i18n="visPublic">عام (الجامعة)</option>
+                      <option value="friends" data-i18n="visFriends">الأصدقاء فقط</option>
+                      <option value="group" data-i18n="visGroup">مجموعة محددة</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="composer-group-select-wrap" class="mt-2 d-none">
+                  <select id="new-post-group" class="form-select form-select-sm"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feed Category Filter Pills (Single Clean Row) -->
+            <div class="sh-filter-pills mb-3" id="feed-type-pills">
+              <button type="button" class="btn btn-sm sh-pill active" data-post-filter="all" data-i18n="filterAll">الكل</button>
+              <button type="button" class="btn btn-sm sh-pill" data-post-filter="summary" data-i18n="filterSummary">ملخصات</button>
+              <button type="button" class="btn btn-sm sh-pill" data-post-filter="question" data-i18n="filterQuestion">أسئلة</button>
+              <button type="button" class="btn btn-sm sh-pill" data-post-filter="academic" data-i18n="filterAcademic">نقاشات</button>
+              <button type="button" class="btn btn-sm sh-pill" data-post-filter="announcement" data-i18n="filterAnnouncement">إعلانات رسمية</button>
+            </div>
+
+            <!-- Posts Container -->
+            <div id="news-feed-container" class="d-flex flex-column gap-3"></div>
+          </div>
+
+          <!-- RIGHT SIDEBAR (col-xl-3): Official Announcements, Friend Requests & Active Friends -->
+          <aside class="col-xl-3 sh-sticky-col d-none d-xl-block" id="feed-right-sidebar">
+            <div class="card sh-card mb-3 border-primary-subtle">
+              <div class="card-header bg-transparent border-bottom d-flex align-items-center justify-content-between py-3">
+                <h6 class="mb-0 fw-bold text-primary">
+                  <i class="bi bi-megaphone-fill me-1"></i>
+                  <span data-i18n="officialAnnouncementsTitle">إعلانات رسمية</span>
+                </h6>
+                <span class="badge text-bg-danger" data-i18n="officialBadge">رسمي</span>
+              </div>
+              <div class="card-body p-3 d-flex flex-column gap-3" id="official-announcements-list"></div>
+            </div>
+
+            <div class="card sh-card mb-3">
+              <div class="card-header bg-transparent border-bottom d-flex align-items-center justify-content-between py-3">
+                <h6 class="mb-0 fw-bold">
+                  <i class="bi bi-person-plus-fill text-primary me-1"></i>
+                  <span data-i18n="friendRequestsTitle">طلبات الصداقة</span>
+                </h6>
+                <span class="badge rounded-pill text-bg-primary" id="friend-requests-count">2</span>
+              </div>
+              <div class="card-body p-3 d-flex flex-column gap-3" id="friend-requests-list"></div>
+            </div>
+
+            <!-- People You May Know Sidebar -->
+            <div class="card sh-card mb-3">
+              <div class="card-header bg-transparent border-bottom d-flex align-items-center justify-content-between py-3">
+                <h6 class="mb-0 fw-bold">
+                  <i class="bi bi-people-fill text-primary me-1"></i>
+                  <span data-i18n="peopleMayKnowTitle">أشخاص قد تعرفهم</span>
+                </h6>
+                <button type="button" class="btn btn-link btn-sm p-0 x-small text-decoration-none fw-semibold" data-open-discover-people="1" data-i18n="seeAllFriendsBtn">
+                  عرض الكل
+                </button>
+              </div>
+              <div class="card-body p-3 d-flex flex-column gap-3" id="people-may-know-sidebar-list"></div>
+            </div>
+
+            <div class="card sh-card">
+              <div class="card-header bg-transparent border-bottom d-flex align-items-center justify-content-between py-3">
+                <h6 class="mb-0 fw-bold">
+                  <i class="bi bi-people-fill text-success me-1"></i>
+                  <span data-i18n="onlineFriendsTitle">الأصدقاء المتصلون</span>
+                </h6>
+                <span class="small text-body-secondary" data-i18n="clickToChat">اضغط للمراسلة</span>
+              </div>
+              <div class="card-body p-2" id="online-friends-list"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 1B: UNIVERSITY GROUPS (Directory + Group Detail) -->
+      <div id="student-subview-groups" class="student-subview d-none">
+        <div id="groups-directory-container"></div>
+        <div id="group-detail-container" class="d-none"></div>
+      </div>
+
+      <!-- SUB-VIEW 1C: PROFILE & FRIENDS -->
+      <div id="student-subview-profile" class="student-subview d-none">
+        <div id="profile-page-container"></div>
+      </div>
+
+      <!-- SUB-VIEW 1D: 1-TO-1 SPLIT CHAT -->
+      <div id="student-subview-chat" class="student-subview d-none">
+        <div id="split-chat-container"></div>
+      </div>
+
+      <!-- SUB-VIEW 1E: SETTINGS & PREFERENCES -->
+      <div id="student-subview-settings" class="student-subview d-none">
+        <div id="settings-page-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       DESKTOP FLOATING MESSENGER DOCK (Facebook Style)
+       ========================================================= -->
+  <div id="floating-chat-dock" class="sh-floating-chat-dock d-none d-md-flex"></div>
+
+  <!-- =========================================================
+       MODALS
+       ========================================================= -->
+
+  <!-- 1. Report Post Modal -->
+  <div class="modal fade" id="reportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-flag-fill text-danger me-2"></i>
+            <span data-i18n="reportModalTitle">الإبلاغ عن منشور</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="report-form">
+          <div class="modal-body">
+            <input type="hidden" id="report-post-id" />
+            <div class="p-2 rounded bg-body-tertiary border mb-3 small text-body-secondary" id="report-post-preview"></div>
+            <div class="mb-3">
+              <label for="report-reason-select" class="form-label fw-semibold" data-i18n="reportReasonLabel">
+                سبب البلاغ
+              </label>
+              <select id="report-reason-select" class="form-select" required>
+                <option value="spam" data-i18n="reasonSpam">محتوى ترويجي أو سبام</option>
+                <option value="misleading" data-i18n="reasonMisleading">معلومات أكاديمية مضللة</option>
+                <option value="harassment" data-i18n="reasonHarassment">إساءة أو تنمر</option>
+                <option value="inappropriate" data-i18n="reasonInappropriate">محتوى غير لائق بالبيئة الجامعية</option>
+              </select>
+            </div>
+            <div class="mb-0">
+              <label for="report-details-input" class="form-label fw-semibold" data-i18n="reportDetailsLabel">
+                تفاصيل إضافية (اختياري)
+              </label>
+              <textarea
+                id="report-details-input"
+                class="form-control"
+                rows="3"
+                data-i18n-placeholder="reportDetailsPlaceholder"
+                placeholder="اكتب أي تفاصيل تساعد فريق الإشراف..."
+              ></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="cancelBtn">إلغاء</button>
+            <button type="submit" class="btn btn-danger fw-semibold">
+              <i class="bi bi-send me-1"></i>
+              <span data-i18n="submitReportBtn">إرسال البلاغ</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Edit Profile Modal -->
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-person-gear text-primary me-2"></i>
+            <span data-i18n="editProfile">تعديل الملف الشخصي</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="profile-edit-form" novalidate>
+          <div class="modal-body">
+            <!-- Cover & Avatar Live Preview -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold small" data-i18n="coverPhotoLabel">صورة الغلاف (Cover Photo)</label>
+              <div id="profile-cover-preview" class="sh-modal-cover-preview rounded-3 border position-relative overflow-hidden mb-2">
+                <div class="position-absolute bottom-0 end-0 m-2 d-flex gap-1">
+                  <label for="profile-cover-input" class="btn btn-light btn-sm py-0 px-2 x-small fw-semibold shadow-sm mb-0">
+                    <i class="bi bi-camera-fill me-1"></i><span data-i18n="changePhotoBtn">تغيير</span>
+                  </label>
+                  <button type="button" id="profile-cover-reset-btn" class="btn btn-dark btn-sm py-0 px-2 x-small bg-opacity-75" data-i18n-title="removePhotoTitle" title="إزالة الصورة">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+              </div>
+              <input type="file" id="profile-cover-input" class="d-none" accept="image/*" />
+
+              <div class="d-flex align-items-center gap-3 mt-3">
+                <div id="profile-avatar-preview" class="sh-avatar sh-avatar-md bg-primary text-white fw-bold border flex-shrink-0">
+                  أع
+                </div>
+                <div class="flex-grow-1">
+                  <label class="form-label fw-semibold small mb-1 d-block" data-i18n="profilePhotoLabel">صورة البروفايل (Profile Picture)</label>
+                  <div class="d-flex flex-wrap gap-2">
+                    <label for="profile-avatar-input" class="btn btn-outline-primary btn-sm py-0 px-2 x-small fw-semibold mb-0">
+                      <i class="bi bi-upload me-1"></i><span data-i18n="uploadAvatarBtn">رفع صورة</span>
+                    </label>
+                    <button type="button" id="profile-avatar-reset-btn" class="btn btn-outline-secondary btn-sm py-0 px-2 x-small" data-i18n="resetAvatarBtn">
+                      استعادة الافتراضي
+                    </button>
+                  </div>
+                  <input type="file" id="profile-avatar-input" class="d-none" accept="image/*" />
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="profile-name-input" class="form-label fw-semibold" data-i18n="fullNameLabel">الاسم الكامل</label>
+              <input type="text" id="profile-name-input" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="profile-faculty-input" class="form-label fw-semibold" data-i18n="facultyLabel">الكلية والفرقة</label>
+              <input type="text" id="profile-faculty-input" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="profile-bio-input" class="form-label fw-semibold" data-i18n="bioLabel">نبذة تعريفية (Bio)</label>
+              <textarea id="profile-bio-input" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="mb-0">
+              <label for="profile-birthdate-input" class="form-label fw-semibold" data-i18n="birthDateLabel">تاريخ الميلاد</label>
+              <input type="date" id="profile-birthdate-input" class="form-control" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="cancelBtn">إلغاء</button>
+            <button type="submit" class="btn btn-primary fw-semibold" data-i18n="saveChangesBtn">حفظ التغييرات</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Story Modal -->
+  <div class="modal fade" id="addStoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-plus-circle-fill text-primary me-2"></i>
+            <span data-i18n="addStoryTitle">إضافة ستوري جديدة</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="add-story-form" novalidate>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold" data-i18n="storyMediaLabel">صورة أو فيديو للستوري (اختياري)</label>
+              <input type="file" id="story-media-input" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/ogg" />
+              <div id="story-media-preview" class="mt-2 d-none text-center rounded-3 border p-2 bg-body-tertiary"></div>
+            </div>
+            <div id="story-video-caption-wrap" class="mb-3 d-none">
+              <label for="story-video-caption-input" class="form-label small fw-semibold" data-i18n="storyVideoCaptionLabel">
+                كابشن / تعليق للفيديو (اختياري)
+              </label>
+              <input
+                type="text"
+                id="story-video-caption-input"
+                class="form-control form-control-sm"
+                data-i18n-placeholder="storyVideoCaptionPlaceholder"
+                placeholder="اكتب وصفاً أو تعليقاً يظهر أثناء تشغيل الفيديو..."
+              />
+            </div>
+            <div class="mb-3">
+              <label for="story-caption-input" class="form-label small fw-semibold" data-i18n="storyCaptionLabel">نص الستوري / تعليق</label>
+              <textarea
+                id="story-caption-input"
+                class="form-control"
+                rows="3"
+                data-i18n-placeholder="storyCaptionPlaceholder"
+                placeholder="شارك لحظة من يومك الجامعي، ملخص سريع، أو تذكير محاضرة..."
+              ></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold" data-i18n="storyBgLabel">خلفية الستوري النصية</label>
+              <div class="d-flex gap-2" id="story-bg-picker">
+                <button type="button" class="btn sh-story-swatch active" aria-label="خلفية زمردية" data-story-bg="linear-gradient(135deg,#0e4f49,#17786a)" style="background:linear-gradient(135deg,#0e4f49,#17786a)"></button>
+                <button type="button" class="btn sh-story-swatch" aria-label="خلفية نعناعية" data-story-bg="linear-gradient(135deg,#0b3b3d,#18b9a6)" style="background:linear-gradient(135deg,#0b3b3d,#18b9a6)"></button>
+                <button type="button" class="btn sh-story-swatch" aria-label="خلفية نعناعية فاتحة" data-story-bg="linear-gradient(135deg,#072a2b,#2fd0bc)" style="background:linear-gradient(135deg,#072a2b,#2fd0bc)"></button>
+                <button type="button" class="btn sh-story-swatch" aria-label="خلفية بنفسجية" data-story-bg="linear-gradient(135deg,#5b21b6,#9d174d)" style="background:linear-gradient(135deg,#5b21b6,#9d174d)"></button>
+              </div>
+            </div>
+            <div class="p-2 px-3 rounded-3 border bg-body-tertiary">
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="story-allow-repost-check" checked />
+                <label class="form-check-label small fw-semibold" for="story-allow-repost-check" data-i18n="storyAllowRepostLabel">
+                  السماح بإعادة النشر (Allow Repost)
+                </label>
+                <div class="x-small text-body-secondary" data-i18n="storyAllowRepostHint">
+                  تمكين الأصدقاء من إعادة مشاركة هذه الحالة في يومياتهم مع الإشارة إليك.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="cancelBtn">إلغاء</button>
+            <button type="submit" class="btn btn-primary fw-semibold">
+              <i class="bi bi-send-fill me-1"></i>
+              <span data-i18n="publishStoryBtn">نشر الستوري</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Story Viewer Modal -->
+  <div class="modal fade" id="storyViewerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content sh-story-viewer-modal overflow-hidden">
+        <div id="story-viewer-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Messenger Study Call Modal (Audio / Video Simulation) -->
+  <div class="modal fade" id="callModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content overflow-hidden border-0 sh-call-modal-surface text-white text-center">
+        <div class="modal-body p-4" id="call-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Classmate Profile Preview Modal -->
+  <div class="modal fade" id="studentQuickProfileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content overflow-hidden">
+        <div id="student-quick-profile-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Share Post Modal -->
+  <div class="modal fade" id="sharePostModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-share-fill text-primary me-2"></i>
+            <span data-i18n="shareModalTitle">مشاركة المنشور</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="share-post-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================================================
+       A1: Mobile Bottom Navigation Bar (<576px only)
+       ========================================================= -->
+  <nav id="sh-bottom-nav" class="sh-bottom-nav d-flex d-sm-none" role="navigation" aria-label="التنقل السفلي">
+    <button type="button" class="sh-bottom-nav-item active" data-student-tab="feed" aria-current="page" data-i18n-aria-label="tabFeed">
+      <i class="bi bi-house-door-fill"></i>
+      <span data-i18n="tabFeed">الرئيسية</span>
+    </button>
+    <button type="button" class="sh-bottom-nav-item" data-student-tab="groups" data-i18n-aria-label="tabGroups">
+      <i class="bi bi-collection-fill"></i>
+      <span data-i18n="tabGroups">الجروبات</span>
+    </button>
+    <button type="button" class="sh-bottom-nav-item position-relative" data-student-tab="chat" data-i18n-aria-label="tabChat">
+      <i class="bi bi-chat-dots-fill"></i>
+      <span data-i18n="tabChat">الشات</span>
+      <span id="chat-bottom-badge" class="badge rounded-pill bg-danger position-absolute d-none" style="font-size:0.6rem; top:4px; right:calc(50% - 18px);">0</span>
+    </button>
+    <button type="button" class="sh-bottom-nav-item" data-student-tab="profile" data-i18n-aria-label="tabProfile">
+      <i class="bi bi-person-fill"></i>
+      <span data-i18n="tabProfile">الملف</span>
+    </button>
+    <button type="button" class="sh-bottom-nav-item" data-student-tab="settings" data-i18n-aria-label="tabSettings">
+      <i class="bi bi-gear-fill"></i>
+      <span data-i18n="tabSettings">الإعدادات</span>
+    </button>
+  </nav>
+
+  <!-- A1: Mobile Search Bottom Sheet (Offcanvas) -->
+  <div class="offcanvas offcanvas-bottom sh-search-sheet" tabindex="-1" id="mobileSearchSheet" aria-labelledby="mobileSearchSheetLabel" style="height:auto;max-height:80dvh;border-radius:1.25rem 1.25rem 0 0;">
+    <div class="offcanvas-header pb-2 border-bottom">
+      <h6 class="offcanvas-title fw-bold" id="mobileSearchSheetLabel">
+        <i class="bi bi-search text-primary me-2"></i>
+        <span data-i18n="searchLabel">بحث</span>
+      </h6>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="إغلاق"></button>
+    </div>
+    <div class="offcanvas-body pt-3">
+      <div class="input-group mb-3">
+        <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search text-body-secondary"></i></span>
+        <input type="search" class="form-control border-start-0 ps-0" id="mobile-search-input" data-i18n-placeholder="searchPlaceholder" placeholder="بحث..." autocomplete="off" aria-label="بحث">
+        <button class="btn btn-link text-body-secondary d-none px-2" id="mobile-search-clear" type="button" aria-label="مسح البحث">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div id="mobile-search-results" class="small text-body-secondary text-center py-3" data-i18n="searchHint">ابحث عن منشورات أو أشخاص أو مجموعات…</div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script defer src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+
+  <!-- Config, Core & Architecture -->
+  <script defer src="assets/js/core/i18n.js"></script>
+  <script defer src="assets/js/core/http.js"></script>
+  <script defer src="assets/js/core/store.js"></script>
+  <script defer src="assets/js/core/ui-utils.js"></script>
+  <script defer src="assets/js/core/brand.js"></script>
+  <script defer src="assets/js/core/splash.js"></script>
+
+  <!-- Domain API Services (REST + FormData + WebSocket Ready) -->
+  <script defer src="assets/js/services/authService.js"></script>
+  <script defer src="assets/js/services/feedService.js"></script>
+  <script defer src="assets/js/services/groupsService.js"></script>
+  <script defer src="assets/js/services/profileService.js"></script>
+  <script defer src="assets/js/services/chatService.js"></script>
+
+  <!-- Feature UI Modules -->
+  <script defer src="assets/js/modules/layout.js"></script>
+  <script defer src="assets/js/modules/navbar.js"></script>
+  <script defer src="assets/js/modules/stories.js"></script>
+  <script defer src="assets/js/modules/feed.js"></script>
+  <script defer src="assets/js/modules/groups.js"></script>
+  <script defer src="assets/js/modules/courses.js"></script>
+  <script defer src="assets/js/modules/examCalendar.js"></script>
+  <script defer src="assets/js/modules/profile.js"></script>
+  <script defer src="assets/js/modules/voiceRecorder.js"></script>
+  <script defer src="assets/js/modules/messenger.js"></script>
+  <script defer src="assets/js/modules/emojiPicker.js"></script>
+  <script defer src="assets/js/modules/settings.js"></script>
+  <script defer src="assets/js/modules/authVerification.js"></script>
+  <script defer src="assets/js/modules/themeLanguage.js"></script>
+  <script defer src="assets/js/modules/authEvents.js"></script>
+  <script defer src="assets/js/modules/feedEvents.js"></script>
+  <script defer src="assets/js/modules/chatEvents.js"></script>
+  <script defer src="assets/js/modules/profileSettingsEvents.js"></script>
+  <script defer src="assets/js/modules/search.js"></script>
+
+  <!-- Application Bootstrapper & Coordinator -->
+  <script defer src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+/* =========================================================
+   UniSpace Design Tokens
+   Green-glass system: deep teal + mint, glass surfaces, RTL/LTR ready.
+   Dark is the default mode; light is opt-in via data-bs-theme="light"
+   (and data-theme="light" for parity with the design brief).
+   ---------------------------------------------------------
+   Legacy --sh-* names are kept as aliases so every existing
+   component stylesheet picks up the new palette without a rewrite.
+   ========================================================= */
+
+:root {
+  /* ---------- brand ---------- */
+  --teal-900: #04191a;
+  --teal-800: #072a2b;
+  --teal-700: #0b3b3d;
+  --teal-600: #0e4f49;
+  --teal-500: #17786a;
+  --mint-600: #0f9c8c;
+  --mint-500: #18b9a6;
+  --mint-400: #2fd0bc;
+  --mint-300: #7fe3d2;
+  --mint-200: #cffaf2;
+  --page: #eff5f5;
+  --danger-500: #ff5d72;
+  --danger-ink: #2a0710;
+  --menu-bg: #0a2f30;
+  --overlay: #02100f;
+  --ink-on-light: #0b6f63;
+
+  /* ---------- semantic (dark, default) ---------- */
+  --bg: radial-gradient(130% 75% at 50% 6%, #12665e 0%, #0b3b3d 40%, #04191a 100%);
+  --surface: rgba(255, 255, 255, 0.115);
+  --surface-strong: rgba(255, 255, 255, 0.16);
+  --surface-border: rgba(255, 255, 255, 0.26);
+  --surface-hairline: rgba(255, 255, 255, 0.14);
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --text: #e8f6f2;
+  --text-muted: #8fc6bd;
+  --text-faint: #6e9a94;
+  --accent: var(--mint-500);
+  --accent-ink: var(--teal-900);
+  --link: var(--mint-400);
+
+  /* ---------- shape ---------- */
+  --r-card: 26px;
+  --r-control: 14px;
+  --r-pill: 999px;
+
+  /* ---------- elevation ---------- */
+  --shadow-glass:
+    0 26px 64px rgba(0, 0, 0, 0.42), 0 2px 0 rgba(255, 255, 255, 0.3) inset,
+    0 -18px 40px rgba(0, 0, 0, 0.18) inset;
+  --shadow-accent: 0 10px 24px rgba(24, 185, 166, 0.35);
+  --shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.28);
+
+  /* ---------- motion ---------- */
+  --ease-out: cubic-bezier(0.16, 0.84, 0.44, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+
+  /* ---------- legacy aliases (old palette retired) ---------- */
+  --sh-primary: var(--mint-500);
+  --sh-primary-hover: #0f9c8c;
+  --sh-primary-bright: var(--mint-400);
+  --sh-primary-light-accent: var(--mint-300);
+  --sh-primary-soft: rgba(24, 185, 166, 0.14);
+
+  --sh-accent: var(--mint-500);
+  --sh-accent-hover: #0f9c8c;
+  --sh-accent-bright: var(--mint-300);
+  --sh-accent-soft: rgba(24, 185, 166, 0.16);
+
+  --sh-gradient: linear-gradient(160deg, #0e4f49 0%, #0b3b3d 55%, #072a2b 100%);
+  --sh-crest-gradient: radial-gradient(120% 120% at 20% 0%, #17786a 0%, #0b3b3d 55%, #04191a 100%);
+  --sh-gold-gradient: linear-gradient(180deg, var(--mint-300) 0%, var(--mint-500) 45%, #0f9c8c 100%);
+
+  --sh-bg-light: var(--page);
+  --sh-surface-light: rgba(255, 255, 255, 0.52);
+  --sh-surface-elevated-light: rgba(255, 255, 255, 0.68);
+  --sh-border-light: rgba(11, 59, 61, 0.12);
+  --sh-ink-light: var(--teal-700);
+
+  --sh-bg-dark: var(--teal-900);
+  --sh-surface-dark: var(--surface);
+  --sh-surface-elevated-dark: var(--surface-strong);
+  --sh-border-dark: var(--surface-border);
+  --sh-ink-dark: var(--text);
+
+  --sh-ease-out: var(--ease-out);
+  --sh-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---------- bootstrap bridge (dark) ---------- */
+  --bs-body-bg: transparent;
+  --bs-body-color: var(--text);
+  --bs-emphasis-color: #f2fffb;
+  --bs-secondary-color: var(--text-muted);
+  --bs-tertiary-color: var(--text-faint);
+  --bs-border-color: var(--surface-border);
+  --bs-border-color-translucent: var(--surface-hairline);
+  --bs-secondary-bg: rgba(255, 255, 255, 0.08);
+  --bs-tertiary-bg: rgba(255, 255, 255, 0.07);
+  --bs-primary: var(--mint-500);
+  --bs-primary-rgb: 24, 185, 166;
+  --bs-link-color: var(--mint-400);
+  --bs-link-hover-color: var(--mint-300);
+  --bs-link-color-rgb: 24, 185, 166;
+  --bs-warning: var(--mint-300);
+  --bs-warning-rgb: 127, 227, 210;
+  --bs-card-bg: transparent;
+  --bs-card-border-color: var(--surface-border);
+  --bs-card-color: var(--text);
+  --bs-dropdown-bg: #0c3a3b;
+  --bs-dropdown-link-color: var(--text);
+  --bs-dropdown-link-hover-bg: rgba(24, 185, 166, 0.16);
+  --bs-dropdown-link-hover-color: #ffffff;
+  --bs-dropdown-border-color: var(--surface-border);
+  --bs-modal-bg: #0a2f30;
+  --bs-offcanvas-bg: #0a2f30;
+  --bs-nav-link-color: var(--text-muted);
+  --bs-nav-pills-link-active-bg: var(--mint-500);
+  --bs-nav-pills-link-active-color: var(--teal-900);
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--surface-hairline);
+  --bs-focus-ring-color: rgba(24, 185, 166, 0.22);
+}
+
+html[data-bs-theme="light"],
+html[data-theme="light"] {
+  --bg: radial-gradient(130% 75% at 50% 4%, #dcf0eb 0%, #f0f8f6 45%, #fbfdfc 100%);
+  --surface: rgba(255, 255, 255, 0.52);
+  --surface-strong: rgba(255, 255, 255, 0.62);
+  --surface-border: rgba(255, 255, 255, 0.95);
+  --surface-hairline: rgba(11, 59, 61, 0.12);
+  --input-bg: rgba(255, 255, 255, 0.75);
+  --text: #0b3b3d;
+  --text-muted: #4e7a74;
+  --text-faint: #7a9e98;
+  --accent: var(--mint-500);
+  --accent-ink: var(--teal-900);
+  --link: #0f8c7c;
+  --shadow-glass:
+    0 24px 60px rgba(11, 59, 61, 0.13), 0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 -16px 36px rgba(24, 185, 166, 0.07) inset;
+  --shadow-soft: 0 12px 30px rgba(11, 59, 61, 0.1);
+
+  --sh-primary-soft: rgba(24, 185, 166, 0.12);
+  --sh-accent-soft: rgba(24, 185, 166, 0.12);
+  --sh-surface-light: var(--surface);
+  --sh-surface-elevated-light: var(--surface-strong);
+  --sh-border-light: var(--surface-hairline);
+  --sh-ink-light: var(--text);
+
+  --bs-body-bg: transparent;
+  --bs-body-color: var(--text);
+  --bs-emphasis-color: #062b2c;
+  --bs-secondary-color: var(--text-muted);
+  --bs-tertiary-color: var(--text-faint);
+  --bs-border-color: var(--surface-hairline);
+  --bs-border-color-translucent: rgba(11, 59, 61, 0.1);
+  --bs-secondary-bg: rgba(255, 255, 255, 0.6);
+  --bs-tertiary-bg: rgba(255, 255, 255, 0.55);
+  --bs-primary: var(--mint-500);
+  --bs-primary-rgb: 24, 185, 166;
+  --bs-link-color: var(--link);
+  --bs-link-hover-color: #0b6f63;
+  --bs-link-color-rgb: 15, 140, 124;
+  --bs-card-bg: transparent;
+  --bs-card-border-color: var(--surface-border);
+  --bs-card-color: var(--text);
+  --bs-dropdown-bg: #ffffff;
+  --bs-dropdown-link-color: var(--text);
+  --bs-dropdown-link-hover-bg: rgba(24, 185, 166, 0.12);
+  --bs-dropdown-link-hover-color: var(--teal-700);
+  --bs-dropdown-border-color: var(--surface-hairline);
+  --bs-modal-bg: #fbfefe;
+  --bs-offcanvas-bg: #fbfefe;
+  --menu-bg: #ffffff;
+  --ink-on-light: #0b6f63;
+  --bs-nav-link-color: var(--text-muted);
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--surface-hairline);
+}
+
+/* Type: Cairo for Arabic, Inter for English (both already loaded) */
+html[dir="rtl"] {
+  --us-font: "Cairo", "IBM Plex Sans Arabic", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --us-tracking: 0;
+  --us-leading: 1.7;
+}
+
+html[dir="ltr"] {
+  --us-font: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --us-tracking: 0;
+  --us-leading: 1.5;
+}

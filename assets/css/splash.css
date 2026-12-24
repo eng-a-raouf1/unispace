@@ -1,0 +1,329 @@
+/* =========================================================
+   UniSpace boot splash — painted before any app JS runs.
+   Static markup lives in each page right after <body>, so it
+   covers the cold-load flash; splash.js drives the timeline.
+   ========================================================= */
+
+html.us-splash-lock,
+html.us-splash-lock body {
+  overflow: hidden !important;
+}
+
+.us-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  display: block;
+  overflow: hidden;
+  background: radial-gradient(130% 75% at 50% 6%, #12665e 0%, var(--teal-700) 40%, var(--teal-900) 100%);
+  color: var(--text);
+  opacity: 1;
+  transition: opacity 320ms var(--ease-out, cubic-bezier(0.16, 0.84, 0.44, 1));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-bs-theme="light"] .us-splash {
+  background: radial-gradient(130% 75% at 50% 4%, #e2f2ee 0%, #f5faf9 42%, #ffffff 100%);
+  color: var(--teal-700);
+}
+
+.us-splash.is-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.us-splash__wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.us-splash__wrap > .us-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(74px);
+}
+
+.us-splash__wrap > .us-orb--a {
+  width: 380px;
+  height: 380px;
+  inset-inline-start: -120px;
+  top: -110px;
+  background: var(--mint-500);
+  opacity: 0.62;
+}
+
+.us-splash__wrap > .us-orb--b {
+  width: 320px;
+  height: 320px;
+  inset-inline-end: -130px;
+  top: 150px;
+  background: var(--mint-500);
+  opacity: 0.34;
+}
+
+.us-splash__wrap > .us-orb--c {
+  width: 320px;
+  height: 320px;
+  inset-inline-start: 20px;
+  bottom: -150px;
+  background: var(--teal-600);
+  opacity: 0.6;
+}
+
+html[data-bs-theme="light"] .us-splash__wrap > .us-orb--a {
+  background: #7fdccb;
+  opacity: 0.5;
+}
+html[data-bs-theme="light"] .us-splash__wrap > .us-orb--b {
+  background: #a8e8dc;
+  opacity: 0.62;
+}
+html[data-bs-theme="light"] .us-splash__wrap > .us-orb--c {
+  background: #c2e4dd;
+  opacity: 0.55;
+}
+
+.us-splash__stage {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.us-splash__hero {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.us-splash__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 320px;
+  height: 320px;
+  margin: -160px 0 0 -160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(24, 185, 166, 0.55), rgba(24, 185, 166, 0.3) 45%, transparent 70%);
+  opacity: 0;
+}
+
+html[data-bs-theme="light"] .us-splash__glow {
+  background: radial-gradient(
+    circle,
+    rgba(24, 185, 166, 0.42),
+    rgba(24, 185, 166, 0.34) 45%,
+    transparent 70%
+  );
+}
+
+.us-splash__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 186px;
+  height: 186px;
+  margin: -93px 0 0 -93px;
+  border-radius: 50%;
+  padding: 1.5px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 56%,
+    rgba(255, 255, 255, 0.85) 70%,
+    var(--mint-500) 80%,
+    rgba(255, 255, 255, 0.4) 86%,
+    transparent 94%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-bs-theme="light"] .us-splash__ring {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 56%,
+    rgba(11, 59, 61, 0.55) 70%,
+    #0c8b7c 80%,
+    rgba(11, 59, 61, 0.28) 86%,
+    transparent 94%
+  );
+}
+
+.us-splash__dust {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.us-splash__dust i {
+  position: absolute;
+  display: block;
+  border-radius: 2px;
+  opacity: 0;
+}
+
+.us-splash__logoBox {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.us-splash__logo {
+  width: 118px;
+  height: 118px;
+  display: block;
+  overflow: visible;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 16px 30px rgba(2, 18, 18, 0.55));
+}
+
+html[data-bs-theme="light"] .us-splash__logo {
+  filter: drop-shadow(0 6px 14px rgba(11, 59, 61, 0.22));
+}
+
+/* Tassel in the splash is driven by splash.js so it starts at 880ms */
+.us-splash .us-tassel {
+  animation: none;
+}
+
+.us-splash__word {
+  margin-top: 34px;
+  position: relative;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -1.4px;
+  display: flex;
+  align-items: baseline;
+  direction: ltr;
+}
+
+.us-splash__word span {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.us-splash__word .us-w {
+  color: #ffffff;
+}
+
+html[data-bs-theme="light"] .us-splash__word .us-w {
+  color: var(--teal-700);
+}
+
+.us-splash__word .us-g {
+  background: linear-gradient(
+    100deg,
+    var(--mint-600) 0%,
+    var(--mint-500) 22%,
+    var(--mint-200) 44%,
+    var(--mint-500) 62%,
+    var(--mint-600) 100%
+  );
+  background-size: 420% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+html[data-bs-theme="light"] .us-splash__word .us-g {
+  background-image: linear-gradient(
+    100deg,
+    var(--teal-700) 0%,
+    #0f8c7c 26%,
+    var(--mint-500) 48%,
+    #0f8c7c 70%,
+    var(--teal-700) 100%
+  );
+}
+
+.us-splash__tag {
+  margin-top: 12px;
+  font-size: 11.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0;
+}
+
+html[data-bs-theme="light"] .us-splash__tag {
+  color: #4e7a74;
+}
+
+.us-splash__rule {
+  width: 46px;
+  height: 2px;
+  border-radius: 2px;
+  margin-top: 18px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--mint-500), transparent);
+  transform-origin: center;
+}
+
+.us-splash__foot {
+  position: absolute;
+  bottom: 26px;
+  inset-inline: 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2.2px;
+  color: var(--text-faint);
+  opacity: 0.85;
+}
+
+html[data-bs-theme="light"] .us-splash__foot {
+  color: #7a9e98;
+}
+
+/* Finished frame, used for reduced motion */
+.us-splash.is-static .us-splash__glow {
+  opacity: 0.35;
+  transform: scale(1.2);
+}
+.us-splash.is-static .us-splash__word span {
+  opacity: 1;
+  transform: none;
+}
+.us-splash.is-static .us-splash__tag {
+  opacity: 1;
+  transform: none;
+  letter-spacing: 3.2px;
+}
+.us-splash.is-static .us-splash__rule {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.us-splash.is-static .us-splash__logoBox {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .us-splash,
+  .us-splash * {
+    animation: none !important;
+    transition-duration: 200ms !important;
+  }
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="UniSpace">
+  <defs>
+    <linearGradient id="fT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FE3D2"/><stop offset="1" stop-color="#18B9A6"/></linearGradient>
+    <linearGradient id="fB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18B9A6"/><stop offset="1" stop-color="#0F9C8C"/></linearGradient>
+  </defs>
+  <path d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#fB)"/>
+  <polygon points="48,16 90,37 48,58 6,37" fill="url(#fT)"/>
+  <circle cx="48" cy="37" r="4" fill="#0B3B3D"/>
+  <path d="M48 37 L80 40" fill="none" stroke="#0B3B3D" stroke-width="3" stroke-linecap="round"/>
+  <g>
+    <path d="M80 40 L80 66" fill="none" stroke="#0B3B3D" stroke-width="3" stroke-linecap="round"/>
+    <path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#0B3B3D"/>
+  </g>
+</svg>
