@@ -254,7 +254,7 @@ window.StudentHub.Modules.Search = (() => {
                   : `data-search-nav-post="${f.id}"`;
               return `
               <button type="button" class="sh-search-item btn btn-link text-decoration-none text-start w-100 d-flex align-items-center gap-2 p-2 rounded-3" ${attr}>
-                <span class="sh-avatar sh-avatar-sm bg-danger-subtle text-danger fw-bold flex-shrink-0">
+                <span class="sh-avatar sh-avatar-sm sh-avatar-file fw-bold flex-shrink-0">
                   <i class="bi bi-file-earmark-pdf-fill"></i>
                 </span>
                 <span class="min-w-0 flex-grow-1">
@@ -308,6 +308,16 @@ window.StudentHub.Modules.Search = (() => {
 
     document.getElementById("global-search-input")?.addEventListener("focus", () => {
       if (s.searchQuery.trim()) renderUI(s.searchQuery);
+    });
+
+    // The navbar search is live on input, so Enter must not submit and reload.
+    // This used to be an inline onsubmit attribute, which a script-src 'self'
+    // Content-Security-Policy blocks.
+    document.addEventListener("submit", (e) => {
+      if (e.target && e.target.id === "sh-global-search-form") {
+        e.preventDefault();
+        renderUI(s.searchQuery);
+      }
     });
 
     document.addEventListener("keydown", (e) => {

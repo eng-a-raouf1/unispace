@@ -565,7 +565,7 @@ window.StudentHub.Modules.Profile = (() => {
                 tab === "requests" ? "active" : ""
               } fw-semibold" data-profile-subtab="requests">
                 <i class="bi bi-person-check-fill me-1"></i>${escapeHtml(t("profileTabRequests"))}
-                <span class="badge rounded-pill text-bg-danger ms-1">${reqs.length}</span>
+                <span class="badge rounded-pill sh-count ms-1">${reqs.length}</span>
               </button>
             </li>
             <li class="nav-item">

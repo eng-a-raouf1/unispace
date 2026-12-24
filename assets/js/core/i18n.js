@@ -133,6 +133,7 @@ window.StudentHub.I18n = {
     filterAnnouncement: "إعلانات رسمية",
     officialAnnouncementsTitle: "إعلانات رسمية",
     officialBadge: "رسمي",
+    postOptionsAria: "خيارات المنشور",
     friendRequestsTitle: "طلبات الصداقة",
     onlineFriendsTitle: "الأصدقاء المتصلون",
     clickToChat: "اضغط للمراسلة",
@@ -345,7 +346,7 @@ window.StudentHub.I18n = {
     verifRejectedTitle: "تم رفض طلب التحقق من الكارنيه",
     verifRejectedDesc:
       "يرجى إعادة رفع صورة واضحة للكارنيه الجامعي بحيث يظهر الاسم والكلية والعام الدراسي الحالي.",
-    verifRejectionReasonLabel: "سبب الرفض (rejection_reason):",
+    verifRejectionReasonLabel: "سبب الرفض:",
     verifRejectionSample:
       "الصورة غير واضحة عند منطقة الرقم الأكاديمي والسنة الدراسية، يرجى إعادة التصوير بإضاءة جيدة.",
     verifTimeline1: "إنشاء الحساب الجامعي",
@@ -709,6 +710,7 @@ window.StudentHub.I18n = {
     filterAnnouncement: "Announcements",
     officialAnnouncementsTitle: "Official Announcements",
     officialBadge: "Official",
+    postOptionsAria: "Post options",
     friendRequestsTitle: "Friend Requests",
     onlineFriendsTitle: "Online Classmates",
     clickToChat: "Click to chat",
@@ -921,7 +923,7 @@ window.StudentHub.I18n = {
     verifRejectedTitle: "ID verification request was rejected",
     verifRejectedDesc:
       "Please re-upload a clear photo of your university ID showing your full name, faculty, and current academic year.",
-    verifRejectionReasonLabel: "Rejection reason (rejection_reason):",
+    verifRejectionReasonLabel: "Rejection reason:",
     verifRejectionSample:
       "Student ID number and academic year are blurry. Please re-upload a well-lit photo.",
     verifTimeline1: "Create University Account",

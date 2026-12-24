@@ -80,7 +80,7 @@ window.StudentHub.Modules.Layout = (() => {
                   <i class="bi bi-bell-fill"></i>
                   <span
                     id="notif-badge"
-                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger sh-badge-dot"
+                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill sh-counter sh-badge-dot"
                   >0</span>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end sh-dropdown-menu p-0 shadow-lg" aria-labelledby="notificationsDropdownBtn">
@@ -150,7 +150,7 @@ window.StudentHub.Modules.Layout = (() => {
           <div class="collapse navbar-collapse order-3 order-lg-2 flex-lg-grow-1 justify-content-lg-between gap-2 gap-lg-3" id="navbarContent">
             ${
               page === "student"
-                ? `<form id="sh-global-search-form" class="position-relative flex-grow-1 mx-lg-auto my-2 my-lg-0 sh-search-form sh-verified-only" role="search" onsubmit="return false;">
+                ? `<form id="sh-global-search-form" class="position-relative flex-grow-1 mx-lg-auto my-2 my-lg-0 sh-search-form sh-verified-only" role="search">
                     <div class="input-group">
                       <span class="input-group-text bg-body-tertiary border-end-0">
                         <i class="bi bi-search text-body-secondary"></i>
@@ -293,7 +293,7 @@ window.StudentHub.Modules.Layout = (() => {
                   </li>
                   <li><hr class="dropdown-divider my-1" /></li>
                   <li>
-                    <button class="dropdown-item d-flex align-items-center gap-2 py-2 text-danger fw-semibold sh-mobile-close-trigger" type="button" id="logout-btn">
+                    <button class="dropdown-item d-flex align-items-center gap-2 py-2 fw-semibold sh-mobile-close-trigger" type="button" id="logout-btn">
                       <i class="bi bi-box-arrow-right"></i>
                       <span data-i18n="logoutBtn">${escapeHtml(t("logoutBtn"))}</span>
                     </button>

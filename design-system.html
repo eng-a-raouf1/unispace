@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B3B3D" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="UniSpace Design System — green-glass tokens, components and rules." />
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
   <title>UniSpace | Design System</title>
@@ -27,7 +29,7 @@
     }
     .ds-token-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
+      font-size: var(--fs-2xs);
       color: var(--text-faint);
       direction: ltr;
       unicode-bidi: isolate;
@@ -149,26 +151,86 @@
 
     <!-- 2. Typography -->
     <section class="card sh-card p-4 mb-4">
-      <h2 class="h5 fw-bold mb-3"><i class="bi bi-type text-primary me-2"></i>2. الخطوط (Cairo للعربية / Inter للإنجليزية)</h2>
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-shield-check text-primary me-2"></i>2. ألوان الحالة (Status Colours)</h2>
+      <p class="small text-body-secondary">
+        ثلاث حالات فقط، ولكل واحدة لون واحد في كل الصفحات: المعتمد نعناعي، قيد المراجعة كهرماني، المرفوض
+        عنابي غامق. الأحمر محجوز للمعنى التدميري ولا يأتي أبدًا من Bootstrap الافتراضي.
+      </p>
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-md-3">
+          <div class="ds-swatch" style="background:#18B9A6"></div>
+          <div class="small fw-semibold mt-2">success-500</div>
+          <div class="x-small text-body-secondary">#18B9A6 · معتمد / تم التوثيق</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="ds-swatch" style="background:#F0B64B"></div>
+          <div class="small fw-semibold mt-2">warning-400</div>
+          <div class="x-small text-body-secondary">#F0B64B · قيد المراجعة</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="ds-swatch" style="background:#C8445A"></div>
+          <div class="small fw-semibold mt-2">danger-500</div>
+          <div class="x-small text-body-secondary">#C8445A · مرفوض / حذف</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="ds-swatch" style="background:#F08A97"></div>
+          <div class="small fw-semibold mt-2">danger-400</div>
+          <div class="x-small text-body-secondary">#F08A97 · نص الخطر على الداكن</div>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <button type="button" class="btn btn-success btn-sm">قبول وتفعيل الحساب</button>
+        <button type="button" class="btn btn-danger btn-sm">رفض</button>
+        <span class="badge text-bg-success">تم التوثيق</span>
+        <span class="badge text-bg-warning">قيد المراجعة</span>
+        <span class="badge text-bg-danger">مرفوض</span>
+        <span class="badge sh-badge-official">رسمي</span>
+        <span class="badge rounded-pill sh-counter">3</span>
+        <span class="badge rounded-pill sh-count">2</span>
+      </div>
+      <p class="x-small text-body-secondary mt-3 mb-0">
+        العدادات (الجرس، الشات، التابات) معلومات لا أخطاء: <code>.sh-counter</code> نعناعي،
+        و<code>.sh-count</code> محايد لأعداد التابات. تسجيل الخروج إجراء عادي، لذا يستخدم زرًا محايدًا لا أحمر.
+      </p>
+    </section>
+
+    <section class="card sh-card p-4 mb-4">
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-type text-primary me-2"></i>3. الخطوط (Cairo للعربية / Inter للإنجليزية)</h2>
+      <p class="small text-body-secondary">
+        سبع خطوات فقط. أي مقاس في المشروع لازم يكون واحد منها، وممنوع
+        <code>font-size</code> مكتوب بالإيد جوه العنصر.
+      </p>
       <div class="row g-3">
         <div class="col-md-6">
-          <div class="ds-token-code mb-1">page title · 26px / 800</div>
-          <div class="fw-bold" style="font-size:26px;line-height:1.2">UniSpace — مساحة الجامعة</div>
-          <div class="ds-token-code mt-3 mb-1">card title · 22px / 800</div>
-          <div class="fw-bold" style="font-size:22px">كروت الزجاج الأخضر</div>
+          <div class="ds-token-code mb-1">--fs-2xl · 32 · أرقام البطل</div>
+          <div class="fw-bold" style="font-size:var(--fs-2xl);line-height:1.1">1244</div>
+          <div class="ds-token-code mt-3 mb-1">--fs-xl · 24 · عنوان صفحة</div>
+          <div class="fw-bold" style="font-size:var(--fs-xl);line-height:1.2">UniSpace — مساحة الجامعة</div>
+          <div class="ds-token-code mt-3 mb-1">--fs-lg · 18 · عنوان كارت</div>
+          <div class="fw-bold" style="font-size:var(--fs-lg)">كروت الزجاج الأخضر</div>
+          <div class="ds-token-code mt-3 mb-1">--fs-md · 16 · نص مميز</div>
+          <div style="font-size:var(--fs-md)">نص مميز داخل المحتوى.</div>
         </div>
         <div class="col-md-6">
-          <div class="ds-token-code mb-1">body · 14px / 1.5</div>
-          <p class="mb-2">نص عادي على سطح زجاجي، بتباين عالٍ في الوضعين. Body copy stays readable on glass in both modes.</p>
-          <div class="ds-token-code mb-1">label · 11px uppercase · .12em</div>
+          <div class="ds-token-code mb-1">--fs-sm · 15 · نص الواجهة الافتراضي</div>
+          <p class="mb-2" style="font-size:var(--fs-sm)">نص عادي على سطح زجاجي، بتباين عالٍ في الوضعين. Body copy stays readable on glass in both modes.</p>
+          <div class="ds-token-code mb-1">--fs-xs · 13 · نص ثانوي</div>
+          <div class="text-body-secondary" style="font-size:var(--fs-xs)">كلية الحاسبات · الفرقة الثالثة</div>
+          <div class="ds-token-code mt-3 mb-1">--fs-2xs · 12 · ميتا وعدادات</div>
+          <div class="text-body-secondary" style="font-size:var(--fs-2xs)">منذ 25 دقيقة · 2.4 MB</div>
+          <div class="ds-token-code mt-3 mb-1">label · 11 uppercase · .12em</div>
           <div class="form-label mb-0">Student email</div>
         </div>
       </div>
+      <p class="x-small text-body-secondary mt-3 mb-0">
+        التباين: النص الأساسي 7:1، والنص الثانوي <code>--text-muted</code> فوق 4.5:1 على أفتح سطح زجاجي في الوضعين.
+        <code>--text-faint</code> للعناصر المعطّلة والزخرفة فقط، مش لنص بيقول معلومة.
+      </p>
     </section>
 
     <!-- 3. Components -->
     <section class="card sh-card p-4 mb-4">
-      <h2 class="h5 fw-bold mb-3"><i class="bi bi-grid-3x3-gap-fill text-primary me-2"></i>3. المكونات (Components)</h2>
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-grid-3x3-gap-fill text-primary me-2"></i>4. المكونات (Components)</h2>
       <div class="row g-3">
         <div class="col-md-6">
           <div class="card sh-card p-3 ds-stack">
@@ -178,7 +240,8 @@
             <div class="d-flex gap-2">
               <span class="badge text-bg-primary">Mint</span>
               <span class="badge text-bg-warning">Pending</span>
-              <span class="badge text-bg-danger">3</span>
+              <span class="badge text-bg-danger">Rejected</span>
+              <span class="badge rounded-pill sh-counter">3</span>
             </div>
           </div>
         </div>
@@ -215,7 +278,47 @@
 
     <!-- 4. Spacing & radius -->
     <section class="card sh-card p-4">
-      <h2 class="h5 fw-bold mb-3"><i class="bi bi-rulers text-primary me-2"></i>4. المسافات والانحناءات (Spacing &amp; Radius)</h2>
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-rulers text-primary me-2"></i>5. المسافات والانحناءات (Spacing &amp; Radius)</h2>
+      <div class="row g-3 mb-4">
+        <div class="col-md-7">
+          <div class="ds-token-code mb-2">انحناءات (Radius) · أربع خطوات + تفاصيل 2-8px</div>
+          <div class="d-flex flex-wrap gap-3 align-items-end">
+            <div class="text-center">
+              <div style="width:76px;height:56px;background:rgba(24,185,166,.18);border:1px solid rgba(24,185,166,.45);border-radius:var(--r-card)"></div>
+              <div class="x-small text-body-secondary mt-1">--r-card 26</div>
+            </div>
+            <div class="text-center">
+              <div style="width:76px;height:56px;background:rgba(24,185,166,.18);border:1px solid rgba(24,185,166,.45);border-radius:var(--r-lg)"></div>
+              <div class="x-small text-body-secondary mt-1">--r-lg 18</div>
+            </div>
+            <div class="text-center">
+              <div style="width:76px;height:56px;background:rgba(24,185,166,.18);border:1px solid rgba(24,185,166,.45);border-radius:var(--r-control)"></div>
+              <div class="x-small text-body-secondary mt-1">--r-control 14</div>
+            </div>
+            <div class="text-center">
+              <div style="width:76px;height:56px;background:rgba(24,185,166,.18);border:1px solid rgba(24,185,166,.45);border-radius:var(--r-chip)"></div>
+              <div class="x-small text-body-secondary mt-1">--r-chip 10</div>
+            </div>
+            <div class="text-center">
+              <div style="width:76px;height:56px;background:rgba(24,185,166,.18);border:1px solid rgba(24,185,166,.45);border-radius:var(--r-pill)"></div>
+              <div class="x-small text-body-secondary mt-1">--r-pill</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-5">
+          <div class="ds-token-code mb-2">أيقونات على شبكة 4px</div>
+          <div class="d-flex align-items-center gap-4">
+            <div class="text-center"><i class="bi bi-bell sh-icon-16 text-body"></i><div class="x-small text-body-secondary mt-1">16</div></div>
+            <div class="text-center"><i class="bi bi-bell sh-icon-20 text-body"></i><div class="x-small text-body-secondary mt-1">20</div></div>
+            <div class="text-center"><i class="bi bi-bell sh-icon-24 text-body"></i><div class="x-small text-body-secondary mt-1">24</div></div>
+            <div class="text-center"><i class="bi bi-bell sh-icon-32 text-body"></i><div class="x-small text-body-secondary mt-1">32</div></div>
+          </div>
+          <p class="x-small text-body-secondary mt-2 mb-0">
+            الأيقونات في التنقل ممتلئة (fill)، وفي المحتوى خطية. المقاس من <code>.sh-icon-*</code>،
+            مش من <code>fs-*</code> بتاعة النصوص.
+          </p>
+        </div>
+      </div>
       <div class="row g-3 align-items-end">
         <div class="col-6 col-md-2">
           <div class="ds-spacing-bar" style="width:8px"></div>
@@ -258,35 +361,6 @@
   </main>
 
   <script defer src="assets/js/core/splash.js"></script>
-  <script>
-    (function () {
-      var html = document.documentElement;
-      var themeBtn = document.getElementById("ds-theme-toggle");
-      var themeIcon = document.getElementById("ds-theme-icon");
-      var langBtn = document.getElementById("ds-lang-toggle");
-
-      function paintIcon() {
-        var dark = html.getAttribute("data-bs-theme") !== "light";
-        themeIcon.className = dark ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
-      }
-
-      themeBtn.addEventListener("click", function () {
-        var next = html.getAttribute("data-bs-theme") === "light" ? "dark" : "light";
-        html.setAttribute("data-bs-theme", next);
-        html.setAttribute("data-theme", next);
-        try { localStorage.setItem("sh_theme", next); } catch (e) {}
-        paintIcon();
-      });
-
-      langBtn.addEventListener("click", function () {
-        var next = html.getAttribute("lang") === "ar" ? "en" : "ar";
-        html.setAttribute("lang", next);
-        html.setAttribute("dir", next === "ar" ? "rtl" : "ltr");
-        try { localStorage.setItem("sh_lang", next); } catch (e) {}
-      });
-
-      paintIcon();
-    })();
-  </script>
+  <script defer src="assets/js/core/ds-theme.js"></script>
 </body>
 </html>

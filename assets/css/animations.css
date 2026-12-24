@@ -145,8 +145,11 @@
 
 .sh-post-card {
   animation: shFadeSlideIn 0.28s var(--sh-ease-out) both;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 340px;
+  /* No content-visibility: auto here. It skips layout and paint for cards
+     outside the viewport, which turned every below-the-fold post into an
+     empty bordered box in full-page captures, in print, and for anything
+     reading the rendered text (innerText, some assistive tech paths). The
+     saving on a feed of a few cards is not worth a card that renders blank. */
 }
 
 .sh-post-card:nth-child(2) {

@@ -94,7 +94,7 @@ window.StudentHub.Modules.Stories = (() => {
     const c = comments[idx];
     const indexPill =
       comments.length > 1
-        ? `<span class="badge bg-white bg-opacity-25 text-white ms-2" style="font-size:0.65rem" dir="ltr">${idx + 1}/${
+        ? `<span class="badge bg-white bg-opacity-25 text-white ms-2" style="font-size:var(--fs-2xs)" dir="ltr">${idx + 1}/${
             comments.length
           }</span>`
         : "";

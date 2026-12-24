@@ -106,23 +106,15 @@ html[data-bs-theme="dark"] .btn-outline-primary {
   --bs-btn-hover-color: #ffffff;
 }
 
+/* Pending / review is amber, never the brand mint: approved, pending and
+   rejected have to be told apart at a glance. */
 .btn-warning,
 .text-bg-warning,
 .badge.bg-warning,
 .badge.text-bg-warning {
-  background-color: var(--sh-accent) !important;
-  border-color: var(--sh-accent) !important;
-  color: #04191a !important;
-  font-weight: 700 !important;
-}
-
-html[data-bs-theme="dark"] .btn-warning,
-html[data-bs-theme="dark"] .text-bg-warning,
-html[data-bs-theme="dark"] .badge.bg-warning,
-html[data-bs-theme="dark"] .badge.text-bg-warning {
-  background-color: var(--sh-accent-bright) !important;
-  border-color: var(--sh-accent-bright) !important;
-  color: #04191a !important;
+  background-color: var(--warning-400) !important;
+  border-color: var(--warning-400) !important;
+  color: var(--warning-ink) !important;
   font-weight: 700 !important;
 }
 
@@ -277,7 +269,7 @@ html[data-bs-theme="dark"] .text-bg-amber-soft {
 
 /* Settings Preference Choice Cards */
 .sh-setting-choice {
-  border-radius: 0.85rem;
+  border-radius: 14px;
   border: 1.5px solid var(--bs-border-color);
   background-color: var(--bs-tertiary-bg);
   color: var(--bs-body-color);
@@ -305,7 +297,7 @@ html[data-bs-theme="dark"] .sh-setting-choice.active {
 
 /* Cards & Sticky Sidebars */
 .sh-card {
-  border-radius: 0.95rem;
+  border-radius: 14px;
   transition:
     box-shadow 0.22s ease,
     border-color 0.22s ease;
@@ -337,7 +329,7 @@ html[data-bs-theme="dark"] .sh-card {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.65rem;
+  font-size: 1.5rem;
   background-color: var(--sh-primary-soft);
   color: var(--sh-primary);
   border: 1px solid rgba(24, 185, 166, 0.35);
@@ -380,25 +372,25 @@ html[data-bs-theme="dark"] .sh-empty-icon {
 .sh-avatar-xs {
   width: 22px;
   height: 22px;
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
 }
 
 .sh-avatar-sm {
   width: 34px;
   height: 34px;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
 }
 
 .sh-avatar-md {
   width: 44px;
   height: 44px;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
 }
 
 .sh-avatar-lg {
   width: 68px;
   height: 68px;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   margin-top: -34px;
 }
 
@@ -424,10 +416,10 @@ html[data-bs-theme="dark"] .sh-empty-icon {
 /* Left Nav List */
 .sh-nav-list .list-group-item {
   border: 0;
-  border-radius: 0.65rem;
+  border-radius: 10px;
   margin-bottom: 2px;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   background: transparent;
 }
 
@@ -453,12 +445,12 @@ html[data-bs-theme="dark"] .sh-nav-list .list-group-item.active {
 .sh-dropdown-menu {
   width: 340px;
   max-width: calc(100vw - 24px);
-  border-radius: 0.85rem;
+  border-radius: 14px;
 }
 
 .sh-navbar-toggler {
   color: var(--sh-primary);
-  border-radius: 0.65rem;
+  border-radius: 10px;
 }
 
 html[data-bs-theme="dark"] .sh-navbar-toggler {
@@ -602,11 +594,11 @@ html.sh-guard-pending body {
 }
 
 .x-small {
-  font-size: 0.76rem;
+  font-size: var(--fs-2xs);
 }
 
 .sh-group-item {
-  border-radius: 0.65rem;
+  border-radius: 10px;
   transition: background-color 0.15s ease;
 }
 
@@ -654,7 +646,7 @@ html[data-bs-theme="dark"] .table-light {
 .sh-profile-hero-avatar {
   width: 108px;
   height: 108px;
-  font-size: 2.15rem;
+  font-size: 2rem;
   margin-top: -54px;
   border: 4px solid var(--bs-body-bg);
   position: relative;

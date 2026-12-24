@@ -301,7 +301,7 @@ window.StudentHub.Modules.Admin = (() => {
             <div class="p-3 rounded-3 border bg-body-tertiary d-flex justify-content-between align-items-start gap-3">
               <div>
                 <div class="d-flex align-items-center gap-2 mb-1">
-                  <span class="badge text-bg-danger">${escapeHtml(t("officialBadge"))}</span>
+                  <span class="badge sh-badge-official">${escapeHtml(t("officialBadge"))}</span>
                   <span class="x-small fw-bold text-primary">${escapeHtml(loc(ann.dept))}</span>
                   <span class="x-small text-body-secondary">• ${escapeHtml(loc(ann.date))}</span>
                 </div>

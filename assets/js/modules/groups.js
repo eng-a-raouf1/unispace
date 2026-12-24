@@ -129,7 +129,7 @@ window.StudentHub.Modules.Groups = (() => {
             ? `
           <div class="card sh-card">
             <div class="card-header bg-transparent d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
-              <h6 class="mb-0 fw-bold"><i class="bi bi-file-earmark-pdf-fill text-danger me-2"></i>${escapeHtml(
+              <h6 class="mb-0 fw-bold"><i class="bi bi-file-earmark-pdf-fill sh-file-ico me-2"></i>${escapeHtml(
                 t("groupFilesTab")
               )}</h6>
               <form id="group-pdf-upload-form" class="d-flex flex-wrap align-items-center gap-2 w-100 w-md-auto" novalidate>
@@ -148,7 +148,7 @@ window.StudentHub.Modules.Groups = (() => {
                           (pdf) => `
                         <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 py-3 sh-attach-card">
                           <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
-                            <span class="sh-avatar sh-avatar-md bg-danger-subtle text-danger rounded-3 flex-shrink-0">
+                            <span class="sh-avatar sh-avatar-md sh-avatar-file rounded-3 flex-shrink-0">
                               <i class="bi bi-file-earmark-pdf-fill fs-4"></i>
                             </span>
                             <div class="min-w-0 flex-grow-1">

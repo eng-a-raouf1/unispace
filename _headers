@@ -1,0 +1,14 @@
+# UniSpace — response headers for hosts that support them.
+#
+# Netlify and Cloudflare Pages read this file as-is. GitHub Pages ignores it,
+# which is why every page also carries the same policy in a <meta> tag; the
+# meta copy cannot set frame-ancestors, so on GitHub Pages clickjacking
+# protection has to come from the host or a proxy in front of it.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=(self)
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin

@@ -47,7 +47,7 @@ window.StudentHub.Modules.Feed = (() => {
       question: { cls: "text-bg-warning", label: t("typeQuestion"), icon: "bi-question-circle-fill" },
       academic: { cls: "text-bg-primary-soft", label: t("typeAcademic"), icon: "bi-mortarboard-fill" },
       social: { cls: "text-bg-info", label: t("typeSocial"), icon: "bi-calendar-event-fill" },
-      announcement: { cls: "text-bg-danger", label: t("typeAnnouncement"), icon: "bi-megaphone-fill" }
+      announcement: { cls: "sh-badge-official", label: t("typeAnnouncement"), icon: "bi-megaphone-fill" }
     };
     return map[type] || map.academic;
   }
@@ -116,7 +116,7 @@ window.StudentHub.Modules.Feed = (() => {
     const attachHtml = post.attachment
       ? `<div class="p-2 px-3 rounded-3 bg-body-tertiary border d-flex align-items-center justify-content-between gap-2 mb-3 sh-attach-card">
            <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
-             <i class="bi bi-file-earmark-pdf-fill text-danger fs-4 flex-shrink-0"></i>
+             <i class="bi bi-file-earmark-pdf-fill sh-file-ico fs-4 flex-shrink-0"></i>
              <div class="min-w-0 flex-grow-1">
                <div class="small fw-semibold sh-break-filename">${escapeHtml(post.attachment.name)}</div>
                <div class="x-small text-body-secondary">${escapeHtml(post.attachment.size)}</div>
@@ -129,7 +129,7 @@ window.StudentHub.Modules.Feed = (() => {
     const authorAttr = post.user_id !== 1 ? `data-view-peer-profile="${post.user_id}"` : "";
 
     return `
-      <article class="card sh-card sh-post-card ${post.isOfficial ? "border-danger-subtle" : ""}" data-post-id="${
+      <article class="card sh-card sh-post-card ${post.isOfficial ? "sh-post-official" : ""}" data-post-id="${
         post.post_id
       }">
         <div class="card-body">
@@ -177,8 +177,10 @@ window.StudentHub.Modules.Feed = (() => {
                   : ""
               }
               <div class="dropdown">
-                <button class="btn btn-sm btn-link text-body-secondary p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                  <i class="bi bi-three-dots"></i>
+                <button class="btn btn-sm btn-link text-body-secondary p-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="${escapeHtml(
+                  t("postOptionsAria")
+                )}" title="${escapeHtml(t("postOptionsAria"))}">
+                  <i class="bi bi-three-dots sh-icon-20"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
                   <li>
@@ -631,7 +633,7 @@ window.StudentHub.Modules.Feed = (() => {
                     ${escapeHtml(loc(p.initials))}
                   </span>
                   <div class="x-small fw-bold text-truncate">${escapeHtml(loc(p.full_name))}</div>
-                  <div class="text-body-secondary text-truncate" style="font-size:0.68rem">${escapeHtml(
+                  <div class="text-body-secondary text-truncate" style="font-size:var(--fs-2xs)">${escapeHtml(
                     mutualStr || loc(p.faculty)
                   )}</div>
                 </div>
@@ -732,7 +734,7 @@ window.StudentHub.Modules.Feed = (() => {
                       ${escapeHtml(loc(p.initials))}
                     </span>
                     <div class="x-small fw-bold text-truncate">${escapeHtml(loc(p.full_name))}</div>
-                    <div class="text-body-secondary text-truncate" style="font-size:0.68rem">${escapeHtml(
+                    <div class="text-body-secondary text-truncate" style="font-size:var(--fs-2xs)">${escapeHtml(
                       mutualStr || loc(p.faculty)
                     )}</div>
                   </div>
@@ -870,7 +872,7 @@ window.StudentHub.Modules.Feed = (() => {
         ? `<img src="${escapeHtml(safeUrl)}" class="rounded-2" style="max-height:110px;max-width:160px;object-fit:cover" loading="lazy" alt="preview" />`
         : att.type === "video" && safeUrl
           ? `<video src="${escapeHtml(safeUrl)}" class="rounded-2 bg-dark" style="max-height:110px;max-width:180px" muted controls></video>`
-          : `<i class="bi bi-file-earmark-pdf-fill text-danger fs-3 flex-shrink-0"></i>`;
+          : `<i class="bi bi-file-earmark-pdf-fill sh-file-ico fs-3 flex-shrink-0"></i>`;
 
     box.innerHTML = `
       <div class="d-flex align-items-center justify-content-between gap-2 sh-attach-card">

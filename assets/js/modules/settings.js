@@ -487,12 +487,12 @@ window.StudentHub.Modules.Settings = (() => {
       <div class="card sh-card p-4 border-danger-subtle">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
           <div>
-            <h6 class="fw-bold mb-1 text-danger"><i class="bi bi-box-arrow-right me-1"></i>${escapeHtml(
+            <h6 class="fw-bold mb-1"><i class="bi bi-box-arrow-right me-1"></i>${escapeHtml(
               t("sessionControlTitle")
             )}</h6>
             <div class="x-small text-body-secondary">${escapeHtml(t("sessionControlHint"))}</div>
           </div>
-          <button type="button" class="btn btn-outline-danger btn-sm fw-semibold" data-settings-logout="1">
+          <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold" data-settings-logout="1">
             <i class="bi bi-box-arrow-right me-1"></i>${escapeHtml(t("logoutBtn"))}
           </button>
         </div>

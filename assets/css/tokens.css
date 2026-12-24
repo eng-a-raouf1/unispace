@@ -21,8 +21,43 @@
   --mint-300: #7fe3d2;
   --mint-200: #cffaf2;
   --page: #eff5f5;
-  --danger-500: #ff5d72;
-  --danger-ink: #2a0710;
+
+  /* ---------- status scale (derived from the brand, not Bootstrap) ----------
+     Three states have to be told apart at a glance, so each gets one hue:
+       approved / active  -> brand mint
+       pending / review   -> amber
+       rejected / danger  -> deep garnet
+     Red is reserved for destructive meaning and is never the default
+     Bootstrap #dc3545 or a neon pink. Contrast checked against the glass
+     card surface (#12443f composite) and the light page (#eff5f5):
+       danger-400 on dark 4.57:1, danger-600 on light 6.18:1,
+       white on danger-500 4.74:1, success-ink on mint 7.36:1,
+       warning-ink on amber 9.06:1. */
+  --success-500: var(--mint-500);
+  --success-600: var(--mint-600);
+  --success-ink: #04191a;
+
+  --warning-400: #f0b64b;
+  --warning-500: #e0a234;
+  --warning-ink: #2b1c02;
+  --warning-soft: rgba(240, 182, 75, 0.16);
+  --warning-border: rgba(240, 182, 75, 0.45);
+
+  --danger-400: #f08a97;
+  /* text on dark surfaces; #f08a97 only reaches 2.9:1 on the brightest
+     glass, so anything that is a label or a sentence uses this instead. */
+  --danger-text: #ffc9d0;
+  --danger-500: #c8445a;
+  --danger-600: #a33144;
+  --danger-ink: #ffffff;
+  --danger-soft: rgba(200, 68, 90, 0.14);
+  --danger-border: rgba(240, 138, 151, 0.42);
+
+  /* counters and quiet counts are informational, never alarming */
+  --count-bg: var(--mint-500);
+  --count-ink: #04191a;
+  --count-neutral-bg: rgba(255, 255, 255, 0.16);
+  --count-neutral-ink: var(--text);
   --menu-bg: #0a2f30;
   --overlay: #02100f;
   --ink-on-light: #0b6f63;
@@ -35,11 +70,35 @@
   --surface-hairline: rgba(255, 255, 255, 0.14);
   --input-bg: rgba(255, 255, 255, 0.06);
   --text: #e8f6f2;
-  --text-muted: #8fc6bd;
-  --text-faint: #6e9a94;
+  --text-muted: #b4ddd6;
+  --text-faint: #8fb5af;
   --accent: var(--mint-500);
   --accent-ink: var(--teal-900);
   --link: var(--mint-400);
+
+  /* ---------- type scale ----------
+     Six steps, one purpose each. Everything in the CSS resolves to one of
+     these, so a component can no longer invent 0.76rem and sit 0.16px away
+     from the thing next to it. */
+  --fs-2xs: 0.75rem; /* 12 - meta, timestamps, counters */
+  --fs-xs: 0.8125rem; /* 13 - secondary body, captions */
+  --fs-sm: 0.9375rem; /* 15 - default UI body */
+  --fs-md: 1rem; /* 16 - emphasised body */
+  --fs-lg: 1.125rem; /* 18 - card and section titles */
+  --fs-xl: 1.5rem; /* 24 - page titles */
+  --fs-2xl: 2rem; /* 32 - hero numerals */
+
+  /* ---------- icon scale (4px grid) ---------- */
+  --icon-16: 16px;
+  --icon-20: 20px;
+  --icon-24: 24px;
+  --icon-32: 32px;
+
+  /* ---------- radius scale ----------
+     Five steps. 2-8px stays for hairline details (progress bars, chips
+     inside chips); anything larger uses a step. */
+  --r-lg: 18px;
+  --r-chip: 10px;
 
   /* ---------- shape ---------- */
   --r-card: 26px;
@@ -104,8 +163,12 @@
   --bs-link-color: var(--mint-400);
   --bs-link-hover-color: var(--mint-300);
   --bs-link-color-rgb: 24, 185, 166;
-  --bs-warning: var(--mint-300);
-  --bs-warning-rgb: 127, 227, 210;
+  --bs-warning: var(--warning-400);
+  --bs-warning-rgb: 240, 182, 75;
+  --bs-success: var(--success-500);
+  --bs-success-rgb: 24, 185, 166;
+  --bs-danger: var(--danger-500);
+  --bs-danger-rgb: 200, 68, 90;
   --bs-card-bg: transparent;
   --bs-card-border-color: var(--surface-border);
   --bs-card-color: var(--text);
@@ -134,8 +197,8 @@ html[data-theme="light"] {
   --surface-hairline: rgba(11, 59, 61, 0.12);
   --input-bg: rgba(255, 255, 255, 0.75);
   --text: #0b3b3d;
-  --text-muted: #4e7a74;
-  --text-faint: #7a9e98;
+  --text-muted: #446f69;
+  --text-faint: #6f938d;
   --accent: var(--mint-500);
   --accent-ink: var(--teal-900);
   --link: #0f8c7c;
@@ -177,6 +240,13 @@ html[data-theme="light"] {
   --bs-offcanvas-bg: #fbfefe;
   --menu-bg: #ffffff;
   --ink-on-light: #0b6f63;
+  --danger-400: var(--danger-600);
+  --danger-text: var(--danger-600);
+  --danger-border: rgba(163, 49, 68, 0.38);
+  --count-bg: var(--mint-500);
+  --count-ink: #04191a;
+  --count-neutral-bg: rgba(11, 59, 61, 0.1);
+  --count-neutral-ink: var(--teal-700);
   --bs-nav-link-color: var(--text-muted);
   --bs-table-color: var(--text);
   --bs-table-border-color: var(--surface-hairline);

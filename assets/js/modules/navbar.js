@@ -76,7 +76,7 @@ window.StudentHub.Modules.Navbar = (() => {
 
     const iconMap = {
       comment: "bi-chat-left-text-fill text-primary",
-      like: "bi-heart-fill text-danger",
+      like: "bi-heart-fill text-primary",
       official: "bi-megaphone-fill text-warning"
     };
 
@@ -148,7 +148,7 @@ window.StudentHub.Modules.Navbar = (() => {
               <span class="fw-semibold small text-truncate">${escapeHtml(loc(f.name))}</span>
               ${
                 unread
-                  ? `<span class="badge rounded-pill bg-primary" style="font-size:0.65rem">${unread}</span>`
+                  ? `<span class="badge rounded-pill bg-primary" style="font-size:var(--fs-2xs)">${unread}</span>`
                   : `<span class="x-small text-body-secondary">${lastMsg ? escapeHtml(loc(lastMsg.time)) : ""}</span>`
               }
             </div>

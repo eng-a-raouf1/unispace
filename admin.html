@@ -10,6 +10,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B3B3D" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="لوحة تحكم الإدارة والإشراف — منصة UniSpace." />
   <meta property="og:title" content="UniSpace | لوحة تحكم الأدمن" />
   <meta property="og:description" content="إدارة توثيق الطلاب، البلاغات، والإعلانات الرسمية في UniSpace." />
@@ -96,21 +98,21 @@
           <button class="nav-link active fw-semibold" id="admin-tab-verifications" data-bs-toggle="pill" data-bs-target="#admin-pane-verifications" type="button" role="tab">
             <i class="bi bi-person-badge me-1"></i>
             <span data-i18n="adminTabVerifs">مراجعة الكارنيهات</span>
-            <span class="badge rounded-pill text-bg-warning ms-1" id="admin-verif-badge">0</span>
+            <span class="badge rounded-pill sh-count ms-1" id="admin-verif-badge">0</span>
           </button>
         </li>
         <li class="nav-item" role="presentation">
           <button class="nav-link fw-semibold" id="admin-tab-reports" data-bs-toggle="pill" data-bs-target="#admin-pane-reports" type="button" role="tab">
             <i class="bi bi-flag-fill me-1"></i>
             <span data-i18n="adminTabReports">إدارة البلاغات</span>
-            <span class="badge rounded-pill text-bg-danger ms-1" id="admin-reports-badge">0</span>
+            <span class="badge rounded-pill sh-count ms-1" id="admin-reports-badge">0</span>
           </button>
         </li>
         <li class="nav-item" role="presentation">
           <button class="nav-link fw-semibold" id="admin-tab-announcements" data-bs-toggle="pill" data-bs-target="#admin-pane-announcements" type="button" role="tab">
             <i class="bi bi-megaphone-fill me-1"></i>
             <span data-i18n="adminTabAnnouncements">الإعلانات الرسمية</span>
-            <span class="badge rounded-pill text-bg-primary ms-1" id="admin-ann-badge">0</span>
+            <span class="badge rounded-pill sh-count ms-1" id="admin-ann-badge">0</span>
           </button>
         </li>
         <li class="nav-item" role="presentation">

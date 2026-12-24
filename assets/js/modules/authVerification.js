@@ -66,7 +66,7 @@ window.StudentHub.Modules.AuthVerification = (() => {
         </div>
         <div class="d-flex gap-2">
           <a href="${escapeHtml(targetHref)}" class="btn btn-primary btn-sm fw-semibold">${escapeHtml(targetLabel)}</a>
-          <button type="button" class="btn btn-outline-danger btn-sm" id="banner-logout-btn">${escapeHtml(
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="banner-logout-btn">${escapeHtml(
             t("logoutBtn")
           )}</button>
         </div>

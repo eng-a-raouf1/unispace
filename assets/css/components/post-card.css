@@ -5,7 +5,7 @@
 /* Composer & Filter Pills */
 .sh-composer-input {
   resize: none;
-  border-radius: 1.15rem;
+  border-radius: 18px;
   padding: 0.65rem 1rem;
   border-color: transparent;
 }
@@ -39,7 +39,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.98rem;
+  font-size: 1rem;
   background: var(--sh-gradient);
   border: 1px solid rgba(24, 185, 166, 0.7);
   color: #ffffff;
@@ -61,14 +61,14 @@ html[data-bs-theme="dark"] .sh-composer-send-btn {
   width: auto;
   max-width: 148px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   padding-inline-end: 1.85rem;
 }
 
 @media (max-width: 575.98px) {
   .sh-composer-select {
     max-width: 116px;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
   }
   .sh-composer-footer {
     flex-wrap: wrap;
@@ -90,7 +90,7 @@ html[data-bs-theme="dark"] .sh-composer-input {
 }
 
 .sh-composer-tool {
-  border-radius: 0.6rem;
+  border-radius: 10px;
   color: var(--bs-body-color);
   background: transparent;
   border: 0;
@@ -155,7 +155,7 @@ html[dir="ltr"] .sh-filter-pills {
 @media (max-width: 575.98px) {
   .sh-pill {
     padding: 0.3rem 0.75rem;
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
   }
 }
 
@@ -177,18 +177,27 @@ html[data-bs-theme="dark"] .sh-pill.active {
 }
 
 /* Post Cards & Multi-Reactions */
+/* Contain, never crop. A portrait photo keeps its whole frame and letterboxes
+   onto a neutral backdrop; a wide one fills the column and grows to its own
+   height. height:auto plus max-height is what makes both look deliberate. */
 .sh-post-media {
-  max-height: 440px;
   width: 100%;
-  object-fit: cover;
-  border-radius: 0.75rem;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  background: rgba(4, 25, 26, 0.35);
+  border-radius: var(--r-chip);
   border: 1px solid var(--bs-border-color);
 }
 
+html[data-bs-theme="light"] .sh-post-media {
+  background: rgba(11, 59, 61, 0.06);
+}
+
 .sh-post-action-btn {
-  border-radius: 0.6rem;
+  border-radius: 10px;
   font-weight: 600;
-  font-size: 0.84rem;
+  font-size: 0.8125rem;
   padding-inline: 0.35rem;
   white-space: nowrap;
   color: var(--bs-secondary-color);
@@ -215,18 +224,13 @@ html[data-bs-theme="dark"] .sh-post-action-btn.liked {
 }
 
 .sh-post-action-btn.reaction-love {
-  color: #e11d48;
-  background-color: rgba(225, 29, 72, 0.1);
+  color: var(--danger-text);
+  background-color: var(--danger-soft);
 }
 
 .sh-post-action-btn.reaction-haha {
-  color: #d97706;
-  background-color: rgba(217, 119, 6, 0.12);
-}
-
-html[data-bs-theme="dark"] .sh-post-action-btn.reaction-haha {
-  color: #fbbf24;
-  background-color: rgba(251, 191, 36, 0.18);
+  color: var(--warning-400);
+  background-color: var(--warning-soft);
 }
 
 .sh-reaction-emoji-stack {
@@ -241,7 +245,7 @@ html[data-bs-theme="dark"] .sh-post-action-btn.reaction-haha {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   background: var(--bs-tertiary-bg);
   border: 1.5px solid var(--bs-body-bg);
   margin-inline-start: -4px;
@@ -256,20 +260,27 @@ html[data-bs-theme="dark"] .sh-post-action-btn.reaction-haha {
   background-color: var(--sh-accent-soft);
 }
 
-html[data-bs-theme="dark"] .sh-post-action-btn.reaction-insightful,
-html[data-bs-theme="dark"] .sh-post-action-btn.saved {
+html[data-bs-theme="dark"] .sh-post-action-btn.reaction-insightful {
   color: var(--sh-accent-bright);
   background-color: rgba(24, 185, 166, 0.18);
 }
 
 .sh-post-action-btn.reaction-fire {
-  color: #ea580c;
-  background-color: rgba(234, 88, 12, 0.12);
+  color: var(--warning-500);
+  background-color: var(--warning-soft);
 }
 
+/* Saved is a quiet state: mint text and a filled bookmark, never a second
+   filled button next to Like. One filled action per row, so the row always
+   says which one is the strongest state. */
 .sh-post-action-btn.saved {
   color: var(--sh-accent-hover);
-  background-color: var(--sh-accent-soft);
+  background-color: transparent;
+}
+
+html[data-bs-theme="dark"] .sh-post-action-btn.saved {
+  color: var(--sh-primary-light-accent);
+  background-color: transparent;
 }
 
 .sh-reaction-wrap {
@@ -319,7 +330,7 @@ html[data-bs-theme="dark"] .sh-reaction-tray {
   border-radius: 50%;
   border: 0;
   background: transparent;
-  font-size: 1.2rem;
+  font-size: 1.125rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;

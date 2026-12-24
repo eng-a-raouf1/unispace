@@ -81,12 +81,12 @@ html[data-bs-theme="dark"] .sh-navbar {
   background: var(--sh-crest-gradient);
   border: 1.5px solid rgba(24, 185, 166, 0.72);
   color: #fff;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   box-shadow: 0 4px 14px rgba(11, 59, 61, 0.32);
 }
 
 .sh-brand-sub {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .sh-search-form {
@@ -156,16 +156,18 @@ html[data-bs-theme="dark"] .sh-icon-btn:hover {
 }
 
 .sh-badge-dot {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   padding: 0.25em 0.48em;
 }
 
-/* A8: Dark mode badge contrast >= 4.5:1 */
-html[data-bs-theme="dark"] .sh-badge-dot.bg-danger,
-html[data-bs-theme="dark"] .badge.bg-danger {
-  background-color: #ef4444 !important;
-  color: #04191a !important;
-  font-weight: 700;
+/* Counters on the navbar. Unread counts are information, not errors, so they
+   carry the brand mint and never the old #ef4444 red. The dark ring keeps the
+   pill legible against any avatar or icon behind it. */
+html[data-bs-theme="dark"] .sh-badge-dot,
+html[data-bs-theme="dark"] .badge.sh-counter {
+  background-color: var(--count-bg) !important;
+  color: var(--count-ink) !important;
+  font-weight: 800;
   box-shadow: 0 0 0 1.5px #04191a;
 }
 
@@ -197,7 +199,7 @@ html[data-bs-theme="dark"] .badge.bg-primary {
 
 /* Unified Tabs Bar */
 .sh-fb-tabs-card {
-  border-radius: 0.95rem !important;
+  border-radius: 14px !important;
 }
 
 .sh-fb-tabs .nav-link {
@@ -275,7 +277,7 @@ html[data-bs-theme="dark"] .sh-bottom-nav {
   border: none;
   background: transparent;
   color: var(--bs-secondary-color);
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1.1;
   padding: 0.3rem 0.25rem;
@@ -289,7 +291,7 @@ html[data-bs-theme="dark"] .sh-bottom-nav {
 }
 
 .sh-bottom-nav-item i {
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   line-height: 1;
   display: block;
 }
@@ -357,7 +359,7 @@ html[data-bs-theme="dark"] .sh-bottom-nav-item.active::after {
   inset-inline: 0;
   z-index: 1055;
   padding: 0.75rem;
-  border-radius: 0.9rem;
+  border-radius: 14px;
   background-color: var(--bs-body-bg);
   max-height: 440px;
   overflow-y: auto;

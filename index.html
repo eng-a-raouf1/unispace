@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B3B3D" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="UniSpace — الشبكة الأكاديمية والاجتماعية الخاصة بطلاب الجامعات لتبادل الملخصات، المناقشات الدراسية، والتواصل الطلابي الآمن." />
   <meta property="og:title" content="UniSpace | الشبكة الأكاديمية لطلاب الجامعات" />
   <meta property="og:description" content="منصة طلابية موثقة لتبادل الملخصات الدراسية، الأسئلة الأكاديمية، والمجموعات الجامعية." />
@@ -88,7 +90,7 @@
             </button>
             <button type="button" class="nav-link py-2 px-2 small fw-semibold position-relative" role="tab" aria-selected="false" data-student-tab="chat" data-i18n-title="tabChat" title="الشات">
               <i class="bi bi-chat-dots-fill fs-5"></i><span class="d-none d-sm-inline ms-1" data-i18n="tabChat">الشات</span>
-              <span id="chat-tab-unread-badge" class="badge rounded-pill bg-danger ms-1 d-none" style="font-size:0.65rem;">0</span>
+              <span id="chat-tab-unread-badge" class="badge rounded-pill sh-counter ms-1 d-none" style="font-size:var(--fs-2xs);">0</span>
             </button>
             <button type="button" class="nav-link py-2 px-2 small fw-semibold" role="tab" aria-selected="false" data-student-tab="settings" data-i18n-title="tabSettings" title="الإعدادات">
               <i class="bi bi-gear-fill fs-5"></i><span class="d-none d-sm-inline ms-1" data-i18n="tabSettings">الإعدادات</span>
@@ -237,7 +239,7 @@
                     <input type="file" id="new-post-media-input" class="d-none" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/ogg" />
 
                     <label for="new-post-pdf-input" class="btn btn-sm sh-composer-tool mb-0 fw-semibold text-nowrap" data-i18n-title="composerPdfBtn" title="ملف PDF">
-                      <i class="bi bi-file-earmark-pdf-fill text-danger"></i>
+                      <i class="bi bi-file-earmark-pdf-fill sh-file-ico"></i>
                       <span class="d-none d-sm-inline ms-1" data-i18n="composerPdfBtn">ملف PDF</span>
                     </label>
                     <input type="file" id="new-post-pdf-input" class="d-none" accept=".pdf,application/pdf" />
@@ -297,7 +299,7 @@
                   <i class="bi bi-megaphone-fill me-1"></i>
                   <span data-i18n="officialAnnouncementsTitle">إعلانات رسمية</span>
                 </h6>
-                <span class="badge text-bg-danger" data-i18n="officialBadge">رسمي</span>
+                <span class="badge sh-badge-official" data-i18n="officialBadge">رسمي</span>
               </div>
               <div class="card-body p-3 d-flex flex-column gap-3" id="official-announcements-list"></div>
             </div>
@@ -631,7 +633,7 @@
     <button type="button" class="sh-bottom-nav-item position-relative" data-student-tab="chat" data-i18n-aria-label="tabChat">
       <i class="bi bi-chat-dots-fill"></i>
       <span data-i18n="tabChat">الشات</span>
-      <span id="chat-bottom-badge" class="badge rounded-pill bg-danger position-absolute d-none" style="font-size:0.6rem; top:4px; right:calc(50% - 18px);">0</span>
+      <span id="chat-bottom-badge" class="badge rounded-pill sh-counter position-absolute d-none" style="font-size:var(--fs-2xs); top:4px; right:calc(50% - 18px);">0</span>
     </button>
     <button type="button" class="sh-bottom-nav-item" data-student-tab="profile" data-i18n-aria-label="tabProfile">
       <i class="bi bi-person-fill"></i>
