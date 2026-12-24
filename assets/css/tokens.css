@@ -60,21 +60,46 @@
   --count-neutral-ink: var(--text);
   --menu-bg: #0a2f30;
   --overlay: #02100f;
-  --ink-on-light: #0b6f63;
+  --ink-on-light: #08574e;
 
   /* ---------- semantic (dark, default) ---------- */
-  --bg: radial-gradient(130% 75% at 50% 6%, #12665e 0%, #0b3b3d 40%, #04191a 100%);
-  --surface: rgba(255, 255, 255, 0.115);
+  /* The canvas is what the glass has to show through: a smooth one-tone
+     gradient gives the blur nothing to work with, so the panels read as flat
+     fills. Four light pools sit under the content instead. */
+  --bg:
+    radial-gradient(52% 40% at 22% 6%, rgba(64, 214, 190, 0.14) 0%, rgba(64, 214, 190, 0) 68%),
+    radial-gradient(46% 36% at 84% 16%, rgba(26, 140, 160, 0.2) 0%, rgba(26, 140, 160, 0) 70%),
+    radial-gradient(54% 40% at 46% 62%, rgba(24, 185, 166, 0.12) 0%, rgba(24, 185, 166, 0) 72%),
+    radial-gradient(64% 44% at 50% 106%, rgba(24, 185, 166, 0.16) 0%, rgba(24, 185, 166, 0) 70%),
+    linear-gradient(180deg, #0d4441 0%, #0a3537 46%, #04191a 100%);
+  --surface: rgba(255, 255, 255, 0.1);
   --surface-strong: rgba(255, 255, 255, 0.16);
-  --surface-border: rgba(255, 255, 255, 0.26);
-  --surface-hairline: rgba(255, 255, 255, 0.14);
-  --input-bg: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.3);
+  /* the rim of the pane, kept apart from control borders */
+  --glass-border: rgba(255, 255, 255, 0.38);
+  --surface-hairline: rgba(255, 255, 255, 0.16);
+  --input-bg: rgba(255, 255, 255, 0.08);
+  /* Frosted glass is not perfectly clear: a 3% grain is what stops a pane
+     from looking like a flat fill at 100% zoom. */
+  --glass-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='0.05'/%3E%3C/svg%3E");
+  /* the sheet of light that crosses a pane of glass */
+  --glass-sheen: linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.05) 32%,
+      rgba(255, 255, 255, 0.015) 58%,
+      rgba(255, 255, 255, 0) 78%
+    ),
+    var(--glass-grain);
+  /* Panels catch light: the backdrop is brightened a touch before it is
+     tinted, which is what separates glass from a plain translucent fill. */
+  --glass-filter: blur(30px) saturate(125%) brightness(1.03);
   --text: #e8f6f2;
-  --text-muted: #b4ddd6;
+  --text-muted: #cbe9e3;
   --text-faint: #8fb5af;
   --accent: var(--mint-500);
   --accent-ink: var(--teal-900);
-  --link: var(--mint-400);
+  --link: #9cebdd;
 
   /* ---------- type scale ----------
      Six steps, one purpose each. Everything in the CSS resolves to one of
@@ -107,8 +132,9 @@
 
   /* ---------- elevation ---------- */
   --shadow-glass:
-    0 26px 64px rgba(0, 0, 0, 0.42), 0 2px 0 rgba(255, 255, 255, 0.3) inset,
-    0 -18px 40px rgba(0, 0, 0, 0.18) inset;
+    0 30px 70px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 -20px 44px rgba(0, 0, 0, 0.22) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.03);
   --shadow-accent: 0 10px 24px rgba(24, 185, 166, 0.35);
   --shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.28);
 
@@ -190,21 +216,39 @@
 
 html[data-bs-theme="light"],
 html[data-theme="light"] {
-  --bg: radial-gradient(130% 75% at 50% 4%, #dcf0eb 0%, #f0f8f6 45%, #fbfdfc 100%);
-  --surface: rgba(255, 255, 255, 0.52);
-  --surface-strong: rgba(255, 255, 255, 0.62);
-  --surface-border: rgba(255, 255, 255, 0.95);
-  --surface-hairline: rgba(11, 59, 61, 0.12);
-  --input-bg: rgba(255, 255, 255, 0.75);
+  /* Light glass only reads if there is colour under it. The old canvas was
+     almost white, so a 52% white panel over it was a white panel on a white
+     page. The pools below give the blur something to pull through. */
+  --bg:
+    radial-gradient(52% 40% at 20% 4%, #6fd3bd 0%, rgba(111, 211, 189, 0) 70%),
+    radial-gradient(48% 38% at 86% 12%, #7ecdea 0%, rgba(126, 205, 234, 0) 70%),
+    radial-gradient(56% 42% at 44% 58%, #92ddc8 0%, rgba(146, 221, 200, 0) 72%),
+    radial-gradient(54% 40% at 12% 96%, #aadcf6 0%, rgba(170, 220, 246, 0) 72%),
+    linear-gradient(180deg, #b9ded4 0%, #c6e6dd 48%, #d9efe9 100%);
+  --surface: rgba(255, 255, 255, 0.3);
+  --surface-strong: rgba(255, 255, 255, 0.48);
+  --surface-border: rgba(11, 59, 61, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --surface-hairline: rgba(11, 59, 61, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.58);
+  --glass-sheen: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0.16) 26%,
+      rgba(255, 255, 255, 0) 56%
+    ),
+    var(--glass-grain);
+  --glass-filter: blur(30px) saturate(200%) brightness(1.02);
   --text: #0b3b3d;
-  --text-muted: #446f69;
-  --text-faint: #6f938d;
+  --text-muted: #365e58;
+  --text-faint: #5f847e;
   --accent: var(--mint-500);
   --accent-ink: var(--teal-900);
-  --link: #0f8c7c;
+  --link: #0a6b60;
   --shadow-glass:
-    0 24px 60px rgba(11, 59, 61, 0.13), 0 1px 0 rgba(255, 255, 255, 1) inset,
-    0 -16px 36px rgba(24, 185, 166, 0.07) inset;
+    0 26px 56px rgba(11, 59, 61, 0.18), 0 2px 8px rgba(11, 59, 61, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 -18px 40px rgba(24, 185, 166, 0.1) inset;
   --shadow-soft: 0 12px 30px rgba(11, 59, 61, 0.1);
 
   --sh-primary-soft: rgba(24, 185, 166, 0.12);
@@ -239,7 +283,7 @@ html[data-theme="light"] {
   --bs-modal-bg: #fbfefe;
   --bs-offcanvas-bg: #fbfefe;
   --menu-bg: #ffffff;
-  --ink-on-light: #0b6f63;
+  --ink-on-light: #08574e;
   --danger-400: var(--danger-600);
   --danger-text: var(--danger-600);
   --danger-border: rgba(163, 49, 68, 0.38);

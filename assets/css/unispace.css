@@ -19,7 +19,7 @@ html {
 }
 
 html[data-bs-theme="light"] {
-  background-color: #f8fbfa;
+  background-color: #eaf6f2;
 }
 
 html[data-bs-theme] body {
@@ -66,20 +66,20 @@ html:not([data-bs-theme="light"]) body::after {
 }
 
 html[data-bs-theme="light"] body::before {
-  width: 380px;
-  height: 380px;
-  inset-inline-start: -110px;
-  top: -120px;
-  background: #7fdccb;
-  opacity: 0.5;
+  width: 460px;
+  height: 460px;
+  inset-inline-start: -130px;
+  top: -140px;
+  background: #6fd3c0;
+  opacity: 0.6;
 }
 
 html[data-bs-theme="light"] body::after {
-  width: 340px;
-  height: 340px;
-  inset-inline-end: -120px;
-  top: 40vh;
-  background: #a8e8dc;
+  width: 420px;
+  height: 420px;
+  inset-inline-end: -140px;
+  top: 38vh;
+  background: #8fe0ea;
   opacity: 0.62;
 }
 
@@ -109,11 +109,12 @@ html[data-bs-theme="light"] body::after {
 
 .glass {
   position: relative;
-  background: var(--surface);
-  border: 1px solid var(--surface-border);
+  background-color: var(--surface);
+  background-image: var(--glass-sheen);
+  border: 1px solid var(--glass-border);
   border-radius: var(--r-card);
-  backdrop-filter: blur(34px) saturate(180%);
-  -webkit-backdrop-filter: blur(34px) saturate(180%);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
   box-shadow: var(--shadow-glass);
 }
 
@@ -233,12 +234,16 @@ html[data-bs-theme] *:focus-visible {
    --------------------------------------------------------- */
 html[data-bs-theme] .card,
 html[data-bs-theme] .sh-card {
-  background: var(--surface) !important;
-  border: 1px solid var(--surface-border) !important;
+  background-color: var(--surface) !important;
+  /* The sheen is what makes a pane read as glass rather than as a flat
+     fill: one diagonal sheet of light across the top edge, gone by 80%,
+     plus a 3% grain so the surface is frosted, not just tinted. */
+  background-image: var(--glass-sheen);
+  border: 1px solid var(--glass-border) !important;
   border-radius: var(--r-card);
   color: var(--text);
-  backdrop-filter: blur(34px) saturate(180%);
-  -webkit-backdrop-filter: blur(34px) saturate(180%);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
   box-shadow: var(--shadow-glass);
   overflow: hidden;
 }
@@ -280,7 +285,7 @@ html[data-bs-theme] .bg-light {
 html[data-bs-theme="light"] .bg-body-tertiary,
 html[data-bs-theme="light"] .bg-body-secondary,
 html[data-bs-theme="light"] .bg-light {
-  background-color: rgba(255, 255, 255, 0.6) !important;
+  background-color: rgba(255, 255, 255, 0.45) !important;
 }
 
 html[data-bs-theme] .bg-white {
@@ -354,10 +359,10 @@ html[data-bs-theme] .btn-outline-primary {
 }
 
 html[data-bs-theme="light"] .btn-outline-primary {
-  color: #0f8c7c;
-  --bs-btn-color: #0f8c7c;
-  border-color: rgba(15, 140, 124, 0.5);
-  --bs-btn-border-color: rgba(15, 140, 124, 0.5);
+  color: var(--ink-on-light);
+  --bs-btn-color: var(--ink-on-light);
+  border-color: rgba(11, 111, 99, 0.5);
+  --bs-btn-border-color: rgba(11, 111, 99, 0.5);
 }
 
 html[data-bs-theme] .btn-outline-primary:hover {
@@ -650,7 +655,8 @@ html[data-bs-theme] .form-range::-webkit-slider-thumb {
    --------------------------------------------------------- */
 html[data-bs-theme] .sh-navbar,
 html[data-bs-theme] .navbar {
-  background: rgba(6, 32, 33, 0.42) !important;
+  background-color: rgba(6, 32, 33, 0.42) !important;
+  background-image: var(--glass-sheen);
   border-bottom: 1px solid var(--surface-hairline) !important;
   backdrop-filter: blur(26px) saturate(170%);
   -webkit-backdrop-filter: blur(26px) saturate(170%);
@@ -659,8 +665,9 @@ html[data-bs-theme] .navbar {
 
 html[data-bs-theme="light"] .sh-navbar,
 html[data-bs-theme="light"] .navbar {
-  background: rgba(255, 255, 255, 0.55) !important;
-  box-shadow: 0 10px 30px rgba(11, 59, 61, 0.08);
+  background-color: rgba(255, 255, 255, 0.38) !important;
+  background-image: var(--glass-sheen);
+  box-shadow: 0 12px 34px rgba(11, 59, 61, 0.12);
 }
 
 html[data-bs-theme] .navbar .navbar-collapse {
@@ -794,7 +801,8 @@ html[data-bs-theme] .sh-icon-btn:hover {
 }
 
 html[data-bs-theme="light"] .sh-icon-btn {
-  background: rgba(255, 255, 255, 0.62);
+  background: var(--surface);
+  background-image: var(--glass-sheen);
   color: var(--teal-700) !important;
 }
 
@@ -1044,7 +1052,7 @@ html[data-bs-theme] .border-warning-subtle {
 
 html[data-bs-theme] .text-bg-primary-soft {
   background-color: rgba(24, 185, 166, 0.16) !important;
-  color: var(--mint-300) !important;
+  color: var(--mint-200) !important;
 }
 
 html[data-bs-theme="light"] .text-bg-primary-soft {
@@ -1121,7 +1129,8 @@ html[data-bs-theme] .toast {
 }
 
 html[data-bs-theme="light"] .toast {
-  background: rgba(255, 255, 255, 0.88);
+  background-color: rgba(255, 255, 255, 0.72);
+  background-image: var(--glass-sheen);
 }
 
 html[data-bs-theme] .toast-header {
@@ -1136,7 +1145,8 @@ html[data-bs-theme] .toast-header {
 html[data-bs-theme] .dropdown-menu,
 html[data-bs-theme] .sh-dropdown-menu,
 html[data-bs-theme] .sh-search-dropdown {
-  background: rgba(8, 42, 43, 0.9);
+  background-color: rgba(8, 42, 43, 0.9);
+  background-image: var(--glass-sheen);
   border: 1px solid var(--surface-border);
   border-radius: 20px;
   color: var(--text);
@@ -1149,7 +1159,8 @@ html[data-bs-theme] .sh-search-dropdown {
 html[data-bs-theme="light"] .dropdown-menu,
 html[data-bs-theme="light"] .sh-dropdown-menu,
 html[data-bs-theme="light"] .sh-search-dropdown {
-  background: rgba(255, 255, 255, 0.94);
+  background-color: rgba(255, 255, 255, 0.8);
+  background-image: var(--glass-sheen);
 }
 
 html[data-bs-theme] .dropdown-item {
@@ -1181,7 +1192,8 @@ html[data-bs-theme] .dropdown-header {
 }
 
 html[data-bs-theme] .modal-content {
-  background: rgba(9, 44, 45, 0.92) !important;
+  background-color: rgba(9, 44, 45, 0.92) !important;
+  background-image: var(--glass-sheen);
   border: 1px solid var(--surface-border) !important;
   border-radius: var(--r-card);
   color: var(--text);
@@ -1191,7 +1203,8 @@ html[data-bs-theme] .modal-content {
 }
 
 html[data-bs-theme="light"] .modal-content {
-  background: rgba(252, 255, 255, 0.95) !important;
+  background-color: rgba(252, 255, 255, 0.84) !important;
+  background-image: var(--glass-sheen);
 }
 
 html[data-bs-theme] .modal-header,
@@ -1205,7 +1218,8 @@ html[data-bs-theme] .modal-backdrop.show {
 }
 
 html[data-bs-theme] .offcanvas {
-  background: rgba(9, 44, 45, 0.94);
+  background-color: rgba(9, 44, 45, 0.94);
+  background-image: var(--glass-sheen);
   border-color: var(--surface-border);
   color: var(--text);
   backdrop-filter: blur(30px);
@@ -1213,7 +1227,8 @@ html[data-bs-theme] .offcanvas {
 }
 
 html[data-bs-theme="light"] .offcanvas {
-  background: rgba(252, 255, 255, 0.96);
+  background-color: rgba(252, 255, 255, 0.86);
+  background-image: var(--glass-sheen);
 }
 
 html[data-bs-theme] .offcanvas-header {
@@ -1260,7 +1275,7 @@ html[data-bs-theme] .list-group-item:hover {
 
 html[data-bs-theme] .sh-nav-list .list-group-item.active {
   background: rgba(24, 185, 166, 0.18) !important;
-  color: var(--mint-300) !important;
+  color: var(--mint-200) !important;
 }
 
 html[data-bs-theme="light"] .sh-nav-list .list-group-item.active {
@@ -1531,9 +1546,35 @@ html[data-bs-theme] .sh-post-action-btn:hover {
   color: var(--text);
 }
 
-html[data-bs-theme] .sh-post-action-btn.liked,
+/* An active action is a control, not a pane. Only one of them is the loud
+   one per row: the like action keeps the solid accent fill and its own
+   on-accent ink. Mint text on a mint-tinted pane measured 1.5:1 in light,
+   which is what this replaced. */
+html[data-bs-theme] .sh-post-action-btn.liked {
+  background-color: var(--accent);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
+html[data-bs-theme] .sh-post-action-btn.liked:hover,
+html[data-bs-theme] .sh-post-action-btn.liked:focus-visible {
+  background-color: var(--sh-primary-hover);
+  color: var(--accent-ink);
+}
+
+/* Saved is active too, but it is the second state in the row, so it is an
+   outlined chip instead of a second solid pill: mint ring and mint text on
+   the pane, no fill. The ring is an inset shadow so the row does not shift. */
 html[data-bs-theme] .sh-post-action-btn.saved {
-  color: var(--mint-400);
+  background-color: transparent;
+  color: var(--link);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+html[data-bs-theme] .sh-post-action-btn.saved:hover,
+html[data-bs-theme] .sh-post-action-btn.saved:focus-visible {
+  background-color: rgba(24, 185, 166, 0.12);
+  color: var(--link);
 }
 
 html[data-bs-theme] .sh-reaction-tray {
@@ -1582,7 +1623,7 @@ html[data-bs-theme] .sh-chat-msg.peer {
 }
 
 html[data-bs-theme="light"] .sh-chat-msg.peer {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.62);
 }
 
 html[data-bs-theme] .sh-chat-composer-bar {
@@ -1613,7 +1654,8 @@ html[data-bs-theme] .sh-floating-chat-dock .card {
 }
 
 html[data-bs-theme="light"] .sh-mini-chat-win {
-  background: rgba(252, 255, 255, 0.96) !important;
+  background-color: rgba(252, 255, 255, 0.86) !important;
+  background-image: var(--glass-sheen);
 }
 
 html[data-bs-theme] .sh-mini-chat-header {
@@ -1629,7 +1671,7 @@ html[data-bs-theme] .sh-wa-emoji-popover {
 }
 
 html[data-bs-theme="light"] .sh-wa-emoji-popover {
-  background: rgba(255, 255, 255, 0.97);
+  background-color: rgba(255, 255, 255, 0.88);
 }
 
 /* The avatar and its name only. This used to paint a glass card surface with
@@ -1659,7 +1701,8 @@ html[data-bs-theme] .sh-bottom-nav {
 }
 
 html[data-bs-theme="light"] .sh-bottom-nav {
-  background: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.72);
+  background-image: var(--glass-sheen);
 }
 
 html[data-bs-theme] .sh-bottom-nav-item.active {
