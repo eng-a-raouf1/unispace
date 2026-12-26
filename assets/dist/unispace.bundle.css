@@ -8418,3 +8418,327 @@ html[data-bs-theme] .sh-avatar.text-white .sh-avatar-initials {
   color: #ffffff !important;
 }
 
+
+/* =========================================================
+   n.30 the story viewer, full bleed
+   ---------------------------------------------------------
+   The viewer was a header panel, a stage capped at 62vh and a footer panel
+   stacked vertically, so the media never touched the edges. Facebook's story
+   is one full-bleed surface with everything floating on top: progress at the
+   very top, the author row under it, one dark bar at the bottom, the caption
+   over the picture. This is that shell. Behaviour is untouched: the same tap
+   zones, the same forms, the same handlers.
+   ========================================================= */
+
+#story-viewer-body {
+  padding: 0 !important;
+  height: 100%;
+}
+
+.sh-story-shell {
+  position: relative;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  background: #000000;
+}
+
+.sh-story-shell .sh-story-stage-wrap {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+}
+
+.sh-story-shell .sh-story-viewer-stage,
+.sh-story-shell #story-active-video {
+  width: 100%;
+  height: 100%;
+  max-height: none !important;
+  min-height: 0 !important;
+  object-fit: cover;
+}
+
+/* The media itself is the story: no white band above or below it. */
+.sh-story-shell .sh-story-viewer-stage.d-flex {
+  background: #000000;
+}
+
+/* Progress: pinned to the top edge, over the media. */
+.sh-story-shell .sh-story-progress-row {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 8;
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px;
+  margin: 0;
+}
+
+.sh-story-shell .sh-story-progress-seg {
+  flex: 1 1 0;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+
+.sh-story-shell .sh-story-progress-fill {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 999px;
+}
+
+/* Author row, floating. */
+.sh-story-shell .sh-story-topbar {
+  position: absolute;
+  inset-block-start: 22px;
+  inset-inline: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px 22px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.sh-story-shell .sh-story-topbar__who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sh-story-shell .sh-story-topbar__name {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sh-story-shell .sh-story-topbar__time {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.72rem;
+  line-height: 1.3;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.sh-story-shell .sh-story-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sh-story-shell .sh-story-round-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.42);
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.sh-story-shell .sh-story-round-btn:active {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Caption over the picture. */
+.sh-story-shell .sh-story-caption-overlay {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 96px;
+  z-index: 5;
+  padding: 0 22px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+  pointer-events: none;
+}
+
+/* One dark bar at the bottom. */
+.sh-story-shell .sh-story-bar {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.sh-story-shell .sh-story-bar__reacts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sh-story-shell .sh-story-react-btn {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 1.1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sh-story-shell .sh-story-react-btn.is-active {
+  background: #3b46f2;
+}
+
+.sh-story-shell .sh-story-bar__input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sh-story-shell .sh-story-bar__input form {
+  margin: 0;
+}
+
+.sh-story-shell .sh-story-msg-pill {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 0.86rem;
+}
+
+.sh-story-shell .sh-story-msg-pill::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.sh-story-shell .sh-story-msg-pill:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.sh-story-shell .sh-story-repost-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* The owner's controls, revealed by the "..." button. */
+.sh-story-shell .sh-story-owner-actions {
+  position: absolute;
+  inset-block-start: 66px;
+  inset-inline-end: 12px;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(17, 17, 17, 0.86);
+}
+
+.sh-story-shell .sh-story-owner-actions.d-none {
+  display: none !important;
+}
+
+/* The sides of the screen are the tap zones; the arrows are gone. */
+.sh-story-shell .sh-story-nav-arrow {
+  display: none !important;
+}
+
+.sh-story-shell .sh-story-tap-zone {
+  inset-block: 88px 84px;
+  height: auto;
+  z-index: 3;
+}
+
+/* The stage is the whole screen now, so the comment panels float over it. */
+.sh-story-shell .sh-story-all-comments-panel,
+.sh-story-shell .sh-story-viewers-panel,
+.sh-story-shell .sh-story-ig-comments-overlay {
+  z-index: 10;
+}
+
+
+/* n.31 story viewer corrections from the reference comparison
+   ---------------------------------------------------------
+   The round controls must draw their glyph in white on the same translucent
+   dark fill - the chevron was inheriting a dark ink and vanished into its own
+   circle. The bottom bar is a dark translucent slab across the full width with
+   the message pill inside it, not a pale pill on the navy, and the active
+   comment chip sits above the bar rather than on top of it.
+   ========================================================= */
+
+.sh-story-shell .sh-story-round-btn,
+.sh-story-shell .sh-story-repost-btn {
+  background: rgba(17, 17, 17, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+}
+
+.sh-story-shell .sh-story-round-btn .bi,
+.sh-story-shell .sh-story-repost-btn .bi {
+  color: #ffffff !important;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.sh-story-shell .sh-story-bar {
+  background: rgba(17, 17, 17, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sh-story-shell .sh-story-msg-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* The active comment chip clears the bar instead of sitting on it. */
+.sh-story-shell .sh-story-ig-comments-overlay {
+  inset-block-end: 88px !important;
+  z-index: 7;
+}
+
+.sh-story-shell .sh-story-caption-overlay {
+  inset-block-end: 104px;
+}
+
+
+/* The icon subset carries chevron-left/right but no chevron-down, which is
+   why the close control drew an empty circle. A rotated chevron reads the
+   same and uses a glyph the subset actually has. */
+.sh-story-shell .sh-story-rot-down {
+  display: inline-block;
+  transform: rotate(-90deg);
+}
+
+
+/* The share slot keeps its place in the bar even when the owner has not
+   allowed reposting: same three parts every time, the disabled one dimmed. */
+.sh-story-shell .sh-story-repost-btn[disabled] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+

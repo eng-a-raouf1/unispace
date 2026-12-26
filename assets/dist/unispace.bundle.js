@@ -6051,6 +6051,11 @@ window.StudentHub.Modules.Stories = (() => {
         ? `<div class="sh-story-video-caption-bar">${escapeHtml(captionTxt)}</div>`
         : "";
 
+    /* The caption floats over the media now: white, heavy, with a shadow so it
+       holds on any photograph. */
+    const captionOverlay =
+      safeMediaUrl && captionTxt ? `<div class="sh-story-caption-overlay">${escapeHtml(captionTxt)}</div>` : "";
+
     const navArrowsHtml = `
       <button
         type="button"
@@ -6283,78 +6288,107 @@ window.StudentHub.Modules.Stories = (() => {
 
     const hasVideoCapClass = videoCaptionBar ? "has-video-caption" : "";
 
+    /* Full-bleed shell, Facebook style: the media runs edge to edge and every
+       control floats over it. The header and the action bar are overlays, not
+       panels above and below the stage, and the owner's controls live behind
+       the "..." button so nothing is lost. */
     document.getElementById("story-viewer-body").innerHTML = `
-      <div class="sh-story-viewer-header border-bottom">
-        <div class="sh-story-progress-row">${progressBars}</div>
-        <div class="px-3 py-2 d-flex align-items-center gap-2">
-          <div class="sh-avatar sh-avatar-sm text-white fw-bold sh-clickable-author flex-shrink-0" data-view-peer-profile="${
-            s.user_id
-          }" style="${
-            avatarUrl
-              ? `background-image:url('${escapeHtml(avatarUrl)}');background-size:cover;background-position:center`
-              : `background:${color}`
-          }">
-            ${avatarUrl ? "" : escapeHtml(initials)}
+      <div class="sh-story-shell ${hasVideoCapClass}">
+        <div class="sh-story-stage-wrap" id="story-stage-hold-zone">
+          <div class="sh-story-progress-row">${progressBars}</div>
+
+          <div class="sh-story-topbar">
+            <div class="sh-story-topbar__who">
+              <div class="sh-avatar sh-avatar-sm text-white fw-bold sh-clickable-author flex-shrink-0" data-view-peer-profile="${
+                s.user_id
+              }" style="${
+                avatarUrl
+                  ? `background-image:url('${escapeHtml(avatarUrl)}');background-size:cover;background-position:center`
+                  : `background:${color}`
+              }">
+                ${avatarUrl ? "" : escapeHtml(initials)}
+              </div>
+              <div class="min-w-0">
+                <div class="sh-story-topbar__name sh-clickable-author" data-view-peer-profile="${s.user_id}">${escapeHtml(
+                  name
+                )}</div>
+                <div class="sh-story-topbar__time">${escapeHtml(timeTxt)}${
+                  groupItems.length > 1 ? ` • ${itemIdx + 1}/${groupItems.length}` : ""
+                }</div>
+                ${repostedTagHtml}
+              </div>
+            </div>
+            <div class="sh-story-topbar__actions">
+              <button type="button" class="sh-story-round-btn" data-bs-dismiss="modal" aria-label="إغلاق"><i class="bi bi-chevron-left sh-story-rot-down"></i></button>
+              <button type="button" class="sh-story-round-btn" id="story-owner-menu-btn" data-open-story-owner-menu="1" title="خيارات" aria-label="خيارات"><i class="bi bi-three-dots"></i></button>
+            </div>
           </div>
-          <div class="flex-grow-1 min-w-0">
-            <div class="fw-bold small text-truncate sh-clickable-author" data-view-peer-profile="${s.user_id}">${escapeHtml(name)}</div>
-            <div class="x-small text-body-secondary">${escapeHtml(timeTxt)} • ${itemIdx + 1}/${groupItems.length}</div>
-            ${repostedTagHtml}
+
+          ${tapZonesHtml}
+          ${mediaHtml}
+          ${captionOverlay}
+          ${activeCommentSlotHtml}
+          ${allCommentsPanelHtml}
+          ${viewersPanelHtml}
+
+          <div class="sh-story-bar">
+            ${
+              !isMe
+                ? `<button type="button" class="sh-story-round-btn sh-story-repost-btn" data-repost-story="${rawIdx}" ${
+                    s.allowRepost === false ? "disabled" : ""
+                  } title="${escapeHtml(t("storyRepostBtn"))}" aria-label="${escapeHtml(t("storyRepostBtn"))}"><i class="bi bi-repeat"></i></button>`
+                : ""
+            }
+            <div class="sh-story-bar__input">
+              <form id="story-chat-reply-form" class="${isReplyOpen ? "" : "d-none"}" data-story-reply-idx="${rawIdx}">
+                <div id="story-chat-reply-wrap" class="input-group input-group-sm">
+                  <input type="text" id="story-chat-reply-input" class="form-control rounded-start-pill px-3" placeholder="${escapeHtml(
+                    t("storyReplyChatPlaceholder")
+                  )}" required />
+                  <button type="submit" class="btn btn-primary rounded-end-pill px-3 fw-semibold" title="${escapeHtml(
+                    t("storyReplyChatBtn")
+                  )}"><i class="bi bi-send-fill"></i></button>
+                </div>
+              </form>
+              <form id="story-comment-form" class="${isReplyOpen ? "d-none" : ""}" data-story-comment-idx="${rawIdx}">
+                <input type="text" id="story-comment-input" class="sh-story-msg-pill" placeholder="${escapeHtml(
+                  t("storyAddCommentPlaceholder")
+                )}" required />
+              </form>
+            </div>
+            ${
+              !isMe
+                ? `<div class="sh-story-bar__reacts">
+                     ${["😂", "👍", "❤️"]
+                       .map(
+                         (em) => `<button type="button" class="sh-story-react-btn ${
+                           s.myReaction === em ? "is-active" : ""
+                         }" data-story-react="${em}" aria-label="${em}">${em}</button>`
+                       )
+                       .join("")}
+                   </div>`
+                : ""
+            }
           </div>
-          <div class="d-flex align-items-center gap-1 flex-shrink-0">
-            ${pauseBtn}
-            ${settingsBtn}
-            ${deleteBtn}
-            <button type="button" class="btn-close ${isDark ? "btn-close-white" : ""}" data-bs-dismiss="modal" aria-label="Close"></button>
+
+          <div class="sh-story-owner-actions d-none" id="story-owner-actions">
+            ${
+              isMe
+                ? `${pauseBtn}${settingsBtn}${deleteBtn}`
+                : `<button type="button" class="btn btn-sm btn-light rounded-pill px-3 fw-semibold" data-toggle-story-chat-reply="1"><i class="bi bi-chat-dots-fill me-1"></i>${escapeHtml(
+                    t("storyReplyChatBtn")
+                  )}</button>`
+            }
           </div>
         </div>
-      </div>
-
-      <div class="sh-story-stage-wrap ${hasVideoCapClass}" id="story-stage-hold-zone">
-        ${tapZonesHtml}
-        ${navArrowsHtml}
-        ${mediaHtml}
-        ${activeCommentSlotHtml}
-        ${videoCaptionBar}
-        ${allCommentsPanelHtml}
-        ${viewersPanelHtml}
-      </div>
-
-      <div class="sh-story-viewer-footer p-2 px-3 border-top">
-        ${topFooterActionsRow}
-
-        <form id="story-chat-reply-form" class="${isReplyOpen ? "" : "d-none"}" data-story-reply-idx="${rawIdx}">
-          <div id="story-chat-reply-wrap" class="input-group input-group-sm">
-            <input
-              type="text"
-              id="story-chat-reply-input"
-              class="form-control rounded-start-pill px-3"
-              placeholder="${escapeHtml(t("storyReplyChatPlaceholder"))}"
-              required
-            />
-            <button type="submit" class="btn btn-primary rounded-end-pill px-3 fw-semibold" title="${escapeHtml(
-              t("storyReplyChatBtn")
-            )}">
-              <i class="bi bi-send-fill"></i>
-            </button>
-          </div>
-        </form>
-
-        <form id="story-comment-form" class="d-flex gap-2 ${isReplyOpen ? "d-none" : ""}" data-story-comment-idx="${rawIdx}">
-          <input
-            type="text"
-            id="story-comment-input"
-            class="form-control form-control-sm rounded-pill px-3"
-            placeholder="${escapeHtml(t("storyAddCommentPlaceholder"))}"
-            required
-          />
-          <button type="submit" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold flex-shrink-0" title="${escapeHtml(
-            t("sendCommentBtn")
-          )}">
-            <i class="bi bi-send-fill"></i>
-          </button>
-        </form>
       </div>`;
+
+    /* The owner's pause / settings / delete controls sit behind the "..."
+       button now, so the top row matches the reference without losing them. */
+    document.getElementById("story-owner-menu-btn")?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      document.getElementById("story-owner-actions")?.classList.toggle("d-none");
+    });
 
     const stage = document.getElementById("story-stage-hold-zone");
     if (stage) {
