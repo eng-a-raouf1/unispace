@@ -5335,9 +5335,6 @@ window.StudentHub.Modules.Layout = (() => {
             ${window.StudentHub.Brand.logo()}
             <span class="us-lockup__text">
               <span class="us-wordmark" dir="ltr">UniSpace</span>
-              <small class="us-tagline d-none d-sm-block text-truncate" data-i18n="brandSubtitle">
-                ${escapeHtml(t("brandSubtitle"))}
-              </small>
             </span>
           </a>
 

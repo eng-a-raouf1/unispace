@@ -446,7 +446,7 @@ html[data-bs-theme="dark"] .sh-search-dropdown {
   }
 
   .sh-navbar-inner .navbar-brand .us-wordmark {
-    font-size: 17px;
+    font-size: 22px;
     line-height: 1.1;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -497,7 +497,7 @@ html[data-bs-theme="dark"] .sh-search-dropdown {
 
 @media (max-width: 340px) {
   .sh-navbar-inner .navbar-brand .us-wordmark {
-    font-size: 15px;
+    font-size: 18px;
   }
   .us-lockup--nav .us-logo {
     width: 30px;
