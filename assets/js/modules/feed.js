@@ -177,7 +177,7 @@ window.StudentHub.Modules.Feed = (() => {
                   : ""
               }
               <div class="dropdown">
-                <button class="btn btn-sm btn-link text-body-secondary p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <button class="btn btn-sm btn-link text-body-secondary p-1 sh-post-menu-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                   <i class="bi bi-three-dots"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">

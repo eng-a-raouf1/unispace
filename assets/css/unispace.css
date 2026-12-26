@@ -1951,12 +1951,13 @@ html[data-bs-theme] .sh-search-sheet .input-group {
 }
 
 /* 15.4 The demo state switcher (mock builds only; never rendered on a live
-   build). Sits above the mobile bottom nav, on the side away from the chat dock. */
+   build). It sits in the page flow at the end of the student page: as a fixed
+   chip it floated over whatever was under it, and at the bottom of a scroll it
+   covered a group card and its icon avatar at 360 and 390. */
 html[data-bs-theme] .sh-demo-states {
-  position: fixed;
-  inset-inline-start: 14px;
-  bottom: 14px;
-  z-index: 1035;
+  position: static;
+  width: fit-content;
+  margin: 1rem auto 1.5rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -2023,7 +2024,7 @@ html[data-bs-theme] .sh-demo-states__btn.is-active {
 
 @media (max-width: 991.98px) {
   html[data-bs-theme] .sh-demo-states {
-    bottom: 78px;
+    margin-block-end: 5.5rem;
     gap: 0.35rem;
     padding: 0.3rem 0.4rem;
   }
@@ -2225,6 +2226,29 @@ html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-success .bi {
   direction: ltr;
   unicode-bidi: isolate;
   display: inline-block;
+}
+
+/* Search category chips are a wrapping row. As a single nowrap line the fifth
+   chip ran past the panel edge and read as clipped. */
+html[data-bs-theme] .sh-search-cats {
+  flex-wrap: wrap;
+}
+
+/* The post three-dot trigger was 24x32 - the smallest tap target in the feed.
+   It sits in a header whose height is set by the author block, so a 40px
+   button costs no vertical space. */
+html[data-bs-theme] .sh-post-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+
+/* The composer's type and visibility selects were 31-32px tall. */
+html[data-bs-theme] .sh-composer-select {
+  min-height: 40px;
 }
 
 /* 2. Buttons: the mint fill carries the deep teal ink, not white. */

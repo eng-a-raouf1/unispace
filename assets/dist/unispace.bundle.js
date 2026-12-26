@@ -6663,7 +6663,7 @@ window.StudentHub.Modules.Feed = (() => {
                   : ""
               }
               <div class="dropdown">
-                <button class="btn btn-sm btn-link text-body-secondary p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <button class="btn btn-sm btn-link text-body-secondary p-1 sh-post-menu-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                   <i class="bi bi-three-dots"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
@@ -10687,10 +10687,16 @@ window.StudentHub.Modules.EmojiPicker = (() => {
     const popH = 330;
     pop.style.width = `${popW}px`;
 
-    let top = rect.top - popH - 8;
-    if (top < 8) {
-      top = Math.min(window.innerHeight - popH - 8, rect.bottom + 8);
-    }
+    /* Open below the trigger when the popover fits there, and only go above
+       when it does not: opening above covered the navbar search while half
+       the viewport sat unused below. */
+    const spaceBelow = window.innerHeight - rect.bottom - 8;
+    const spaceAbove = rect.top - 8;
+    let top;
+    if (spaceBelow >= popH) top = rect.bottom + 8;
+    else if (spaceAbove >= popH) top = rect.top - popH - 8;
+    else top = spaceBelow >= spaceAbove ? rect.bottom + 8 : rect.top - popH - 8;
+    top = Math.max(8, Math.min(top, window.innerHeight - popH - 8));
     const isRtl = document.documentElement.dir === "rtl";
     let left = isRtl ? rect.left : rect.right - popW;
     if (left + popW > window.innerWidth - 8) left = window.innerWidth - popW - 8;
