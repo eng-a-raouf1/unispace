@@ -52,7 +52,7 @@ html[data-bs-theme="light"] .us-splash {
   inset-inline-start: -120px;
   top: -110px;
   background: var(--mint-500);
-  opacity: 0.62;
+  opacity: 0.3;
 }
 
 .us-splash__wrap > .us-orb--b {
@@ -61,7 +61,7 @@ html[data-bs-theme="light"] .us-splash {
   inset-inline-end: -130px;
   top: 150px;
   background: var(--mint-500);
-  opacity: 0.34;
+  opacity: 0.2;
 }
 
 .us-splash__wrap > .us-orb--c {
@@ -74,16 +74,16 @@ html[data-bs-theme="light"] .us-splash {
 }
 
 html[data-bs-theme="light"] .us-splash__wrap > .us-orb--a {
-  background: #7fdccb;
+  background: #cffaf2;
   opacity: 0.5;
 }
 html[data-bs-theme="light"] .us-splash__wrap > .us-orb--b {
   background: #a8e8dc;
-  opacity: 0.62;
+  opacity: 0.4;
 }
 html[data-bs-theme="light"] .us-splash__wrap > .us-orb--c {
-  background: #c2e4dd;
-  opacity: 0.55;
+  background: #f5faf9;
+  opacity: 0.45;
 }
 
 .us-splash__stage {
@@ -120,8 +120,8 @@ html[data-bs-theme="light"] .us-splash__wrap > .us-orb--c {
 html[data-bs-theme="light"] .us-splash__glow {
   background: radial-gradient(
     circle,
-    rgba(24, 185, 166, 0.42),
-    rgba(24, 185, 166, 0.34) 45%,
+    rgba(24, 185, 166, 0.46),
+    rgba(24, 185, 166, 0.36) 45%,
     transparent 70%
   );
 }
@@ -139,7 +139,7 @@ html[data-bs-theme="light"] .us-splash__glow {
     from 0deg,
     transparent 0 56%,
     rgba(255, 255, 255, 0.85) 70%,
-    var(--mint-500) 80%,
+    var(--mint-400) 80%,
     rgba(255, 255, 255, 0.4) 86%,
     transparent 94%
   );
@@ -157,7 +157,7 @@ html[data-bs-theme="light"] .us-splash__ring {
     from 0deg,
     transparent 0 56%,
     rgba(11, 59, 61, 0.55) 70%,
-    #0c8b7c 80%,
+    #0f9c8c 80%,
     rgba(11, 59, 61, 0.28) 86%,
     transparent 94%
   );
@@ -234,11 +234,11 @@ html[data-bs-theme="light"] .us-splash__word .us-w {
 .us-splash__word .us-g {
   background: linear-gradient(
     100deg,
-    var(--mint-600) 0%,
-    var(--mint-500) 22%,
-    var(--mint-200) 44%,
-    var(--mint-500) 62%,
-    var(--mint-600) 100%
+    var(--gold-600) 0%,
+    var(--gold-500) 22%,
+    var(--gold-200) 44%,
+    var(--gold-500) 62%,
+    var(--gold-600) 100%
   );
   background-size: 420% 100%;
   -webkit-background-clip: text;
@@ -251,9 +251,9 @@ html[data-bs-theme="light"] .us-splash__word .us-g {
   background-image: linear-gradient(
     100deg,
     var(--teal-700) 0%,
-    #0f8c7c 26%,
-    var(--mint-500) 48%,
-    #0f8c7c 70%,
+    #0f9c8c 26%,
+    var(--gold-500) 48%,
+    #0f9c8c 70%,
     var(--teal-700) 100%
   );
 }

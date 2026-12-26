@@ -3,9 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0B3B3D" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0b3b3d" />
   <meta name="description" content="تسجيل الدخول إلى UniSpace — الشبكة الأكاديمية لطلاب الجامعات." />
   <meta property="og:title" content="UniSpace | تسجيل الدخول" />
   <meta property="og:description" content="سجّل دخولك إلى الشبكة الأكاديمية والاجتماعية للطلاب." />
@@ -14,20 +12,28 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
   <title>UniSpace | تسجيل الدخول</title>
 
-  <link rel="stylesheet" href="assets/vendor/fonts/fonts.css" />
-  <link id="bootstrap-css" rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.rtl.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..700&family=Inter:wght@400&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..700&family=Inter:wght@400&display=swap" /></noscript>
+  <link
+    id="bootstrap-css"
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+    integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb"
+    crossorigin="anonymous"
+  />
+  <link rel="stylesheet" href="assets/css/icons-subset.css" />
+  <link rel="stylesheet" href="assets/dist/unispace.bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/green-alerts.css" />
   <script src="assets/js/core/boot-guard.js"></script>
   <script src="assets/js/config/env.js"></script>
-  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="assets/css/tokens.css" />
-  <link rel="stylesheet" href="assets/css/splash.css" />
-  <link rel="stylesheet" href="assets/css/animations.css" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
-  <link rel="stylesheet" href="assets/css/components/navbar.css" />
-  <link rel="stylesheet" href="assets/css/components/post-card.css" />
-  <link rel="stylesheet" href="assets/css/components/stories.css" />
-  <link rel="stylesheet" href="assets/css/components/messenger.css" />
-  <link rel="stylesheet" href="assets/css/unispace.css" />
 </head>
 <body class="sh-auth-page">
 
@@ -43,7 +49,7 @@
           <div class="us-splash__dust" id="us-splash-dust"></div>
           <span class="us-splash__ring" id="us-splash-ring"></span>
           <div class="us-splash__logoBox" id="us-splash-tile">
-            <svg id="us-splash-logo" class="us-splash__logo us-logo" viewBox="0 0 96 96" role="img" aria-label="UniSpace"><defs><linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4FBF5"/></linearGradient><linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFF2EA"/><stop offset="1" stop-color="#8FDCCB"/></linearGradient><linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8E3D6"/><stop offset="1" stop-color="#3E9E8E"/></linearGradient><linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786A"/><stop offset="1" stop-color="#0B3B3D"/></linearGradient><linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3D"/><stop offset="1" stop-color="#072B2C"/></linearGradient><linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A3436"/><stop offset="1" stop-color="#08302F"/></linearGradient></defs><path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/><polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/><polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/><circle cx="48" cy="37" r="4" fill="#18B9A6"/><path d="M48 37 L80 40" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><g class="us-tassel"><path d="M80 40 L80 66" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18B9A6"/></g></svg>
+            <svg id="us-splash-logo" class="us-splash__logo us-logo" viewBox="0 0 96 96" role="img" aria-label="UniSpace"><defs><linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4fbf5"/></linearGradient><linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cff2ea"/><stop offset="1" stop-color="#8fdccb"/></linearGradient><linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e3d6"/><stop offset="1" stop-color="#3e9e8e"/></linearGradient><linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786a"/><stop offset="1" stop-color="#0b3b3d"/></linearGradient><linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3b3d"/><stop offset="1" stop-color="#072a2b"/></linearGradient><linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3436"/><stop offset="1" stop-color="#08302f"/></linearGradient></defs><path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/><polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/><polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/><circle cx="48" cy="37" r="4" fill="#18b9a6"/><path d="M48 37 L80 40" fill="none" stroke="#18b9a6" stroke-width="3" stroke-linecap="round"/><g class="us-tassel"><path d="M80 40 L80 66" fill="none" stroke="#18b9a6" stroke-width="3" stroke-linecap="round"/><path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18b9a6"/></g></svg>
           </div>
         </div>
         <div class="us-splash__word" id="us-splash-word"><span class="us-w">U</span><span class="us-w">n</span><span class="us-w">i</span><span class="us-g">S</span><span class="us-g">p</span><span class="us-g">a</span><span class="us-g">c</span><span class="us-g">e</span></div>
@@ -68,10 +74,10 @@
 
         <div class="card sh-card overflow-hidden">
           <div class="row g-0">
-            <div class="col-md-5 sh-auth-aside p-4 text-white d-none d-md-flex flex-column justify-content-center">
+            <div class="col-md-5 sh-auth-aside p-4 text-white d-none d-md-flex flex-column justify-content-between">
               <div>
                 <div class="d-flex align-items-center gap-2 mb-4">
-                  <span class="us-lockup us-lockup--lg"><svg class="us-logo" viewBox="0 0 96 96" role="img" aria-label="UniSpace"><defs><linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4FBF5"/></linearGradient><linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFF2EA"/><stop offset="1" stop-color="#8FDCCB"/></linearGradient><linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8E3D6"/><stop offset="1" stop-color="#3E9E8E"/></linearGradient><linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786A"/><stop offset="1" stop-color="#0B3B3D"/></linearGradient><linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3D"/><stop offset="1" stop-color="#072B2C"/></linearGradient><linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A3436"/><stop offset="1" stop-color="#08302F"/></linearGradient></defs><path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/><polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/><polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/><circle cx="48" cy="37" r="4" fill="#18B9A6"/><path d="M48 37 L80 40" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><g class="us-tassel"><path d="M80 40 L80 66" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18B9A6"/></g></svg><span class="us-lockup__text"><span class="us-wordmark" dir="ltr">UniSpace</span><span class="us-tagline">University social &amp; study platform</span></span></span>
+                  <span class="us-lockup us-lockup--lg"><svg class="us-logo" viewBox="0 0 96 96" role="img" aria-label="UniSpace"><defs><linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4fbf5"/></linearGradient><linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cff2ea"/><stop offset="1" stop-color="#8fdccb"/></linearGradient><linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e3d6"/><stop offset="1" stop-color="#3e9e8e"/></linearGradient><linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786a"/><stop offset="1" stop-color="#0b3b3d"/></linearGradient><linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3b3d"/><stop offset="1" stop-color="#072a2b"/></linearGradient><linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3436"/><stop offset="1" stop-color="#08302f"/></linearGradient></defs><path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/><polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/><polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/><circle cx="48" cy="37" r="4" fill="#18b9a6"/><path d="M48 37 L80 40" fill="none" stroke="#18b9a6" stroke-width="3" stroke-linecap="round"/><g class="us-tassel"><path d="M80 40 L80 66" fill="none" stroke="#18b9a6" stroke-width="3" stroke-linecap="round"/><path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18b9a6"/></g></svg><span class="us-lockup__text"><span class="us-wordmark" dir="ltr">UniSpace</span><span class="us-tagline">University social &amp; study platform</span></span></span>
                 </div>
                 <h5 class="fw-bold mb-2" data-i18n="loginHeroTitle">مرحباً بعودتك إلى UniSpace</h5>
                 <p class="small opacity-75 mb-4" data-i18n="loginHeroDesc">
@@ -138,32 +144,49 @@
                 </button>
               </form>
 
-              <!-- Demo accounts: shown whenever the build runs on mock data -->
-              <div class="border-top pt-3" id="demo-accounts-section">
-                <div class="x-small text-body-secondary fw-semibold mb-2" data-i18n="quickDemoLoginLabel">
-                  أو اختر دخولاً سريعاً للتجربة:
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                  <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" data-quick-login="student">
-                    <i class="bi bi-mortarboard-fill me-1"></i>
-                    <span data-i18n="quickLoginStudent">دخول كطالب (أحمد علاء)</span>
-                  </button>
-                  <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" data-quick-login="mariam">
-                    <i class="bi bi-person-check-fill me-1"></i>
-                    <span data-i18n="quickLoginMariam">دخول كطالبة (مريم طارق)</span>
-                  </button>
-                  <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" data-quick-login="admin">
-                    <i class="bi bi-shield-lock-fill me-1"></i>
-                    <span data-i18n="quickLoginAdmin">دخول كأدمن</span>
-                  </button>
-                  <button type="button" class="btn btn-outline-warning btn-sm flex-grow-1" data-quick-login="pending">
-                    <i class="bi bi-clock-history me-1"></i>
-                    <span data-i18n="quickLoginPending">حساب قيد المراجعة (Pending)</span>
-                  </button>
-                  <button type="button" class="btn btn-outline-secondary btn-sm flex-grow-1" data-quick-login="rejected">
-                    <i class="bi bi-x-octagon-fill me-1"></i>
-                    <span data-i18n="quickLoginRejected">حساب مرفوض الكارنيه (للتجربة)</span>
-                  </button>
+              <!-- Demo accounts: a review aid. Folded behind a labelled disclosure,
+                   and removed entirely by main.js on a live-API build. ?demo=1 opens it. -->
+              <div class="border-top pt-3 mt-3 d-none" id="demo-accounts-section">
+                <button
+                  type="button"
+                  class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold sh-demo-toggle"
+                  id="demo-accounts-toggle"
+                  aria-expanded="false"
+                  aria-controls="demo-accounts-body"
+                >
+                  <i class="bi bi-person-badge me-1"></i>
+                  <span data-i18n="demoAccountsToggle">حسابات تجريبية جاهزة للعرض</span>
+                  <i class="bi bi-chevron-down ms-1"></i>
+                </button>
+                <div class="pt-2 d-none" id="demo-accounts-body">
+                  <div class="x-small text-body-secondary fw-semibold mb-2" data-i18n="quickDemoLoginLabel">
+                    أو اختر دخولاً سريعاً للتجربة:
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" data-quick-login="student">
+                      <i class="bi bi-mortarboard-fill me-1"></i>
+                      <span data-i18n="quickLoginStudent">دخول كطالب (أحمد علاء)</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" data-quick-login="mariam">
+                      <i class="bi bi-person-check-fill me-1"></i>
+                      <span data-i18n="quickLoginMariam">دخول كطالبة (مريم طارق)</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-warning btn-sm flex-grow-1" data-quick-login="pending">
+                      <i class="bi bi-clock-history me-1"></i>
+                      <span data-i18n="quickLoginPending">حساب قيد المراجعة (Pending)</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-danger btn-sm flex-grow-1" data-quick-login="rejected">
+                      <i class="bi bi-x-octagon-fill me-1"></i>
+                      <span data-i18n="quickLoginRejected">حساب مرفوض الكارنيه (للتجربة)</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm flex-grow-1" data-quick-login="admin">
+                      <i class="bi bi-shield-lock-fill me-1"></i>
+                      <span data-i18n="quickLoginAdmin">دخول كأدمن</span>
+                    </button>
+                  </div>
+                  <div class="x-small text-body-secondary mt-2" data-i18n="demoAccountsHint">
+                    دخول بضغطة واحدة لعرض الأدوار المختلفة. كلمات مرور هذه الحسابات غير منشورة.
+                  </div>
                 </div>
               </div>
             </div>
@@ -176,19 +199,12 @@
   <!-- Toast Container -->
   <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <script defer src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script defer src="assets/js/core/i18n.js"></script>
-  <script defer src="assets/js/core/http.js"></script>
-  <script defer src="assets/js/core/store.js"></script>
-  <script defer src="assets/js/core/ui-utils.js"></script>
-  <script defer src="assets/js/core/brand.js"></script>
-  <script defer src="assets/js/core/splash.js"></script>
-  <script defer src="assets/js/services/authService.js"></script>
-  <script defer src="assets/js/modules/layout.js"></script>
-  <script defer src="assets/js/modules/navbar.js"></script>
-  <script defer src="assets/js/modules/authVerification.js"></script>
-  <script defer src="assets/js/modules/themeLanguage.js"></script>
-  <script defer src="assets/js/modules/authEvents.js"></script>
-  <script defer src="assets/js/main.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script defer src="assets/dist/unispace.bundle.min.js"></script>
 </body>
 </html>

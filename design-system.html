@@ -3,17 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0B3B3D" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0b3b3d" />
   <meta name="description" content="UniSpace Design System — green-glass tokens, components and rules." />
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
   <title>UniSpace | Design System</title>
 
-  <link rel="stylesheet" href="assets/vendor/fonts/fonts.css" />
-  <link id="bootstrap-css" rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.rtl.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..700&family=Inter:wght@400&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..700&family=Inter:wght@400&display=swap" /></noscript>
+  <link
+    id="bootstrap-css"
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+    integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb"
+    crossorigin="anonymous"
+  />
   <script src="assets/js/core/boot-guard.js"></script>
-  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+"
+    crossorigin="anonymous"
+  />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/splash.css" />
   <link rel="stylesheet" href="assets/css/animations.css" />
@@ -29,7 +47,7 @@
     }
     .ds-token-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: var(--fs-2xs);
+      font-size: 0.72rem;
       color: var(--text-faint);
       direction: ltr;
       unicode-bidi: isolate;
@@ -62,7 +80,7 @@
           <div class="us-splash__dust" id="us-splash-dust"></div>
           <span class="us-splash__ring" id="us-splash-ring"></span>
           <div class="us-splash__logoBox" id="us-splash-tile">
-            <svg id="us-splash-logo" class="us-splash__logo us-logo" viewBox="0 0 96 96" role="img" aria-label="UniSpace"><defs><linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4FBF5"/></linearGradient><linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFF2EA"/><stop offset="1" stop-color="#8FDCCB"/></linearGradient><linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8E3D6"/><stop offset="1" stop-color="#3E9E8E"/></linearGradient><linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786A"/><stop offset="1" stop-color="#0B3B3D"/></linearGradient><linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3D"/><stop offset="1" stop-color="#072B2C"/></linearGradient><linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A3436"/><stop offset="1" stop-color="#08302F"/></linearGradient></defs><path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/><polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/><polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/><circle cx="48" cy="37" r="4" fill="#18B9A6"/><path d="M48 37 L80 40" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><g class="us-tassel"><path d="M80 40 L80 66" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18B9A6"/></g></svg>
+            <svg id="us-splash-logo" class="us-splash__logo us-logo" viewBox="0 0 96 96" role="img" aria-label="UniSpace"><defs><linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4fbf5"/></linearGradient><linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cff2ea"/><stop offset="1" stop-color="#8fdccb"/></linearGradient><linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e3d6"/><stop offset="1" stop-color="#3e9e8e"/></linearGradient><linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786a"/><stop offset="1" stop-color="#0b3b3d"/></linearGradient><linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3b3d"/><stop offset="1" stop-color="#072a2b"/></linearGradient><linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3436"/><stop offset="1" stop-color="#08302f"/></linearGradient></defs><path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/><polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/><polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/><circle cx="48" cy="37" r="4" fill="#18b9a6"/><path d="M48 37 L80 40" fill="none" stroke="#18b9a6" stroke-width="3" stroke-linecap="round"/><g class="us-tassel"><path d="M80 40 L80 66" fill="none" stroke="#18b9a6" stroke-width="3" stroke-linecap="round"/><path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18b9a6"/></g></svg>
           </div>
         </div>
         <div class="us-splash__word" id="us-splash-word"><span class="us-w">U</span><span class="us-w">n</span><span class="us-w">i</span><span class="us-g">S</span><span class="us-g">p</span><span class="us-g">a</span><span class="us-g">c</span><span class="us-g">e</span></div>
@@ -76,7 +94,7 @@
   <header class="container-xxl mb-4">
     <nav class="navbar sh-navbar py-2 px-3 rounded-4">
       <a class="navbar-brand us-lockup us-lockup--nav m-0" href="index.html">
-        <svg class="us-logo" viewBox="0 0 96 96" role="img" aria-label="UniSpace"><defs><linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4FBF5"/></linearGradient><linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFF2EA"/><stop offset="1" stop-color="#8FDCCB"/></linearGradient><linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8E3D6"/><stop offset="1" stop-color="#3E9E8E"/></linearGradient><linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786A"/><stop offset="1" stop-color="#0B3B3D"/></linearGradient><linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3D"/><stop offset="1" stop-color="#072B2C"/></linearGradient><linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A3436"/><stop offset="1" stop-color="#08302F"/></linearGradient></defs><path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/><polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/><polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/><circle cx="48" cy="37" r="4" fill="#18B9A6"/><path d="M48 37 L80 40" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><g class="us-tassel"><path d="M80 40 L80 66" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18B9A6"/></g></svg>
+        <svg class="us-logo" viewBox="0 0 96 96" role="img" aria-label="UniSpace"><defs><linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4fbf5"/></linearGradient><linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cff2ea"/><stop offset="1" stop-color="#8fdccb"/></linearGradient><linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e3d6"/><stop offset="1" stop-color="#3e9e8e"/></linearGradient><linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786a"/><stop offset="1" stop-color="#0b3b3d"/></linearGradient><linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3b3d"/><stop offset="1" stop-color="#072a2b"/></linearGradient><linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3436"/><stop offset="1" stop-color="#08302f"/></linearGradient></defs><path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/><polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/><polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/><circle cx="48" cy="37" r="4" fill="#18b9a6"/><path d="M48 37 L80 40" fill="none" stroke="#18b9a6" stroke-width="3" stroke-linecap="round"/><g class="us-tassel"><path d="M80 40 L80 66" fill="none" stroke="#18b9a6" stroke-width="3" stroke-linecap="round"/><path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18b9a6"/></g></svg>
         <span class="us-lockup__text">
           <span class="us-wordmark" dir="ltr">UniSpace</span>
           <span class="us-tagline">Design system</span>
@@ -95,7 +113,7 @@
 
   <main class="container-xxl">
     <div class="card sh-card p-4 mb-4">
-      <span class="badge text-bg-warning mb-2">Design System v2.0 — green glass</span>
+      <span class="badge text-bg-warning mb-2">Design System v2.0 — blue &amp; gold glass</span>
       <h1 class="h3 fw-bold mb-1">UniSpace Design System &amp; Token Reference</h1>
       <p class="small text-body-secondary mb-0">
         مرجع الألوان والخطوط والمكونات في الوضعين الداكن والفاتح، بأسماء متغيرات <code>tokens.css</code> ونمط الزجاج <code>unispace.css</code>.
@@ -107,130 +125,70 @@
       <h2 class="h5 fw-bold mb-3"><i class="bi bi-palette-fill text-primary me-2"></i>1. لوحة الألوان (Brand Tokens)</h2>
       <div class="row g-3">
         <div class="col-6 col-md-3">
-          <div class="ds-swatch" style="background:#0B3B3D"></div>
-          <div class="small fw-bold mt-2">Deep teal</div>
-          <div class="ds-token-code">--teal-700: #0B3B3D</div>
+          <div class="ds-swatch" style="background:#0b3b3d"></div>
+          <div class="small fw-bold mt-2">Deep navy</div>
+          <div class="ds-token-code">--teal-700: #0b3b3d</div>
         </div>
         <div class="col-6 col-md-3">
-          <div class="ds-swatch" style="background:#18B9A6"></div>
-          <div class="small fw-bold mt-2">Mint</div>
-          <div class="ds-token-code">--mint-500: #18B9A6</div>
+          <div class="ds-swatch" style="background:#18b9a6"></div>
+          <div class="small fw-bold mt-2">Gold</div>
+          <div class="ds-token-code">--gold-500: #18b9a6</div>
         </div>
         <div class="col-6 col-md-3">
-          <div class="ds-swatch" style="background:#7FE3D2"></div>
-          <div class="small fw-bold mt-2">Mint light</div>
-          <div class="ds-token-code">--mint-300: #7FE3D2</div>
+          <div class="ds-swatch" style="background:#7fe3d2"></div>
+          <div class="small fw-bold mt-2">Gold light</div>
+          <div class="ds-token-code">--gold-300: #7fe3d2</div>
         </div>
         <div class="col-6 col-md-3">
-          <div class="ds-swatch" style="background:#CFFAF2"></div>
-          <div class="small fw-bold mt-2">Mint pale</div>
-          <div class="ds-token-code">--mint-200: #CFFAF2</div>
+          <div class="ds-swatch" style="background:#cffaf2"></div>
+          <div class="small fw-bold mt-2">Gold pale</div>
+          <div class="ds-token-code">--gold-200: #cffaf2</div>
         </div>
         <div class="col-6 col-md-3">
-          <div class="ds-swatch" style="background:#0E4F49"></div>
-          <div class="small fw-bold mt-2">Teal 600</div>
-          <div class="ds-token-code">--teal-600: #0E4F49</div>
+          <div class="ds-swatch" style="background:#0e4f49"></div>
+          <div class="small fw-bold mt-2">Navy 600</div>
+          <div class="ds-token-code">--teal-600: #0e4f49</div>
         </div>
         <div class="col-6 col-md-3">
-          <div class="ds-swatch" style="background:#04191A"></div>
+          <div class="ds-swatch" style="background:#04191a"></div>
           <div class="small fw-bold mt-2">Ink</div>
-          <div class="ds-token-code">--teal-900: #04191A</div>
+          <div class="ds-token-code">--teal-900: #04191a</div>
         </div>
         <div class="col-6 col-md-3">
-          <div class="ds-swatch" style="background:#EFF5F5"></div>
+          <div class="ds-swatch" style="background:#f2f5fc"></div>
           <div class="small fw-bold mt-2">Page</div>
-          <div class="ds-token-code">--page: #EFF5F5</div>
+          <div class="ds-token-code">--page: #f2f5fc</div>
         </div>
         <div class="col-6 col-md-3">
-          <div class="ds-swatch" style="background:rgba(255,255,255,.1); backdrop-filter: blur(8px)"></div>
+          <div class="ds-swatch" style="background:rgba(255,255,255,.115); backdrop-filter: blur(8px)"></div>
           <div class="small fw-bold mt-2">Glass surface</div>
-          <div class="ds-token-code">--surface (dark) .10</div>
+          <div class="ds-token-code">--surface (dark) .115</div>
         </div>
       </div>
     </section>
 
     <!-- 2. Typography -->
     <section class="card sh-card p-4 mb-4">
-      <h2 class="h5 fw-bold mb-3"><i class="bi bi-shield-check text-primary me-2"></i>2. ألوان الحالة (Status Colours)</h2>
-      <p class="small text-body-secondary">
-        ثلاث حالات فقط، ولكل واحدة لون واحد في كل الصفحات: المعتمد نعناعي، قيد المراجعة كهرماني، المرفوض
-        عنابي غامق. الأحمر محجوز للمعنى التدميري ولا يأتي أبدًا من Bootstrap الافتراضي.
-      </p>
-      <div class="row g-3 mb-3">
-        <div class="col-6 col-md-3">
-          <div class="ds-swatch" style="background:#18B9A6"></div>
-          <div class="small fw-semibold mt-2">success-500</div>
-          <div class="x-small text-body-secondary">#18B9A6 · معتمد / تم التوثيق</div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="ds-swatch" style="background:#F0B64B"></div>
-          <div class="small fw-semibold mt-2">warning-400</div>
-          <div class="x-small text-body-secondary">#F0B64B · قيد المراجعة</div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="ds-swatch" style="background:#C8445A"></div>
-          <div class="small fw-semibold mt-2">danger-500</div>
-          <div class="x-small text-body-secondary">#C8445A · مرفوض / حذف</div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="ds-swatch" style="background:#F08A97"></div>
-          <div class="small fw-semibold mt-2">danger-400</div>
-          <div class="x-small text-body-secondary">#F08A97 · نص الخطر على الداكن</div>
-        </div>
-      </div>
-      <div class="d-flex flex-wrap align-items-center gap-2">
-        <button type="button" class="btn btn-success btn-sm">قبول وتفعيل الحساب</button>
-        <button type="button" class="btn btn-danger btn-sm">رفض</button>
-        <span class="badge text-bg-success">تم التوثيق</span>
-        <span class="badge text-bg-warning">قيد المراجعة</span>
-        <span class="badge text-bg-danger">مرفوض</span>
-        <span class="badge sh-badge-official">رسمي</span>
-        <span class="badge rounded-pill sh-counter">3</span>
-        <span class="badge rounded-pill sh-count">2</span>
-      </div>
-      <p class="x-small text-body-secondary mt-3 mb-0">
-        العدادات (الجرس، الشات، التابات) معلومات لا أخطاء: <code>.sh-counter</code> نعناعي،
-        و<code>.sh-count</code> محايد لأعداد التابات. تسجيل الخروج إجراء عادي، لذا يستخدم زرًا محايدًا لا أحمر.
-      </p>
-    </section>
-
-    <section class="card sh-card p-4 mb-4">
-      <h2 class="h5 fw-bold mb-3"><i class="bi bi-type text-primary me-2"></i>3. الخطوط (Cairo للعربية / Inter للإنجليزية)</h2>
-      <p class="small text-body-secondary">
-        سبع خطوات فقط. أي مقاس في المشروع لازم يكون واحد منها، وممنوع
-        <code>font-size</code> مكتوب بالإيد جوه العنصر.
-      </p>
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-type text-primary me-2"></i>2. الخطوط (Cairo للعربية / Inter للإنجليزية)</h2>
       <div class="row g-3">
         <div class="col-md-6">
-          <div class="ds-token-code mb-1">--fs-2xl · 32 · أرقام البطل</div>
-          <div class="fw-bold" style="font-size:var(--fs-2xl);line-height:1.1">1244</div>
-          <div class="ds-token-code mt-3 mb-1">--fs-xl · 24 · عنوان صفحة</div>
-          <div class="fw-bold" style="font-size:var(--fs-xl);line-height:1.2">UniSpace — مساحة الجامعة</div>
-          <div class="ds-token-code mt-3 mb-1">--fs-lg · 18 · عنوان كارت</div>
-          <div class="fw-bold" style="font-size:var(--fs-lg)">كروت الزجاج الأخضر</div>
-          <div class="ds-token-code mt-3 mb-1">--fs-md · 16 · نص مميز</div>
-          <div style="font-size:var(--fs-md)">نص مميز داخل المحتوى.</div>
+          <div class="ds-token-code mb-1">page title · 26px / 800</div>
+          <div class="fw-bold" style="font-size:26px;line-height:1.2">UniSpace — مساحة الجامعة</div>
+          <div class="ds-token-code mt-3 mb-1">card title · 22px / 800</div>
+          <div class="fw-bold" style="font-size:22px">كروت الزجاج الأزرق والذهبي</div>
         </div>
         <div class="col-md-6">
-          <div class="ds-token-code mb-1">--fs-sm · 15 · نص الواجهة الافتراضي</div>
-          <p class="mb-2" style="font-size:var(--fs-sm)">نص عادي على سطح زجاجي، بتباين عالٍ في الوضعين. Body copy stays readable on glass in both modes.</p>
-          <div class="ds-token-code mb-1">--fs-xs · 13 · نص ثانوي</div>
-          <div class="text-body-secondary" style="font-size:var(--fs-xs)">كلية الحاسبات · الفرقة الثالثة</div>
-          <div class="ds-token-code mt-3 mb-1">--fs-2xs · 12 · ميتا وعدادات</div>
-          <div class="text-body-secondary" style="font-size:var(--fs-2xs)">منذ 25 دقيقة · 2.4 MB</div>
-          <div class="ds-token-code mt-3 mb-1">label · 11 uppercase · .12em</div>
+          <div class="ds-token-code mb-1">body · 14px / 1.5</div>
+          <p class="mb-2">نص عادي على سطح زجاجي، بتباين عالٍ في الوضعين. Body copy stays readable on glass in both modes.</p>
+          <div class="ds-token-code mb-1">label · 11px uppercase · .12em</div>
           <div class="form-label mb-0">Student email</div>
         </div>
       </div>
-      <p class="x-small text-body-secondary mt-3 mb-0">
-        التباين: النص الأساسي 7:1، والنص الثانوي <code>--text-muted</code> فوق 4.5:1 على أفتح سطح زجاجي في الوضعين.
-        <code>--text-faint</code> للعناصر المعطّلة والزخرفة فقط، مش لنص بيقول معلومة.
-      </p>
     </section>
 
     <!-- 3. Components -->
     <section class="card sh-card p-4 mb-4">
-      <h2 class="h5 fw-bold mb-3"><i class="bi bi-grid-3x3-gap-fill text-primary me-2"></i>4. المكونات (Components)</h2>
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-grid-3x3-gap-fill text-primary me-2"></i>3. المكونات (Components)</h2>
       <div class="row g-3">
         <div class="col-md-6">
           <div class="card sh-card p-3 ds-stack">
@@ -238,10 +196,9 @@
             <button type="button" class="btn btn-outline-primary w-100">زر ثانوي — Outline</button>
             <button type="button" class="btn btn-outline-secondary w-100">زر شبحي — Ghost</button>
             <div class="d-flex gap-2">
-              <span class="badge text-bg-primary">Mint</span>
+              <span class="badge text-bg-primary">Gold</span>
               <span class="badge text-bg-warning">Pending</span>
-              <span class="badge text-bg-danger">Rejected</span>
-              <span class="badge rounded-pill sh-counter">3</span>
+              <span class="badge text-bg-danger">3</span>
             </div>
           </div>
         </div>
@@ -278,47 +235,7 @@
 
     <!-- 4. Spacing & radius -->
     <section class="card sh-card p-4">
-      <h2 class="h5 fw-bold mb-3"><i class="bi bi-rulers text-primary me-2"></i>5. المسافات والانحناءات (Spacing &amp; Radius)</h2>
-      <div class="row g-3 mb-4">
-        <div class="col-md-7">
-          <div class="ds-token-code mb-2">انحناءات (Radius) · أربع خطوات + تفاصيل 2-8px</div>
-          <div class="d-flex flex-wrap gap-3 align-items-end">
-            <div class="text-center">
-              <div style="width:76px;height:56px;background:rgba(24,185,166,.18);border:1px solid rgba(24,185,166,.45);border-radius:var(--r-card)"></div>
-              <div class="x-small text-body-secondary mt-1">--r-card 26</div>
-            </div>
-            <div class="text-center">
-              <div style="width:76px;height:56px;background:rgba(24,185,166,.18);border:1px solid rgba(24,185,166,.45);border-radius:var(--r-lg)"></div>
-              <div class="x-small text-body-secondary mt-1">--r-lg 18</div>
-            </div>
-            <div class="text-center">
-              <div style="width:76px;height:56px;background:rgba(24,185,166,.18);border:1px solid rgba(24,185,166,.45);border-radius:var(--r-control)"></div>
-              <div class="x-small text-body-secondary mt-1">--r-control 14</div>
-            </div>
-            <div class="text-center">
-              <div style="width:76px;height:56px;background:rgba(24,185,166,.18);border:1px solid rgba(24,185,166,.45);border-radius:var(--r-chip)"></div>
-              <div class="x-small text-body-secondary mt-1">--r-chip 10</div>
-            </div>
-            <div class="text-center">
-              <div style="width:76px;height:56px;background:rgba(24,185,166,.18);border:1px solid rgba(24,185,166,.45);border-radius:var(--r-pill)"></div>
-              <div class="x-small text-body-secondary mt-1">--r-pill</div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-5">
-          <div class="ds-token-code mb-2">أيقونات على شبكة 4px</div>
-          <div class="d-flex align-items-center gap-4">
-            <div class="text-center"><i class="bi bi-bell sh-icon-16 text-body"></i><div class="x-small text-body-secondary mt-1">16</div></div>
-            <div class="text-center"><i class="bi bi-bell sh-icon-20 text-body"></i><div class="x-small text-body-secondary mt-1">20</div></div>
-            <div class="text-center"><i class="bi bi-bell sh-icon-24 text-body"></i><div class="x-small text-body-secondary mt-1">24</div></div>
-            <div class="text-center"><i class="bi bi-bell sh-icon-32 text-body"></i><div class="x-small text-body-secondary mt-1">32</div></div>
-          </div>
-          <p class="x-small text-body-secondary mt-2 mb-0">
-            الأيقونات في التنقل ممتلئة (fill)، وفي المحتوى خطية. المقاس من <code>.sh-icon-*</code>،
-            مش من <code>fs-*</code> بتاعة النصوص.
-          </p>
-        </div>
-      </div>
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-rulers text-primary me-2"></i>4. المسافات والانحناءات (Spacing &amp; Radius)</h2>
       <div class="row g-3 align-items-end">
         <div class="col-6 col-md-2">
           <div class="ds-spacing-bar" style="width:8px"></div>
@@ -361,6 +278,35 @@
   </main>
 
   <script defer src="assets/js/core/splash.js"></script>
-  <script defer src="assets/js/core/ds-theme.js"></script>
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById("ds-theme-toggle");
+      var themeIcon = document.getElementById("ds-theme-icon");
+      var langBtn = document.getElementById("ds-lang-toggle");
+
+      function paintIcon() {
+        var dark = html.getAttribute("data-bs-theme") !== "light";
+        themeIcon.className = dark ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
+      }
+
+      themeBtn.addEventListener("click", function () {
+        var next = html.getAttribute("data-bs-theme") === "light" ? "dark" : "light";
+        html.setAttribute("data-bs-theme", next);
+        html.setAttribute("data-theme", next);
+        try { localStorage.setItem("sh_theme", next); } catch (e) {}
+        paintIcon();
+      });
+
+      langBtn.addEventListener("click", function () {
+        var next = html.getAttribute("lang") === "ar" ? "en" : "ar";
+        html.setAttribute("lang", next);
+        html.setAttribute("dir", next === "ar" ? "rtl" : "ltr");
+        try { localStorage.setItem("sh_lang", next); } catch (e) {}
+      });
+
+      paintIcon();
+    })();
+  </script>
 </body>
 </html>

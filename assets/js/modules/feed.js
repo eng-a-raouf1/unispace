@@ -47,7 +47,7 @@ window.StudentHub.Modules.Feed = (() => {
       question: { cls: "text-bg-warning", label: t("typeQuestion"), icon: "bi-question-circle-fill" },
       academic: { cls: "text-bg-primary-soft", label: t("typeAcademic"), icon: "bi-mortarboard-fill" },
       social: { cls: "text-bg-info", label: t("typeSocial"), icon: "bi-calendar-event-fill" },
-      announcement: { cls: "sh-badge-official", label: t("typeAnnouncement"), icon: "bi-megaphone-fill" }
+      announcement: { cls: "text-bg-danger", label: t("typeAnnouncement"), icon: "bi-megaphone-fill" }
     };
     return map[type] || map.academic;
   }
@@ -116,10 +116,10 @@ window.StudentHub.Modules.Feed = (() => {
     const attachHtml = post.attachment
       ? `<div class="p-2 px-3 rounded-3 bg-body-tertiary border d-flex align-items-center justify-content-between gap-2 mb-3 sh-attach-card">
            <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
-             <i class="bi bi-file-earmark-pdf-fill sh-file-ico fs-4 flex-shrink-0"></i>
+             <i class="bi bi-file-earmark-pdf-fill text-danger fs-4 flex-shrink-0"></i>
              <div class="min-w-0 flex-grow-1">
                <div class="small fw-semibold sh-break-filename">${escapeHtml(post.attachment.name)}</div>
-               <div class="x-small text-body-secondary">${escapeHtml(post.attachment.size)}</div>
+               <div class="x-small text-body-secondary"><span class="sh-file-size">${escapeHtml(post.attachment.size)}</span></div>
              </div>
            </div>
            <span class="badge text-bg-primary-soft flex-shrink-0">PDF</span>
@@ -129,7 +129,7 @@ window.StudentHub.Modules.Feed = (() => {
     const authorAttr = post.user_id !== 1 ? `data-view-peer-profile="${post.user_id}"` : "";
 
     return `
-      <article class="card sh-card sh-post-card ${post.isOfficial ? "sh-post-official" : ""}" data-post-id="${
+      <article class="card sh-card sh-post-card ${post.isOfficial ? "border-danger-subtle" : ""}" data-post-id="${
         post.post_id
       }">
         <div class="card-body">
@@ -177,10 +177,8 @@ window.StudentHub.Modules.Feed = (() => {
                   : ""
               }
               <div class="dropdown">
-                <button class="btn btn-sm btn-link text-body-secondary p-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="${escapeHtml(
-                  t("postOptionsAria")
-                )}" title="${escapeHtml(t("postOptionsAria"))}">
-                  <i class="bi bi-three-dots sh-icon-20"></i>
+                <button class="btn btn-sm btn-link text-body-secondary p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="bi bi-three-dots"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
                   <li>
@@ -197,7 +195,7 @@ window.StudentHub.Modules.Feed = (() => {
                           <button type="button" class="dropdown-item d-flex align-items-center gap-2" data-mute-user="${
                             post.user_id
                           }">
-                            <i class="bi bi-volume-mute-fill text-warning"></i>
+                            <i class="bi bi-volume-mute-fill text-primary"></i>
                             <span>${escapeHtml(t("muteUserBtn"))}</span>
                           </button>
                         </li>
@@ -242,7 +240,7 @@ window.StudentHub.Modules.Feed = (() => {
               <i class="bi ${badge.icon} me-1"></i>${escapeHtml(badge.label)}
             </span>
           </div>
-          <p class="mb-3 lh-base">${escapeHtml(loc(post.content))}</p>
+          <p class="mb-3 lh-base sh-post-body">${escapeHtml(loc(post.content))}</p>
           ${repostHtml}
           ${mediaHtml}
           ${attachHtml}
@@ -357,7 +355,7 @@ window.StudentHub.Modules.Feed = (() => {
                         )}</span>
                         <span class="x-small text-body-secondary">${escapeHtml(loc(c.createdAt))}</span>
                       </div>
-                      <div class="small mt-1">${escapeHtml(loc(c.content))}</div>
+                      <div class="small mt-1 sh-comment-text">${escapeHtml(loc(c.content))}</div>
                     </div>
                     <div class="d-flex align-items-center gap-3 px-2 mt-1 x-small text-body-secondary">
                       <button type="button" class="btn btn-link p-0 x-small text-decoration-none fw-semibold ${
@@ -419,7 +417,7 @@ window.StudentHub.Modules.Feed = (() => {
           g.group_id
         }">
           <div class="d-flex align-items-center gap-2">
-            <span class="sh-avatar sh-avatar-sm text-bg-primary-soft rounded-3">
+            <span class="sh-avatar sh-avatar--icon sh-avatar-sm text-bg-primary-soft rounded-3">
               <i class="bi ${g.icon}"></i>
             </span>
             <div>
@@ -633,7 +631,7 @@ window.StudentHub.Modules.Feed = (() => {
                     ${escapeHtml(loc(p.initials))}
                   </span>
                   <div class="x-small fw-bold text-truncate">${escapeHtml(loc(p.full_name))}</div>
-                  <div class="text-body-secondary text-truncate" style="font-size:var(--fs-2xs)">${escapeHtml(
+                  <div class="text-body-secondary text-truncate" style="font-size:0.68rem">${escapeHtml(
                     mutualStr || loc(p.faculty)
                   )}</div>
                 </div>
@@ -734,7 +732,7 @@ window.StudentHub.Modules.Feed = (() => {
                       ${escapeHtml(loc(p.initials))}
                     </span>
                     <div class="x-small fw-bold text-truncate">${escapeHtml(loc(p.full_name))}</div>
-                    <div class="text-body-secondary text-truncate" style="font-size:var(--fs-2xs)">${escapeHtml(
+                    <div class="text-body-secondary text-truncate" style="font-size:0.68rem">${escapeHtml(
                       mutualStr || loc(p.faculty)
                     )}</div>
                   </div>
@@ -872,7 +870,7 @@ window.StudentHub.Modules.Feed = (() => {
         ? `<img src="${escapeHtml(safeUrl)}" class="rounded-2" style="max-height:110px;max-width:160px;object-fit:cover" loading="lazy" alt="preview" />`
         : att.type === "video" && safeUrl
           ? `<video src="${escapeHtml(safeUrl)}" class="rounded-2 bg-dark" style="max-height:110px;max-width:180px" muted controls></video>`
-          : `<i class="bi bi-file-earmark-pdf-fill sh-file-ico fs-3 flex-shrink-0"></i>`;
+          : `<i class="bi bi-file-earmark-pdf-fill text-danger fs-3 flex-shrink-0"></i>`;
 
     box.innerHTML = `
       <div class="d-flex align-items-center justify-content-between gap-2 sh-attach-card">
@@ -880,7 +878,7 @@ window.StudentHub.Modules.Feed = (() => {
           ${previewInner}
           <div class="min-w-0 flex-grow-1">
             <div class="small fw-semibold sh-break-filename">${escapeHtml(att.name)}</div>
-            <div class="x-small text-body-secondary">${escapeHtml(att.size)}</div>
+            <div class="x-small text-body-secondary"><span class="sh-file-size">${escapeHtml(att.size)}</span></div>
           </div>
         </div>
         <button type="button" class="btn btn-sm btn-outline-danger rounded-circle flex-shrink-0" id="clear-composer-att-btn" title="${escapeHtml(

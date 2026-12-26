@@ -122,43 +122,8 @@ window.StudentHub.Store = (() => {
     rebuildFriendsForUser(data, acct.user_id);
   };
 
-  // Demo build: the first visit to an app page starts signed in as a seeded
-  // account, so the site is usable straight away with no backend. Once a
-  // session exists (including an explicit sign-out) this never runs again.
-  const seedDemoSession = () => {
-    const cfg = window.StudentHub.Config;
-    if (!cfg || !cfg.USE_MOCK_API) return null;
-    const pageName = document?.documentElement?.getAttribute?.("data-sh-page") || "student";
-    if (pageName !== "student" && pageName !== "verification" && pageName !== "admin") return null;
-    let raw = null;
-    try {
-      raw = localStorage.getItem(STORAGE_KEYS.SESSION);
-    } catch (_) {
-      raw = null;
-    }
-    if (raw !== null) return null;
-    if (typeof window.StudentHub.MockData !== "function") return null;
-    const seed = window.StudentHub.MockData();
-    const account =
-      pageName === "admin"
-        ? (seed.authAccounts || []).find((a) => a.role === "admin") || seed.currentUser
-        : seed.currentUser;
-    if (!account) return null;
-    const demoSession = {
-      isAuthenticated: true,
-      userId: account.user_id,
-      role: account.role || "student",
-      verification_status: account.verification_status || "approved",
-      demo: true
-    };
-    try {
-      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(demoSession));
-    } catch (_) {}
-    return demoSession;
-  };
-
   const createInitialState = () => {
-    const sess = loadJsonStorage(STORAGE_KEYS.SESSION, null) || seedDemoSession();
+    const sess = loadJsonStorage(STORAGE_KEYS.SESSION, null);
     const data = createInitialData();
     hydrateUserFromSession(data, sess);
     const isAuth = Boolean(sess && sess.isAuthenticated);

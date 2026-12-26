@@ -81,12 +81,12 @@ html[data-bs-theme="dark"] .sh-navbar {
   background: var(--sh-crest-gradient);
   border: 1.5px solid rgba(24, 185, 166, 0.72);
   color: #fff;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   box-shadow: 0 4px 14px rgba(11, 59, 61, 0.32);
 }
 
 .sh-brand-sub {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
 }
 
 .sh-search-form {
@@ -156,18 +156,16 @@ html[data-bs-theme="dark"] .sh-icon-btn:hover {
 }
 
 .sh-badge-dot {
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   padding: 0.25em 0.48em;
 }
 
-/* Counters on the navbar. Unread counts are information, not errors, so they
-   carry the brand mint and never the old #ef4444 red. The dark ring keeps the
-   pill legible against any avatar or icon behind it. */
-html[data-bs-theme="dark"] .sh-badge-dot,
-html[data-bs-theme="dark"] .badge.sh-counter {
-  background-color: var(--count-bg) !important;
-  color: var(--count-ink) !important;
-  font-weight: 800;
+/* A8: Dark mode badge contrast >= 4.5:1 */
+html[data-bs-theme="dark"] .sh-badge-dot.bg-danger,
+html[data-bs-theme="dark"] .badge.bg-danger {
+  background-color: #ef4444 !important;
+  color: #04191a !important;
+  font-weight: 700;
   box-shadow: 0 0 0 1.5px #04191a;
 }
 
@@ -199,7 +197,7 @@ html[data-bs-theme="dark"] .badge.bg-primary {
 
 /* Unified Tabs Bar */
 .sh-fb-tabs-card {
-  border-radius: 14px !important;
+  border-radius: 0.95rem !important;
 }
 
 .sh-fb-tabs .nav-link {
@@ -231,12 +229,15 @@ html[data-bs-theme="dark"] .sh-fb-tabs .nav-link.active {
 .sh-fb-tabs .nav-link.active::after {
   content: "";
   position: absolute;
-  bottom: -4px;
-  left: 16%;
-  right: 16%;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
-  background: var(--sh-gold-gradient);
+  inset-inline: 24%;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--reward);
+}
+
+html[data-bs-theme="light"] .sh-fb-tabs .nav-link.active::after {
+  background: var(--reward-graphic);
 }
 
 /* =========================================================
@@ -277,7 +278,7 @@ html[data-bs-theme="dark"] .sh-bottom-nav {
   border: none;
   background: transparent;
   color: var(--bs-secondary-color);
-  font-size: 0.6875rem;
+  font-size: 0.6rem;
   font-weight: 600;
   line-height: 1.1;
   padding: 0.3rem 0.25rem;
@@ -291,7 +292,7 @@ html[data-bs-theme="dark"] .sh-bottom-nav {
 }
 
 .sh-bottom-nav-item i {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   line-height: 1;
   display: block;
 }
@@ -301,7 +302,7 @@ html[data-bs-theme="dark"] .sh-bottom-nav {
 }
 
 html[data-bs-theme="dark"] .sh-bottom-nav-item.active {
-  color: var(--sh-accent-bright);
+  color: var(--mint-300);
 }
 
 .sh-bottom-nav-item:active {
@@ -320,7 +321,26 @@ html[data-bs-theme="dark"] .sh-bottom-nav-item.active {
 }
 
 html[data-bs-theme="dark"] .sh-bottom-nav-item.active::after {
-  background: var(--sh-accent-bright);
+  background: var(--mint-300);
+}
+
+/* The unread badge hangs off the icon's inline-end corner, never over it. */
+.sh-bottom-nav-ico {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.sh-bottom-nav-ico .sh-bottom-nav-badge {
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -11px;
+  font-size: 0.58rem;
+  padding: 0.18em 0.34em;
+  line-height: 1;
+  pointer-events: none;
 }
 
 /* Search button: gold accent */
@@ -359,7 +379,7 @@ html[data-bs-theme="dark"] .sh-bottom-nav-item.active::after {
   inset-inline: 0;
   z-index: 1055;
   padding: 0.75rem;
-  border-radius: 14px;
+  border-radius: 0.9rem;
   background-color: var(--bs-body-bg);
   max-height: 440px;
   overflow-y: auto;
@@ -389,4 +409,102 @@ html[data-bs-theme="dark"] .sh-search-dropdown {
 .sh-search-item:hover,
 .sh-search-item:focus-visible {
   background-color: var(--sh-primary-soft, rgba(11, 59, 61, 0.1));
+}
+
+/* =========================================================
+   Fix pass: one compact top bar on a phone
+   ---------------------------------------------------------
+   The bar used to wrap as soon as its contents passed the
+   viewport width, which put the logo on one line and the
+   controls on the next. On a phone the two groups now share a
+   single row: the icon buttons drop to 36px, the gaps close up,
+   and the brand is allowed to shrink (never wrap) if a 280px
+   screen ever needs it. The messages icon is desktop-only here -
+   the bottom bar already carries chat on a phone.
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+  .sh-navbar {
+    min-height: 0;
+    padding-block: 0.4rem !important;
+  }
+
+  #main-navbar > .sh-navbar-inner {
+    padding-inline: 0.65rem;
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+
+  .sh-navbar-inner .navbar-brand {
+    flex-shrink: 1;
+    min-width: 0;
+    gap: 0.55rem;
+  }
+
+  .sh-navbar-inner .navbar-brand .us-lockup__text {
+    min-width: 0;
+  }
+
+  .sh-navbar-inner .navbar-brand .us-wordmark {
+    font-size: 17px;
+    line-height: 1.1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .us-lockup--nav .us-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sh-nav-comms-bar {
+    gap: 0.3rem;
+    margin-inline-start: auto;
+  }
+
+  .sh-nav-comms-icons {
+    gap: 0.3rem;
+  }
+
+  html[data-bs-theme] .sh-navbar .sh-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+  }
+
+  html[data-bs-theme] .sh-navbar .navbar-toggler.sh-navbar-toggler {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sh-nav-divider {
+    height: 18px;
+    margin-inline: 0.05rem;
+  }
+}
+
+/* The messages dropdown belongs to the desktop bar: on a phone the
+   chat entry lives in the bottom navigation. syncAuthUI() only ever
+   toggles .d-none for the sign-in state, so this has to be a media
+   rule rather than a display utility class. */
+@media (max-width: 575.98px) {
+  #nav-msg-wrap.sh-nav-desktop-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 340px) {
+  .sh-navbar-inner .navbar-brand .us-wordmark {
+    font-size: 15px;
+  }
+  .us-lockup--nav .us-logo {
+    width: 30px;
+    height: 30px;
+  }
+  html[data-bs-theme] .sh-navbar .sh-icon-btn {
+    width: 32px;
+    height: 32px;
+  }
 }

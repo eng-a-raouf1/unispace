@@ -49,7 +49,7 @@ window.StudentHub.Modules.Courses = (() => {
                     (r) => `
                   <div class="p-3 rounded-3 border bg-body-tertiary d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <div class="d-flex align-items-center gap-2 min-w-0">
-                      <i class="bi bi-file-earmark-pdf-fill sh-file-ico fs-5 flex-shrink-0"></i>
+                      <i class="bi bi-file-earmark-pdf-fill text-danger fs-5 flex-shrink-0"></i>
                       <div class="min-w-0">
                         <div class="small fw-bold sh-break-filename">${escapeHtml(r.title)}</div>
                         <div class="x-small text-body-secondary">${escapeHtml(r.size)}</div>

@@ -569,7 +569,7 @@ window.StudentHub.Modules.ProfileSettingsEvents = (() => {
       document.getElementById("profile-name-input").value = loc(u.full_name);
       document.getElementById("profile-faculty-input").value = loc(u.faculty);
       document.getElementById("profile-bio-input").value = loc(u.bio);
-      document.getElementById("profile-birthdate-input").value = u.birth_date;
+      window.StudentHub.Modules.DateField?.setValue("profile-birthdate-input", u.birth_date);
       document.getElementById("profile-avatar-input").value = "";
       document.getElementById("profile-cover-input").value = "";
       clearFormValidation(document.getElementById("profile-edit-form"));

@@ -200,7 +200,7 @@ window.StudentHub.Modules.Search = (() => {
               <button type="button" class="sh-search-item btn btn-link text-decoration-none text-start w-100 d-flex align-items-center gap-2 p-2 rounded-3" data-search-nav-group="${
                 g.group_id
               }">
-                <span class="sh-avatar sh-avatar-sm bg-primary-subtle text-primary fw-bold flex-shrink-0">
+                <span class="sh-avatar sh-avatar--icon sh-avatar-sm bg-primary-subtle text-primary fw-bold flex-shrink-0">
                   <i class="bi bi-collection-fill"></i>
                 </span>
                 <span class="min-w-0 flex-grow-1">
@@ -254,14 +254,14 @@ window.StudentHub.Modules.Search = (() => {
                   : `data-search-nav-post="${f.id}"`;
               return `
               <button type="button" class="sh-search-item btn btn-link text-decoration-none text-start w-100 d-flex align-items-center gap-2 p-2 rounded-3" ${attr}>
-                <span class="sh-avatar sh-avatar-sm sh-avatar-file fw-bold flex-shrink-0">
+                <span class="sh-avatar sh-avatar--icon sh-avatar-sm bg-danger-subtle text-danger fw-bold flex-shrink-0">
                   <i class="bi bi-file-earmark-pdf-fill"></i>
                 </span>
                 <span class="min-w-0 flex-grow-1">
                   <span class="d-block small fw-bold text-body text-truncate">${escapeHtml(f.name)}</span>
                   <span class="d-block x-small text-body-secondary text-truncate">${escapeHtml(
                     f.subtitle
-                  )} ${f.size ? `• ${escapeHtml(f.size)}` : ""}</span>
+                  )} ${f.size ? `• <span class="sh-file-size">${escapeHtml(f.size)}</span>` : ""}</span>
                 </span>
               </button>`;
             })
@@ -297,9 +297,32 @@ window.StudentHub.Modules.Search = (() => {
     const desktopBox = document.getElementById("desktop-search-results");
     if (desktopBox) desktopBox.classList.add("d-none");
     const mobileSheet = document.getElementById("mobileSearchSheet");
-    if (mobileSheet && mobileSheet.classList.contains("show") && window.bootstrap?.Offcanvas) {
-      bootstrap.Offcanvas.getInstance(mobileSheet)?.hide();
+    if (mobileSheet && window.bootstrap?.Offcanvas) {
+      bootstrap.Offcanvas.getOrCreateInstance(mobileSheet).hide();
     }
+  }
+
+  /* Leaving the search results (a result click, a tab switch) must not leave
+     the query behind: the overlay is re-opened by a plain focus on the search
+     field, so a stale query would pop the old results back over whatever page
+     the reader landed on. */
+  function resetSearch() {
+    Store.state.searchQuery = "";
+    activeCategory = "all";
+    const desktopInput = document.getElementById("global-search-input");
+    const mobileInput = document.getElementById("mobile-search-input");
+    if (desktopInput) desktopInput.value = "";
+    if (mobileInput) mobileInput.value = "";
+    document.getElementById("clear-search-btn")?.classList.add("d-none");
+    document.getElementById("mobile-search-clear")?.classList.add("d-none");
+    const desktopBox = document.getElementById("desktop-search-results");
+    if (desktopBox) {
+      desktopBox.innerHTML = "";
+      desktopBox.classList.add("d-none");
+    }
+    const mobileBox = document.getElementById("mobile-search-results");
+    if (mobileBox) mobileBox.innerHTML = "";
+    closeSearchOverlays();
   }
 
   function bind(ctx) {
@@ -308,16 +331,6 @@ window.StudentHub.Modules.Search = (() => {
 
     document.getElementById("global-search-input")?.addEventListener("focus", () => {
       if (s.searchQuery.trim()) renderUI(s.searchQuery);
-    });
-
-    // The navbar search is live on input, so Enter must not submit and reload.
-    // This used to be an inline onsubmit attribute, which a script-src 'self'
-    // Content-Security-Policy blocks.
-    document.addEventListener("submit", (e) => {
-      if (e.target && e.target.id === "sh-global-search-form") {
-        e.preventDefault();
-        renderUI(s.searchQuery);
-      }
     });
 
     document.addEventListener("keydown", (e) => {
@@ -337,7 +350,7 @@ window.StudentHub.Modules.Search = (() => {
       const personBtn = e.target.closest("[data-search-nav-person]");
       if (personBtn) {
         const uid = Number(personBtn.dataset.searchNavPerson);
-        closeSearchOverlays();
+        resetSearch();
         Modules.Profile?.openStudentQuickProfile(uid, router.switchStudentTab);
         return;
       }
@@ -346,7 +359,7 @@ window.StudentHub.Modules.Search = (() => {
       if (groupBtn) {
         s.activeGroupId = Number(groupBtn.dataset.searchNavGroup);
         s.activeGroupSubTab = "posts";
-        closeSearchOverlays();
+        resetSearch();
         router.switchStudentTab("groups");
         return;
       }
@@ -355,7 +368,7 @@ window.StudentHub.Modules.Search = (() => {
       if (groupFileBtn) {
         s.activeGroupId = Number(groupFileBtn.dataset.searchNavGroupFile);
         s.activeGroupSubTab = "files";
-        closeSearchOverlays();
+        resetSearch();
         router.switchStudentTab("groups");
         return;
       }
@@ -363,7 +376,7 @@ window.StudentHub.Modules.Search = (() => {
       const postBtn = e.target.closest("[data-search-nav-post]");
       if (postBtn) {
         const pid = Number(postBtn.dataset.searchNavPost);
-        closeSearchOverlays();
+        resetSearch();
         router.switchStudentTab("feed");
         setTimeout(() => {
           const el =
@@ -382,6 +395,8 @@ window.StudentHub.Modules.Search = (() => {
   return {
     searchAll,
     renderUI,
+    closeSearchOverlays,
+    resetSearch,
     bind
   };
 })();

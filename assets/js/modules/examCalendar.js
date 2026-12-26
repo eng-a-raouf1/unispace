@@ -21,11 +21,9 @@ window.StudentHub.Modules.ExamCalendar = (() => {
   } = UI;
 
   function getExamTypeBadge(type) {
-    /* An exam type is a taxonomy, not a status: nothing here is destructive.
-       Final carries the attention amber, midterm the brand tint, quiz stays neutral. */
-    if (type === "final") return { cls: "text-bg-warning", label: t("examTypeFinal") };
-    if (type === "quiz") return { cls: "text-bg-secondary", label: t("examTypeQuiz") };
-    return { cls: "text-bg-primary-soft", label: t("examTypeMidterm") };
+    if (type === "final") return { cls: "text-bg-danger", label: t("examTypeFinal") };
+    if (type === "quiz") return { cls: "text-bg-info", label: t("examTypeQuiz") };
+    return { cls: "text-bg-warning text-dark", label: t("examTypeMidterm") };
   }
 
   function getDaysDiffText(dateStr) {

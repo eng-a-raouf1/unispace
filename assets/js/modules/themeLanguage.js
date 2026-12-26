@@ -18,7 +18,7 @@ window.StudentHub.Modules.ThemeLanguage = (() => {
     document.documentElement.setAttribute("data-bs-theme", theme);
     document.documentElement.setAttribute("data-theme", theme);
 
-    const cls = theme === "dark" ? "bi bi-sun-fill text-warning" : "bi bi-moon-stars-fill";
+    const cls = theme === "dark" ? "bi bi-sun-fill text-primary" : "bi bi-moon-stars-fill";
     const icon = document.getElementById("theme-toggle-icon");
     if (icon) icon.className = cls;
     document.querySelectorAll(".sh-theme-icon-mirror").forEach((el) => {

@@ -181,6 +181,49 @@ window.StudentHub.UI = (() => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || "").trim());
   }
 
+  /* A phone number is digits with optional +, spaces, dashes, dots and
+     brackets - nothing else. Used to catch autofill dropping a number into a
+     field that asks for something else. */
+  function looksLikePhoneNumber(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return false;
+    const digits = raw.replace(/\D/g, "");
+    return digits.length >= 7 && /^[+\d][\d\s().\-]*$/.test(raw);
+  }
+
+  /* Free mailboxes are never a university address. The list covers the
+     providers a phone's autofill actually offers. */
+  const PERSONAL_MAIL_DOMAINS = [
+    "gmail.com",
+    "googlemail.com",
+    "yahoo.com",
+    "yahoo.co.uk",
+    "hotmail.com",
+    "hotmail.co.uk",
+    "outlook.com",
+    "live.com",
+    "msn.com",
+    "icloud.com",
+    "me.com",
+    "mac.com",
+    "aol.com",
+    "gmx.com",
+    "mail.com",
+    "proton.me",
+    "protonmail.com",
+    "yandex.com",
+    "mail.ru"
+  ];
+
+  function isUniversityEmail(email) {
+    if (!isValidEmail(email)) return false;
+    const domain = String(email).trim().toLowerCase().split("@").pop() || "";
+    if (PERSONAL_MAIL_DOMAINS.includes(domain)) return false;
+    /* An academic address carries a dot inside the domain (edu.eg,
+       ac.uk, edu.sa). A bare "name@university" is not enough to verify. */
+    return domain.includes(".");
+  }
+
   function getFieldFeedbackHost(el) {
     const group = el?.closest(".input-group");
     return group ? group.parentElement : el?.parentElement;
@@ -232,7 +275,7 @@ window.StudentHub.UI = (() => {
     return "";
   }
 
-  function sanitizeColor(val, fallback = "#17786A") {
+  function sanitizeColor(val, fallback = "#18b9a6") {
     const raw = String(val || "").trim();
     if (/^#[0-9a-f]{3,8}$/i.test(raw)) return raw;
     if (/^linear-gradient\([a-z0-9#%,.\s-]+\)$/i.test(raw)) return raw;
@@ -319,6 +362,8 @@ window.StudentHub.UI = (() => {
     renderSkeletonCards,
     setButtonLoading,
     isValidEmail,
+    isUniversityEmail,
+    looksLikePhoneNumber,
     setFieldInvalid,
     clearFieldValidation,
     clearFormValidation

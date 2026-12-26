@@ -18,6 +18,8 @@ window.StudentHub.Modules.AuthEvents = (() => {
     readImageFileAsDataUrl,
     setButtonLoading,
     isValidEmail,
+    isUniversityEmail,
+    looksLikePhoneNumber,
     setFieldInvalid,
     clearFieldValidation,
     clearFormValidation
@@ -73,8 +75,11 @@ window.StudentHub.Modules.AuthEvents = (() => {
       bootstrap.Tab.getOrCreateInstance(document.getElementById("tab-auth-register-btn")).show();
     });
 
+    /* Demo sign-in. The seeded accounts no longer share a password, so these
+       buttons hand the account straight to the demo path instead of typing a
+       literal password into the form. */
     document.querySelectorAll("[data-quick-login]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const mode = btn.dataset.quickLogin;
         const emailMap = {
           admin: "admin@cu.edu.eg",
@@ -83,7 +88,12 @@ window.StudentHub.Modules.AuthEvents = (() => {
           mariam: "mariam.tarek@cis.asu.edu.eg",
           student: "ahmed.alaa@eng.cu.edu.eg"
         };
-        Modules.AuthVerification.performLogin(emailMap[mode] || emailMap.student, "123456");
+        btn.disabled = true;
+        try {
+          await Modules.AuthVerification.performDemoLogin(emailMap[mode] || emailMap.student);
+        } finally {
+          btn.disabled = false;
+        }
       });
     });
 
@@ -103,6 +113,7 @@ window.StudentHub.Modules.AuthEvents = (() => {
         const ph = document.getElementById("reg-id-preview-placeholder");
         img.src = dataUrl;
         img.classList.remove("d-none");
+        img.removeAttribute("hidden");
         ph.classList.add("d-none");
       });
     });
@@ -124,13 +135,23 @@ window.StudentHub.Modules.AuthEvents = (() => {
       const idFile = fileEl.files?.[0] || null;
       const previewImg = document.getElementById("reg-id-preview-img").getAttribute("src") || "";
 
+      /* Each field takes its own kind of value. Autofill (and a hurried
+         typist) used to be able to park a phone number in the faculty field
+         and a personal mailbox in the university-email field; both are
+         rejected here with a message that says what the field wants. */
       let valid = true;
       if (name.length < 4) {
         setFieldInvalid(nameEl, t("errMinNameLength"));
         valid = false;
+      } else if (looksLikePhoneNumber(name) || name.includes("@")) {
+        setFieldInvalid(nameEl, t("errNameNotPhone"));
+        valid = false;
       }
       if (!isValidEmail(email)) {
         setFieldInvalid(emailEl, t("errInvalidEmail"));
+        valid = false;
+      } else if (!isUniversityEmail(email)) {
+        setFieldInvalid(emailEl, t("errPersonalEmail"));
         valid = false;
       }
       if (!password || password.length < 6) {
@@ -139,6 +160,9 @@ window.StudentHub.Modules.AuthEvents = (() => {
       }
       if (!faculty) {
         setFieldInvalid(facEl, t("errRequiredField"));
+        valid = false;
+      } else if (looksLikePhoneNumber(faculty) || isValidEmail(faculty)) {
+        setFieldInvalid(facEl, t("errFacultyNotPhone"));
         valid = false;
       }
       const fileCheck = validateUploadFile(idFile, "image");
@@ -206,6 +230,12 @@ window.StudentHub.Modules.AuthEvents = (() => {
           e.target.value = "";
           return;
         }
+        /* Showing the preview re-renders the view, and that rebuilds the
+           <input type="file"> element. The chosen file lives on the element,
+           so the fresh input came back empty about 150ms after the pick and
+           the form then always answered "select a photo". The file is held on
+           state and put back on the new input after the render. */
+        s.verifPendingFile = file;
         readImageFileAsDataUrl(file, (dataUrl) => {
           s.data.currentUser.uploadedIdPreviewUrl = dataUrl;
           Modules.AuthVerification.renderVerificationView();
@@ -218,7 +248,9 @@ window.StudentHub.Modules.AuthEvents = (() => {
       e.preventDefault();
       const fileInput = document.getElementById("verif-file-input");
       const submitBtn = e.target.querySelector('button[type="submit"]');
-      const file = fileInput?.files?.[0] || null;
+      /* The input holds the file; the pending copy is the fallback if the
+         view was re-rendered between the pick and the submit. */
+      const file = fileInput?.files?.[0] || s.verifPendingFile || null;
       if (!file) {
         setFieldInvalid(fileInput, t("errVerifFileRequired"));
         showToast(t("errVerifFileRequired"), "warning");
@@ -235,6 +267,7 @@ window.StudentHub.Modules.AuthEvents = (() => {
       readImageFileAsDataUrl(file, async (dataUrl) => {
         try {
           await Services.Auth.resubmitIdCard(file, dataUrl);
+          s.verifPendingFile = null;
           Modules.AuthVerification.renderVerificationView();
           showToast(t("toastVerifResubmitted"), "success");
         } finally {
@@ -256,13 +289,35 @@ window.StudentHub.Modules.AuthEvents = (() => {
         return;
       }
 
+      const errorEl = document.getElementById("forgot-error-alert");
+      if (errorEl) {
+        errorEl.textContent = "";
+        errorEl.classList.add("d-none");
+      }
+
       setButtonLoading(submitBtn, true);
       try {
-        const res = await Services.Reset.requestPasswordReset(email);
+        const resetService = Services.Reset;
+        if (!resetService || typeof resetService.requestPasswordReset !== "function") {
+          throw new Error(t("forgotRequestError"));
+        }
+        const res = await resetService.requestPasswordReset(email);
+        if (!res || res.ok === false) throw new Error(t("forgotRequestError"));
+
         document.getElementById("reset-target-email").value = email;
-        document.getElementById("reset-token-input").value = res?.resetToken || "";
+        document.getElementById("reset-token-input").value = res.resetToken || "";
+        // The "we sent you a link" card is a claim about an email. It only
+        // appears once the request actually succeeded.
         e.target.classList.add("d-none");
         document.getElementById("forgot-sent-card")?.classList.remove("d-none");
+      } catch (err) {
+        // No fake success: say what happened and leave the form as it was.
+        if (errorEl) {
+          errorEl.textContent = err?.message || t("forgotRequestError");
+          errorEl.classList.remove("d-none");
+        } else {
+          showToast(err?.message || t("forgotRequestError"), "danger");
+        }
       } finally {
         setButtonLoading(submitBtn, false);
       }
@@ -298,15 +353,22 @@ window.StudentHub.Modules.AuthEvents = (() => {
 
       setButtonLoading(submitBtn, true);
       try {
-        await Services.Reset.confirmPasswordReset({
+        const resetService = Services.Reset;
+        if (!resetService || typeof resetService.confirmPasswordReset !== "function") {
+          throw new Error(t("forgotRequestError"));
+        }
+        const res = await resetService.confirmPasswordReset({
           email: document.getElementById("reset-target-email")?.value || "",
           token: document.getElementById("reset-token-input")?.value || "",
           newPassword
         });
+        if (!res || res.ok === false) throw new Error(t("forgotRequestError"));
         showToast(t("toastPasswordResetSuccess"), "success");
         setTimeout(() => {
           window.location.href = ROUTES.LOGIN;
         }, 700);
+      } catch (err) {
+        showToast(err?.message || t("forgotRequestError"), "danger");
       } finally {
         setButtonLoading(submitBtn, false);
       }

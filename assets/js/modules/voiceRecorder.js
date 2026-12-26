@@ -144,7 +144,7 @@ window.StudentHub.Modules.VoiceRecorder = (() => {
             )}">
               <i class="bi bi-trash-fill me-1"></i><span>${escapeHtml(t("voiceCancelLabel"))}</span>
             </button>
-            <button type="button" class="btn btn-sm btn-primary py-1 px-2 rounded-pill x-small fw-semibold" data-send-voice-rec="1" title="${escapeHtml(
+            <button type="button" class="btn btn-sm btn-danger py-1 px-2 rounded-pill x-small fw-semibold" data-send-voice-rec="1" title="${escapeHtml(
               t("sendRecTitle")
             )}">
               <i class="bi bi-send-fill me-1"></i><span>${escapeHtml(t("voiceSendLabel"))}</span>
@@ -268,7 +268,7 @@ window.StudentHub.Modules.VoiceRecorder = (() => {
         targetKey === "split"
           ? document.getElementById("split-chat-voice-btn")
           : document.querySelector(`[data-mini-win="${peerId}"] [data-start-voice-rec]`);
-      if (voiceBtn) voiceBtn.classList.remove("btn-danger");
+      if (voiceBtn) voiceBtn.classList.remove("btn-danger", "text-white");
 
       if (commit && peerId && sendFn) {
         const usableAudioUrl = audioUrl || createPlayableToneWavDataUrl(durationSec);
@@ -329,7 +329,7 @@ window.StudentHub.Modules.VoiceRecorder = (() => {
       targetKey === "split"
         ? document.getElementById("split-chat-voice-btn")
         : document.querySelector(`[data-mini-win="${peerId}"] [data-start-voice-rec]`);
-    if (voiceBtn) voiceBtn.classList.add("btn-danger");
+    if (voiceBtn) voiceBtn.classList.add("btn-danger", "text-white");
 
     updateVoiceBarDOM(targetKey);
     rec.timerId = setInterval(() => {

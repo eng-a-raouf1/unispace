@@ -1,0 +1,62 @@
+/* =========================================================
+   Scroll Shell — desktop reading behaviour
+   ---------------------------------------------------------
+   The desktop shell moves like Facebook's: the top bar holds the top
+   of the screen and slides out of the way when you scroll down, then
+   comes straight back on the first scroll up. The three columns scroll
+   together; each side column holds once the end of its own content is
+   on screen, while the centre column carries on to the end of the
+   feed.
+
+   Everything here is scoped to >=768px. The phone layout keeps its
+   own behaviour, and the light theme needs no special case because
+   nothing below touches colour.
+   ========================================================= */
+
+/* The bar lives inside an empty <header>, so `sticky-top` on the <nav>
+   itself has no room to stick to and the whole bar used to scroll away
+   with the page. The header is the sticky element instead. */
+html.sh-scroll-shell #sh-shared-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+@media (min-width: 768px) {
+  /* Side columns ride with the page and then hold.
+     `--sh-col-top` is set per column by scrollShell.js: 84px (just under
+     the bar) when the column is shorter than the viewport, and a negative
+     offset when it is taller, so a tall column keeps scrolling until its
+     last card is on screen and only then stops. Either way it is the same
+     `position: sticky` box, so there is no inner scroll box to trap the
+     wheel and nothing is hidden behind the fold. */
+  .sh-sticky-col {
+    position: sticky;
+    top: var(--sh-col-top, 84px);
+    align-self: flex-start;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* The bar only moves once the shell script has claimed the page, so a
+   script failure leaves the original bar in place. */
+html.sh-scroll-shell #sh-shared-navbar {
+  transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+html.sh-scroll-shell.sh-nav-hidden #sh-shared-navbar {
+  transform: translateY(calc(-100% - 4px));
+}
+
+/* A bar that is off-screen must not keep a tap target over the content. */
+html.sh-scroll-shell.sh-nav-hidden #sh-shared-navbar {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.sh-scroll-shell #sh-shared-navbar {
+    transition: none;
+  }
+}

@@ -4,8 +4,11 @@
    Dark is the default mode; light is opt-in via data-bs-theme="light"
    (and data-theme="light" for parity with the design brief).
    ---------------------------------------------------------
+   Accent = mint (#18b9a6). Gold is the reward: it paints the crest,
+   the verified badge and the one action that finishes a screen, and
+   nothing else. Red is destructive only.
    Legacy --sh-* names are kept as aliases so every existing
-   component stylesheet picks up the new palette without a rewrite.
+   component stylesheet picks up the palette without a rewrite.
    ========================================================= */
 
 :root {
@@ -15,115 +18,52 @@
   --teal-700: #0b3b3d;
   --teal-600: #0e4f49;
   --teal-500: #17786a;
+  --mint-700: #08574e;
   --mint-600: #0f9c8c;
   --mint-500: #18b9a6;
   --mint-400: #2fd0bc;
   --mint-300: #7fe3d2;
   --mint-200: #cffaf2;
-  --page: #eff5f5;
-
-  /* ---------- status scale (derived from the brand, not Bootstrap) ----------
-     Three states have to be told apart at a glance, so each gets one hue:
-       approved / active  -> brand mint
-       pending / review   -> amber
-       rejected / danger  -> deep garnet
-     Red is reserved for destructive meaning and is never the default
-     Bootstrap #dc3545 or a neon pink. Contrast checked against the glass
-     card surface (#12443f composite) and the light page (#eff5f5):
-       danger-400 on dark 4.57:1, danger-600 on light 6.18:1,
-       white on danger-500 4.74:1, success-ink on mint 7.36:1,
-       warning-ink on amber 9.06:1. */
-  --success-500: var(--mint-500);
-  --success-600: var(--mint-600);
-  --success-ink: #04191a;
-
-  --warning-400: #f0b64b;
-  --warning-500: #e0a234;
-  --warning-ink: #2b1c02;
-  --warning-soft: rgba(240, 182, 75, 0.16);
-  --warning-border: rgba(240, 182, 75, 0.45);
-
-  --danger-400: #f08a97;
-  /* text on dark surfaces; #f08a97 only reaches 2.9:1 on the brightest
-     glass, so anything that is a label or a sentence uses this instead. */
-  --danger-text: #ffc9d0;
-  --danger-500: #c8445a;
-  --danger-600: #a33144;
-  --danger-ink: #ffffff;
-  --danger-soft: rgba(200, 68, 90, 0.14);
-  --danger-border: rgba(240, 138, 151, 0.42);
-
-  /* counters and quiet counts are informational, never alarming */
-  --count-bg: var(--mint-500);
-  --count-ink: #04191a;
-  --count-neutral-bg: rgba(255, 255, 255, 0.16);
-  --count-neutral-ink: var(--text);
+  /* legacy names, green values: nothing gold survives in the palette */
+  --gold-600: #0f9c8c;
+  --gold-500: #18b9a6;
+  --gold-400: #2fd0bc;
+  --gold-300: #7fe3d2;
+  --gold-200: #cffaf2;
+  /* ---------- mint scale: the accent ---------- */
+  --page: #e4f6f0;
+  --danger-500: #ff5d72;
+  --danger-ink: #2a0710;
   --menu-bg: #0a2f30;
   --overlay: #02100f;
   --ink-on-light: #08574e;
 
   /* ---------- semantic (dark, default) ---------- */
   /* The canvas is what the glass has to show through: a smooth one-tone
-     gradient gives the blur nothing to work with, so the panels read as flat
-     fills. Four light pools sit under the content instead. */
+     gradient gives the blur nothing to work with, so the panels read as
+     flat fills. Four light pools sit under the content instead. */
   --bg:
-    radial-gradient(52% 40% at 22% 6%, rgba(64, 214, 190, 0.14) 0%, rgba(64, 214, 190, 0) 68%),
-    radial-gradient(46% 36% at 84% 16%, rgba(26, 140, 160, 0.2) 0%, rgba(26, 140, 160, 0) 70%),
-    radial-gradient(54% 40% at 46% 62%, rgba(24, 185, 166, 0.12) 0%, rgba(24, 185, 166, 0) 72%),
-    radial-gradient(64% 44% at 50% 106%, rgba(24, 185, 166, 0.16) 0%, rgba(24, 185, 166, 0) 70%),
-    linear-gradient(180deg, #0d4441 0%, #0a3537 46%, #04191a 100%);
-  --surface: rgba(255, 255, 255, 0.1);
-  --surface-strong: rgba(255, 255, 255, 0.16);
+    radial-gradient(58% 44% at 16% 0%, rgba(78, 220, 196, 0.09) 0%, rgba(78, 220, 196, 0) 68%),
+    radial-gradient(50% 40% at 86% 10%, rgba(50, 186, 210, 0.08) 0%, rgba(50, 186, 210, 0) 70%),
+    radial-gradient(58% 42% at 44% 54%, rgba(34, 202, 180, 0.1) 0%, rgba(34, 202, 180, 0) 74%),
+    radial-gradient(72% 48% at 52% 104%, rgba(24, 160, 148, 0.1) 0%, rgba(24, 160, 148, 0) 72%),
+    linear-gradient(180deg, #0c4644 0%, #0a3c3e 40%, #072e32 72%, #051f24 100%);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-strong: rgba(255, 255, 255, 0.1);
   --surface-border: rgba(255, 255, 255, 0.3);
-  /* the rim of the pane, kept apart from control borders */
-  --glass-border: rgba(255, 255, 255, 0.38);
   --surface-hairline: rgba(255, 255, 255, 0.16);
   --input-bg: rgba(255, 255, 255, 0.08);
-  /* Frosted glass is not perfectly clear: a 3% grain is what stops a pane
-     from looking like a flat fill at 100% zoom. */
-  --glass-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)' opacity='0.05'/%3E%3C/svg%3E");
-  /* the sheet of light that crosses a pane of glass */
-  --glass-sheen: linear-gradient(
-      152deg,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(255, 255, 255, 0.05) 32%,
-      rgba(255, 255, 255, 0.015) 58%,
-      rgba(255, 255, 255, 0) 78%
-    ),
-    var(--glass-grain);
-  /* Panels catch light: the backdrop is brightened a touch before it is
-     tinted, which is what separates glass from a plain translucent fill. */
-  --glass-filter: blur(30px) saturate(125%) brightness(1.03);
-  --text: #e8f6f2;
-  --text-muted: #cbe9e3;
-  --text-faint: #8fb5af;
+  --text: #f0fbf9;
+  --text-muted: #e9f7f3;
+  --text-faint: #e2f3ef;
   --accent: var(--mint-500);
   --accent-ink: var(--teal-900);
-  --link: #9cebdd;
-
-  /* ---------- type scale ----------
-     Six steps, one purpose each. Everything in the CSS resolves to one of
-     these, so a component can no longer invent 0.76rem and sit 0.16px away
-     from the thing next to it. */
-  --fs-2xs: 0.75rem; /* 12 - meta, timestamps, counters */
-  --fs-xs: 0.8125rem; /* 13 - secondary body, captions */
-  --fs-sm: 0.9375rem; /* 15 - default UI body */
-  --fs-md: 1rem; /* 16 - emphasised body */
-  --fs-lg: 1.125rem; /* 18 - card and section titles */
-  --fs-xl: 1.5rem; /* 24 - page titles */
-  --fs-2xl: 2rem; /* 32 - hero numerals */
-
-  /* ---------- icon scale (4px grid) ---------- */
-  --icon-16: 16px;
-  --icon-20: 20px;
-  --icon-24: 24px;
-  --icon-32: 32px;
-
-  /* ---------- radius scale ----------
-     Five steps. 2-8px stays for hairline details (progress bars, chips
-     inside chips); anything larger uses a step. */
-  --r-lg: 18px;
-  --r-chip: 10px;
+  --link: #b6f2e6;
+  /* ---------- reward: a brighter green step, never a second hue ---------- */
+  --reward: var(--mint-400);
+  --reward-ink: var(--teal-900);
+  --reward-text: var(--mint-200);
+  --reward-graphic: var(--mint-400);
 
   /* ---------- shape ---------- */
   --r-card: 26px;
@@ -133,8 +73,7 @@
   /* ---------- elevation ---------- */
   --shadow-glass:
     0 30px 70px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.5) inset,
-    0 -20px 44px rgba(0, 0, 0, 0.22) inset,
-    0 0 0 1px rgba(255, 255, 255, 0.03);
+    0 -20px 44px rgba(0, 0, 0, 0.22) inset, 0 0 0 1px rgba(255, 255, 255, 0.03);
   --shadow-accent: 0 10px 24px rgba(24, 185, 166, 0.35);
   --shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.28);
 
@@ -143,21 +82,21 @@
   --dur-fast: 180ms;
   --dur-med: 320ms;
 
-  /* ---------- legacy aliases (old palette retired) ---------- */
+  /* ---------- legacy aliases (blue palette retired) ---------- */
   --sh-primary: var(--mint-500);
-  --sh-primary-hover: #0f9c8c;
+  --sh-primary-hover: var(--mint-600);
   --sh-primary-bright: var(--mint-400);
   --sh-primary-light-accent: var(--mint-300);
   --sh-primary-soft: rgba(24, 185, 166, 0.14);
 
   --sh-accent: var(--mint-500);
-  --sh-accent-hover: #0f9c8c;
+  --sh-accent-hover: var(--mint-600);
   --sh-accent-bright: var(--mint-300);
   --sh-accent-soft: rgba(24, 185, 166, 0.16);
 
   --sh-gradient: linear-gradient(160deg, #0e4f49 0%, #0b3b3d 55%, #072a2b 100%);
   --sh-crest-gradient: radial-gradient(120% 120% at 20% 0%, #17786a 0%, #0b3b3d 55%, #04191a 100%);
-  --sh-gold-gradient: linear-gradient(180deg, var(--mint-300) 0%, var(--mint-500) 45%, #0f9c8c 100%);
+  --sh-gold-gradient: linear-gradient(180deg, var(--gold-300) 0%, var(--gold-500) 45%, #0f9c8c 100%);
 
   --sh-bg-light: var(--page);
   --sh-surface-light: rgba(255, 255, 255, 0.52);
@@ -186,15 +125,11 @@
   --bs-tertiary-bg: rgba(255, 255, 255, 0.07);
   --bs-primary: var(--mint-500);
   --bs-primary-rgb: 24, 185, 166;
-  --bs-link-color: var(--mint-400);
-  --bs-link-hover-color: var(--mint-300);
-  --bs-link-color-rgb: 24, 185, 166;
-  --bs-warning: var(--warning-400);
-  --bs-warning-rgb: 240, 182, 75;
-  --bs-success: var(--success-500);
-  --bs-success-rgb: 24, 185, 166;
-  --bs-danger: var(--danger-500);
-  --bs-danger-rgb: 200, 68, 90;
+  --bs-link-color: var(--mint-300);
+  --bs-link-hover-color: var(--mint-200);
+  --bs-link-color-rgb: 127, 227, 210;
+  --bs-warning: var(--gold-300);
+  --bs-warning-rgb: 246, 211, 120;
   --bs-card-bg: transparent;
   --bs-card-border-color: var(--surface-border);
   --bs-card-color: var(--text);
@@ -211,48 +146,40 @@
   --bs-table-bg: transparent;
   --bs-table-color: var(--text);
   --bs-table-border-color: var(--surface-hairline);
-  --bs-focus-ring-color: rgba(24, 185, 166, 0.22);
+  --bs-focus-ring-color: rgba(24, 185, 166, 0.3);
 }
 
 html[data-bs-theme="light"],
 html[data-theme="light"] {
-  /* Light glass only reads if there is colour under it. The old canvas was
-     almost white, so a 52% white panel over it was a white panel on a white
-     page. The pools below give the blur something to pull through. */
+  /* Light glass only reads if there is colour under it: the pools below
+     give the blur something to pull through. */
   --bg:
-    radial-gradient(52% 40% at 20% 4%, #6fd3bd 0%, rgba(111, 211, 189, 0) 70%),
-    radial-gradient(48% 38% at 86% 12%, #7ecdea 0%, rgba(126, 205, 234, 0) 70%),
-    radial-gradient(56% 42% at 44% 58%, #92ddc8 0%, rgba(146, 221, 200, 0) 72%),
-    radial-gradient(54% 40% at 12% 96%, #aadcf6 0%, rgba(170, 220, 246, 0) 72%),
-    linear-gradient(180deg, #b9ded4 0%, #c6e6dd 48%, #d9efe9 100%);
-  --surface: rgba(255, 255, 255, 0.3);
-  --surface-strong: rgba(255, 255, 255, 0.48);
+    radial-gradient(54% 42% at 16% 2%, #79d8c2 0%, rgba(121, 216, 194, 0) 70%),
+    radial-gradient(50% 40% at 88% 10%, #86d2ee 0%, rgba(134, 210, 238, 0) 70%),
+    radial-gradient(58% 44% at 44% 56%, #9fe3cd 0%, rgba(159, 227, 205, 0) 72%),
+    radial-gradient(56% 42% at 10% 98%, #b3e0f7 0%, rgba(179, 224, 247, 0) 72%),
+    linear-gradient(180deg, #b3ded3 0%, #c4e7de 46%, #dcf1eb 100%);
+  --surface: rgba(223, 248, 241, 0.42);
+  --surface-strong: rgba(214, 245, 236, 0.6);
   --surface-border: rgba(11, 59, 61, 0.14);
-  --glass-border: rgba(255, 255, 255, 0.85);
   --surface-hairline: rgba(11, 59, 61, 0.1);
-  --input-bg: rgba(255, 255, 255, 0.58);
-  --glass-sheen: linear-gradient(
-      150deg,
-      rgba(255, 255, 255, 0.6) 0%,
-      rgba(255, 255, 255, 0.16) 26%,
-      rgba(255, 255, 255, 0) 56%
-    ),
-    var(--glass-grain);
-  --glass-filter: blur(30px) saturate(200%) brightness(1.02);
+  --input-bg: rgba(236, 253, 248, 0.72);
   --text: #0b3b3d;
-  --text-muted: #365e58;
-  --text-faint: #5f847e;
+  --text-muted: #2f5651;
+  --text-faint: #4a6a65;
   --accent: var(--mint-500);
   --accent-ink: var(--teal-900);
-  --link: #0a6b60;
+  --link: #08574e;
+  --reward-text: #0a6558;
+  --reward-graphic: #0f9c8c;
   --shadow-glass:
     0 26px 56px rgba(11, 59, 61, 0.18), 0 2px 8px rgba(11, 59, 61, 0.06),
     0 1px 0 rgba(255, 255, 255, 0.95) inset,
     0 -18px 40px rgba(24, 185, 166, 0.1) inset;
   --shadow-soft: 0 12px 30px rgba(11, 59, 61, 0.1);
 
-  --sh-primary-soft: rgba(24, 185, 166, 0.12);
-  --sh-accent-soft: rgba(24, 185, 166, 0.12);
+  --sh-primary-soft: rgba(24, 185, 166, 0.08);
+  --sh-accent-soft: rgba(24, 185, 166, 0.08);
   --sh-surface-light: var(--surface);
   --sh-surface-elevated-light: var(--surface-strong);
   --sh-border-light: var(--surface-hairline);
@@ -265,46 +192,79 @@ html[data-theme="light"] {
   --bs-tertiary-color: var(--text-faint);
   --bs-border-color: var(--surface-hairline);
   --bs-border-color-translucent: rgba(11, 59, 61, 0.1);
-  --bs-secondary-bg: rgba(255, 255, 255, 0.6);
-  --bs-tertiary-bg: rgba(255, 255, 255, 0.55);
-  --bs-primary: var(--mint-500);
-  --bs-primary-rgb: 24, 185, 166;
+  --bs-secondary-bg: rgba(214, 243, 235, 0.72);
+  --bs-tertiary-bg: rgba(204, 239, 229, 0.66);
+  --bs-primary: var(--mint-600);
+  --bs-primary-rgb: 15, 156, 140;
   --bs-link-color: var(--link);
   --bs-link-hover-color: #0b6f63;
   --bs-link-color-rgb: 15, 140, 124;
   --bs-card-bg: transparent;
   --bs-card-border-color: var(--surface-border);
   --bs-card-color: var(--text);
-  --bs-dropdown-bg: #ffffff;
+  --bs-dropdown-bg: #f2fdf9;
   --bs-dropdown-link-color: var(--text);
-  --bs-dropdown-link-hover-bg: rgba(24, 185, 166, 0.12);
+  --bs-dropdown-link-hover-bg: rgba(24, 185, 166, 0.08);
   --bs-dropdown-link-hover-color: var(--teal-700);
   --bs-dropdown-border-color: var(--surface-hairline);
-  --bs-modal-bg: #fbfefe;
-  --bs-offcanvas-bg: #fbfefe;
-  --menu-bg: #ffffff;
+  --bs-modal-bg: #eefcf7;
+  --bs-offcanvas-bg: #eefcf7;
+  --menu-bg: #f2fdf9;
   --ink-on-light: #08574e;
-  --danger-400: var(--danger-600);
-  --danger-text: var(--danger-600);
-  --danger-border: rgba(163, 49, 68, 0.38);
-  --count-bg: var(--mint-500);
-  --count-ink: #04191a;
-  --count-neutral-bg: rgba(11, 59, 61, 0.1);
-  --count-neutral-ink: var(--teal-700);
   --bs-nav-link-color: var(--text-muted);
   --bs-table-color: var(--text);
   --bs-table-border-color: var(--surface-hairline);
 }
 
+/* ---------------------------------------------------------
+   Emoji: one explicit stack, declared before the text faces.
+   A text face earlier in the stack claims a codepoint even when
+   its glyph is a monochrome outline (Cairo, DejaVu) or a blank
+   box, and the browser never looks further. Putting the colour
+   emoji families first means every emoji codepoint is claimed by
+   a font that actually draws it in colour, while Arabic and Latin
+   still fall through to Cairo / Inter.
+   --------------------------------------------------------- */
+/* One emoji face, scoped by unicode-range. Without the range the colour
+   emoji fonts would also claim ASCII digits and # * (they carry those
+   glyphs for keycap sequences), which spaces numbers and dates out. With
+   it, the face can only ever answer for emoji codepoints - and because it
+   is first in the stack, no text face gets the chance to draw one as a
+   monochrome outline or a blank box. */
+@font-face {
+  font-family: "UniSpace Color Emoji";
+  src:
+    local("Apple Color Emoji"),
+    local("AppleColorEmoji"),
+    local("Segoe UI Emoji"),
+    local("SegoeUIEmoji"),
+    local("Noto Color Emoji"),
+    local("NotoColorEmoji"),
+    local("Twemoji Mozilla"),
+    local("EmojiOne Color"),
+    local("Android Emoji"),
+    local("Noto Emoji");
+  unicode-range: U+00A9, U+00AE, U+200D, U+203C, U+2049, U+20E3, U+2122, U+2139, U+2190-21FF,
+    U+2300-23FF, U+24C2, U+25A0-27BF, U+2900-297F, U+2B00-2BFF, U+3030, U+303D, U+3297, U+3299,
+    U+FE0F, U+1F000-1FAFF, U+E0020-E007F;
+}
+
+:root {
+  --us-emoji-font: "UniSpace Color Emoji", sans-serif;
+}
+
 /* Type: Cairo for Arabic, Inter for English (both already loaded) */
 html[dir="rtl"] {
-  --us-font: "Cairo", "IBM Plex Sans Arabic", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --us-font:
+    var(--us-emoji-font), "Cairo", "IBM Plex Sans Arabic", -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
   --us-tracking: 0;
   --us-leading: 1.7;
 }
 
 html[dir="ltr"] {
-  --us-font: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --us-font:
+    var(--us-emoji-font), "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --us-tracking: 0;
   --us-leading: 1.5;
 }

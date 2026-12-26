@@ -1,119 +1,68 @@
-# UniSpace — الشبكة الأكاديمية والاجتماعية للطلاب
+# StudentHub — Academic Social Network Frontend
 
-واجهة أمامية متكاملة (Zero-Build، Vanilla ES6 + Bootstrap 5.3) لمنصة جامعية تجمع ملخصات المحاضرات،
-النقاشات الأكاديمية، جروبات الكليات، الشات، تقويم الامتحانات، ولوحة تحكم لإدارة شؤون الطلاب.
-
-- **هوية بصرية:** أخضر داكن `#0B3B3D` + نعناعي `#18B9A6` على خلفية `#EFF5F5`، أسطح زجاجية.
-- **وضعان:** داكن (افتراضي) وفاتح، مع حفظ الاختيار.
-- **لغتان:** عربي RTL وإنجليزي LTR، مع تبديل فوري وحفظ الاختيار.
-- **بدون أي إعداد:** الموقع يعمل ببيانات تجريبية محلية (mock) على أي استضافة ساكنة، بدون سيرفر ولا قاعدة بيانات.
-- **بدون إنترنت:** كل الملفات محلية — Bootstrap، أيقونات Bootstrap Icons، وخطوط Cairo و Inter — فلا يوجد أي اعتماد على CDN.
+واجهة أمامية متكاملة وحديثة (**Zero-Build Modular Vanilla ES6 + Bootstrap 5.3**) لمنصة **StudentHub** — شبكة أكاديمية واجتماعية خاصة بطلاب الجامعات، مصممة بهوية أكاديمية رسمية (**الأزرق البترولي `#2a3f6b` مع الذهبي الدافئ `#d8a02a` / `#eab64d`**) مضبوطة التباين في **Light Mode** و**Dark Mode**، مع سرعة تحميل عالية، حالات تحميل وتحقق (Validation & Loading) وحالات عدم وجود بيانات (Empty States)، وبنية **Service Layer** نظيفة جاهزة مباشرة للتسليم والربط مع فريق الباك إند.
 
 ---
 
-## التشغيل (أي طريقة من الثلاثة)
-
-1. **فتح مباشر:** افتح `index.html` في المتصفح. يعمل كما هو (file://).
-2. **سيرفر محلي (مستحسن):**
-   ```bash
-   npm run serve          # ثم افتح http://localhost:8123/
-   ```
-   أو أي سيرفر ساكن آخر، مثل `python3 -m http.server 8123`.
-3. **استضافة ساكنة:** ارفع محتويات المجلد كما هي إلى GitHub Pages أو Netlify أو Cloudflare Pages
-   أو أي استضافة ملفات. لا يوجد build step ولا متغيرات بيئة مطلوبة.
-
----
-
-## الحسابات التجريبية
-
-كلمة المرور للجميع: `123456`
-
-| الحساب | البريد | ماذا يعرض |
-|---|---|---|
-| طالب موثّق | `ahmed.alaa@eng.cu.edu.eg` | الفيد، الجروبات، الشات، البروفايل، الإعدادات |
-| طالبة موثّقة | `mariam.tarek@cis.asu.edu.eg` | نفس الصلاحيات بحساب مختلف |
-| أدمن | `admin@cu.edu.eg` | لوحة التحكم: مراجعة الكارنيهات، البلاغات، الإعلانات، إدارة الحسابات |
-| حساب قيد المراجعة | `ziad.tarek@cis.asu.edu.eg` | صفحة التحقق بحالة Pending |
-| حساب مرفوض | `layla.hassan@eng.cu.edu.eg` | صفحة التحقق مع سبب الرفض وإعادة الرفع |
-
-صفحة الدخول تعرض أزرار دخول سريع لهذه الحسابات (تظهر في وضع البيانات التجريبية فقط).
-أول زيارة لصفحة داخل التطبيق تدخل تلقائياً بحساب الطالب الموثّق، وبعد تسجيل الخروج تعود إلى صفحة الدخول.
-
----
-
-## الصفحات
-
-| الصفحة | الوصف |
-|---|---|
-| `index.html` | تطبيق الطالب: الفيد، الجروبات، صفحات المواد، تقويم الامتحانات، الشات، البروفايل، الإعدادات |
-| `login.html` | تسجيل الدخول + دخول سريع للحسابات التجريبية |
-| `register.html` | تسجيل حساب جديد مع رفع صورة الكارنيه |
-| `forgot-password.html` | استعادة كلمة المرور |
-| `verification-status.html` | حالة التحقق من الكارنيه (Pending / Approved / Rejected + إعادة الرفع) |
-| `admin.html` | لوحة تحكم الأدمن |
-| `design-system.html` | مرجع التصميم: الألوان، الخطوط، المكوّنات، المسافات |
-
----
-
-## هيكل المشروع
+## هيكل المشروع (Project Structure)
 
 ```text
-unispace/
-├── index.html · login.html · register.html · forgot-password.html
-├── verification-status.html · admin.html · design-system.html
-├── assets/
-│   ├── css/            tokens.css (الهوية) · unispace.css (الطبقة الزجاجية) · splash.css · styles.css · components/
-│   ├── js/
-│   │   ├── config/env.js          وضع التشغيل (demo / production) وعنوان الـ API
-│   │   ├── core/                  boot-guard · store · http · i18n · ui-utils · splash · brand
-│   │   ├── services/              طبقة الربط: auth · feed · groups · profile · chat · admin · reset
-│   │   ├── modules/               مكوّنات العرض لكل شاشة + معالجات الأحداث
-│   │   └── data/mockData.js       البيانات التجريبية
-│   ├── img/            الشعار والأيقونات (SVG)
-│   └── vendor/         Bootstrap 5.3.3 (RTL/LTR + bundle) · Bootstrap Icons · خطوط Cairo و Inter
-├── docs/               عقد الـ API للباك إند · دراسة حالة · دليل نظام التصميم
-├── scripts/serve.mjs   سيرفر ساكن بسيط بدون أي حزم خارجية
-└── tests/e2e.spec.js   اختبارات Playwright للصفحات والمسارات الأساسية
+StudentHub-UI/
+├── index.html                        # نقطة الدخول المحسّنة للأداء (Preconnect + zero-FOUC theme init + defer scripts)
+├── README.md
+├── docs/
+│   └── BACKEND_API_CONTRACT.md       # التوثيق الكامل للـ REST Endpoints و JSON Schemas و WebSocket لفريق الباك إند
+└── assets/
+    ├── css/
+    │   ├── tokens.css                # متغيرات الهوية البصرية (Petrol Navy & Warm Gold + Dark/Light + Motion Curves)
+    │   ├── animations.css            # الحركات والأنيميشن المحسّنة للـ GPU + Skeleton Shimmer وتقليل الحركة التلقائي
+    │   └── styles.css                # تنسيقات الواجهات والمكونات والاستجابة لجميع الشاشات
+    └── js/
+        ├── config/
+        │   └── env.js                # إعدادات البيئة (API_BASE_URL, WS_URL, USE_MOCK_API)
+        ├── core/
+        │   ├── i18n.js               # قاموس الترجمة الثنائي (عربي RTL / إنجليزي LTR)
+        │   ├── http.js               # عميل HTTP موحد (Fetch + JWT Bearer Token + FormData Uploads + 401 Handler)
+        │   ├── store.js              # إدارة الحالة المركزية للتطبيق (State Store)
+        │   └── ui-utils.js           # دوال مساعدة (XSS/URL Sanitization, File Validation, Spinners, Empty States)
+        ├── data/
+        │   └── mockData.js           # بيانات تجريبية مطابقة لـ ERD (تعمل تلقائياً عند USE_MOCK_API = true)
+        ├── services/                 # طبقة الربط المباشر مع الباك إند
+        │   ├── authService.js        # تسجيل الدخول / التسجيل / التحقق من الكارنيه
+        │   ├── feedService.js        # المنشورات / التفاعلات / التعليقات / القصص / البلاغات
+        │   ├── groupsService.js      # الجروبات / مكتبة PDF / إدارة الأعضاء
+        │   ├── profileService.js     # البروفايل / الصور / طلبات الصداقة
+        │   ├── chatService.js        # الشات الفوري / الصوت / الفيديو / WebSocket
+        │   └── adminService.js       # لوحة تحكم الأدمن (مراجعة الكارنيهات / البلاغات / الإعلانات)
+        ├── modules/                  # مكونات العرض لكل شاشة
+        │   ├── navbar.js
+        │   ├── stories.js
+        │   ├── feed.js
+        │   ├── groups.js
+        │   ├── profile.js
+        │   ├── messenger.js
+        │   ├── emojiPicker.js        # منتقي الإيموجي الشامل بنمط WhatsApp (تصنيفات + بحث + المستخدمة مؤخراً)
+        │   ├── settings.js           # صفحة الإعدادات (المظهر واللغة + الحساب والكارنيه + الخصوصية والإشعارات)
+        │   ├── authVerification.js
+        │   └── admin.js
+        └── main.js                   # منسق التشغيل وحماية المسارات (Bootstrapper, Router & Role Guards)
 ```
 
 ---
 
-## الاختبارات
+## تسليم المشروع لفريق الباك إند (Backend Integration)
 
+1. راجع ملف العقد البرمجي الكامل: [`docs/BACKEND_API_CONTRACT.md`](docs/BACKEND_API_CONTRACT.md).
+2. افتح [`assets/js/config/env.js`](assets/js/config/env.js) وعدّل الإعدادات:
+   - غيّر `USE_MOCK_API: true` إلى `false`.
+   - ضع رابط السيرفر في `API_BASE_URL` ورابط الـ WebSocket في `WS_URL`.
+3. جميع طلبات الرفع (`FormData`) للصور والفيديو والـ PDF والفويس والكارنيه مجهزة تلقائياً في مجلد `assets/js/services/`.
+
+---
+
+## التشغيل والمعاينة محلياً
+لا يتطلب أي أدوات Build (`npm` غير مطلوب):
 ```bash
-npm ci                    # مرة واحدة
-npx playwright install chromium
-npm run lint              # ESLint + فحص الحقن (no-unsanitized)
-npm run format:check      # Prettier
-npm run test:e2e          # 19 اختبارًا: كل صفحة، الدخول، التسجيل، النشر، الشات، الثيم واللغة، الموبايل، واستقلال الاستضافة
+npx serve .
+# أو افتح index.html عبر أي خادم محلي (مثل Live Server / Node / Nginx)
 ```
-
-الاختبارات تعمل على بيانات الـ mock، فلا تحتاج سيرفر خلفي.
-
----
-
-## الربط مع باك إند حقيقي
-
-الموقع يعمل افتراضياً بوضع `demo`. للتحويل إلى API حقيقي، اختر واحدة من:
-
-```js
-window.__SH_ENV__ = "prod";              // قبل تحميل السكربتات
-login.html?env=prod                       // أو من الرابط
-localStorage.setItem("sh_env", "prod");   // أو من المتصفح
-```
-
-ثم حدّد عنوان الـ API عبر `window.__SH_API_BASE__` أو `?api=https://api.example.com/api/v1`
-(الافتراضي `/api/v1`). في هذا الوضع لا يتم تحميل `mockData.js` إطلاقاً.
-العقد الكامل للـ endpoints والـ WebSocket في [`docs/BACKEND_API_CONTRACT.md`](docs/BACKEND_API_CONTRACT.md).
-
-> ملاحظة أمنية: كل فحص للصلاحيات في الواجهة (طالب / أدمن / موثّق) هو لتجربة المستخدم فقط.
-> الخادم يجب أن يتحقق من الجلسة والدور على كل نقطة نهاية محمية.
-
----
-
-## ملاحظات
-
-- البيانات التجريبية تُحفظ في `localStorage` تحت `sh_mock_db_v4`، فتبقى المنشورات والرسائل بعد إعادة التحميل.
-  لإعادة الضبط: امسح بيانات الموقع من المتصفح، أو شغّل `StudentHub.Store.resetData()` من الـ console.
-- شاشة البداية المتحركة تعمل مرة واحدة لكل فتح للتطبيق: `?splash=1` لإظهارها قسريًا و`?splash=0` لتخطيها.
-- روابط العرض الجاهزة: `?preview=1&theme=light&lang=en&state=empty` لعرض حالة معينة (فيد فارغ مثلًا).

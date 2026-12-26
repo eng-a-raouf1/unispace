@@ -246,15 +246,20 @@ window.StudentHub.Modules.ChatEvents = (() => {
     });
 
     // Chat Search & Dynamic Submit Icon
+    let chatSearchTimer = 0;
     document.addEventListener("input", (e) => {
       if (e.target.id === "split-chat-search") {
         s.chatSearchQuery = e.target.value;
-        Modules.Messenger.renderSplitChatView();
-        const input = document.getElementById("split-chat-search");
-        if (input) {
-          input.focus();
-          input.setSelectionRange(input.value.length, input.value.length);
-        }
+        // Debounced: rebuilding the view on every key is what drops characters.
+        window.clearTimeout(chatSearchTimer);
+        chatSearchTimer = window.setTimeout(() => {
+          Modules.Messenger.renderSplitChatView();
+          const input = document.getElementById("split-chat-search");
+          if (input) {
+            input.focus();
+            input.setSelectionRange(input.value.length, input.value.length);
+          }
+        }, 200);
         return;
       }
 

@@ -29,7 +29,7 @@ window.StudentHub.MockData = function createInitialData() {
       uploadedIdPreviewUrl: "",
       profile_picture: "",
       cover_picture: "",
-      avatarColor: "#0B3B3D",
+      avatarColor: "#0e4f49",
       preferences: {
         notifyComments: true,
         notifyReactions: true,
@@ -54,7 +54,7 @@ window.StudentHub.MockData = function createInitialData() {
       {
         user_id: 101,
         email: "ahmed.alaa@eng.cu.edu.eg",
-        passwordHash: "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+        passwordHash: "766a998c1ae3c03dead5ca31e19bf7d11007469bdbb5873d28f1cf8b841162bf",
         role: "student",
         verification_status: "approved",
         full_name: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
@@ -63,7 +63,7 @@ window.StudentHub.MockData = function createInitialData() {
           ar: "كلية الهندسة - جامعة القاهرة • الفرقة الثالثة",
           en: "Faculty of Engineering - Cairo University • Junior Year"
         },
-        avatarColor: "#17786A",
+        avatarColor: "#0e4f49",
         bio: {
           ar: "طالب هندسة حاسبات، مهتم بتطوير الويب والذكاء الاصطناعي وتبادل الملخصات.",
           en: "Computer Engineering student passionate about web engineering, AI, and open study notes."
@@ -73,7 +73,7 @@ window.StudentHub.MockData = function createInitialData() {
       {
         user_id: 102,
         email: "mariam.tarek@cis.asu.edu.eg",
-        passwordHash: "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+        passwordHash: "ca01eab0eb84a9e62d944667c2ad96edfa6c1a1a56b8a49f0935e81c131933c9",
         role: "student",
         verification_status: "approved",
         full_name: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
@@ -82,7 +82,7 @@ window.StudentHub.MockData = function createInitialData() {
           ar: "حاسبات ومعلومات - عين شمس • الفرقة الرابعة",
           en: "FCIS - Ain Shams University • Senior"
         },
-        avatarColor: "#0E4F49",
+        avatarColor: "#0e4f49",
         bio: {
           ar: "مهتمة بهياكل البيانات والخوارزميات ومساعدة طلاب الكلية في ملخصات الميدتيرم.",
           en: "Passionate about Data Structures, Algorithms, and helping classmates ace midterms."
@@ -92,7 +92,7 @@ window.StudentHub.MockData = function createInitialData() {
       {
         user_id: 301,
         email: "ziad.tarek@cis.asu.edu.eg",
-        passwordHash: "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+        passwordHash: "c967f449209ebab1f8f996105e076ec844eab9b3d0ade547355cfc4867e6b2b5",
         role: "student",
         verification_status: "pending",
         full_name: { ar: "زياد طارق المنصوري", en: "Ziad Tarek El-Mansoury" },
@@ -101,12 +101,12 @@ window.StudentHub.MockData = function createInitialData() {
           ar: "جامعة عين شمس • كلية الحاسبات",
           en: "Ain Shams Univ • Faculty of CS"
         },
-        avatarColor: "#18B9A6"
+        avatarColor: "#17786a"
       },
       {
         user_id: 304,
         email: "layla.hassan@eng.cu.edu.eg",
-        passwordHash: "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+        passwordHash: "b593d10f476d4833b819b93548fff7d7b051ff5e889b5d9d17512e9a69a751f1",
         role: "student",
         verification_status: "rejected",
         rejection_reason: "الصورة المرفوعة غير واضحة عند منطقة الرقم الأكاديمي والسنة الدراسية 2026/2027.",
@@ -116,12 +116,12 @@ window.StudentHub.MockData = function createInitialData() {
           ar: "كلية الهندسة - جامعة القاهرة • الفرقة الثانية",
           en: "Cairo Engineering • Sophomore"
         },
-        avatarColor: "#17786A"
+        avatarColor: "#17786a"
       },
       {
         user_id: 1,
         email: "admin@cu.edu.eg",
-        passwordHash: "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+        passwordHash: "accf7dc99eaf6d6172963c896dca99e92a330bdcca3e3196d348638408d25620",
         role: "admin",
         verification_status: "approved",
         full_name: { ar: "إدارة شؤون الطلاب", en: "Student Affairs Admin" },
@@ -130,7 +130,7 @@ window.StudentHub.MockData = function createInitialData() {
           ar: "الإدارة المركزية • UniSpace",
           en: "Central Administration • UniSpace"
         },
-        avatarColor: "#0B3B3D"
+        avatarColor: "#0b3b3d"
       }
     ],
 
@@ -287,7 +287,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 101,
             name: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
             initials: { ar: "أع", en: "AA" },
-            avatarColor: "#18B9A6",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
             role: "moderator"
           },
@@ -295,7 +295,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 103,
             name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
             initials: { ar: "عه", en: "OH" },
-            avatarColor: "#17786A",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
             role: "member"
           },
@@ -303,7 +303,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 105,
             name: { ar: "نور الدين مصطفى", en: "Nour El-Din Mostafa" },
             initials: { ar: "نم", en: "NM" },
-            avatarColor: "#0E4F49",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
             role: "member"
           }
@@ -343,7 +343,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 102,
             name: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
             initials: { ar: "مط", en: "MT" },
-            avatarColor: "#3E9E8E",
+            avatarColor: "#0e4f49",
             faculty: { ar: "حاسبات عين شمس", en: "Ain Shams FCIS" },
             role: "moderator"
           },
@@ -351,7 +351,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 101,
             name: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
             initials: { ar: "أع", en: "AA" },
-            avatarColor: "#18B9A6",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             role: "member"
           }
@@ -387,7 +387,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 101,
             name: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
             initials: { ar: "أع", en: "AA" },
-            avatarColor: "#18B9A6",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             role: "member"
           },
@@ -395,7 +395,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 104,
             name: { ar: "سارة محمود إبراهيم", en: "Sara Mahmoud Ibrahim" },
             initials: { ar: "سم", en: "SM" },
-            avatarColor: "#18B9A6",
+            avatarColor: "#17786a",
             faculty: { ar: "تجارة الإسكندرية", en: "Alexandria Commerce" },
             role: "member"
           }
@@ -423,7 +423,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 103,
             name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
             initials: { ar: "عه", en: "OH" },
-            avatarColor: "#17786A",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             role: "moderator"
           }
@@ -437,7 +437,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 102,
         author: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
         initials: { ar: "مط", en: "MT" },
-        avatarColor: "#12665E",
+        avatarColor: "#0e4f49",
         faculty: {
           ar: "حاسبات ومعلومات - عين شمس • الفرقة الرابعة",
           en: "FCIS - Ain Shams University • Senior"
@@ -468,7 +468,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 203,
             author: { ar: "يوسف خالد الشريف", en: "Youssef Khaled El-Sherif" },
             initials: { ar: "يخ", en: "YK" },
-            avatarColor: "#0E4F49",
+            avatarColor: "#17786a",
             createdAt: { ar: "منذ 15 دقيقة", en: "15m ago" },
             content: {
               ar: "تسلم إيدك يا مريم، شرح حالات الـ Double Rotation واضح جداً وفرق معايا!",
@@ -480,7 +480,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 101,
             author: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
             initials: { ar: "أع", en: "AA" },
-            avatarColor: "#18B9A6",
+            avatarColor: "#17786a",
             createdAt: { ar: "منذ 8 دقائق", en: "8m ago" },
             content: {
               ar: "مجهود ممتاز، هل الشيت الخامس داخل معانا في الميدتيرم ولا لحد الرابع بس؟",
@@ -494,7 +494,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 1,
         author: { ar: "عمادة شؤون الطلاب - جامعة القاهرة", en: "Student Affairs - Cairo University" },
         initials: { ar: "إد", en: "AD" },
-        avatarColor: "#0B3B3D",
+        avatarColor: "#0b3b3d",
         faculty: { ar: "إعلان إداري رسمي موثق", en: "Verified Official Administration" },
         verified: true,
         isOfficial: true,
@@ -521,7 +521,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 103,
         author: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
         initials: { ar: "عه", en: "OH" },
-        avatarColor: "#17786A",
+        avatarColor: "#17786a",
         faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Engineering • Junior" },
         verified: true,
         post_type: "question",
@@ -546,7 +546,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 105,
             author: { ar: "نور الدين مصطفى", en: "Nour El-Din Mostafa" },
             initials: { ar: "نم", en: "NM" },
-            avatarColor: "#0E4F49",
+            avatarColor: "#17786a",
             createdAt: { ar: "منذ 3 ساعات", en: "3h ago" },
             content: {
               ar: "استخدم xQueueSend بدل الـ global variables عشان تتجنب الـ race condition، هبعتلك الريبو على الشات.",
@@ -560,7 +560,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 101,
         author: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
         initials: { ar: "أع", en: "AA" },
-        avatarColor: "#18B9A6",
+        avatarColor: "#17786a",
         faculty: {
           ar: "كلية الهندسة - جامعة القاهرة • الفرقة الثالثة",
           en: "Faculty of Engineering - Cairo University • Junior Year"
@@ -589,7 +589,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 104,
         author: { ar: "سارة محمود إبراهيم", en: "Sara Mahmoud Ibrahim" },
         initials: { ar: "سم", en: "SM" },
-        avatarColor: "#18B9A6",
+        avatarColor: "#17786a",
         faculty: {
           ar: "كلية التجارة - جامعة الإسكندرية • الفرقة الثانية",
           en: "Faculty of Commerce - Alexandria Univ • Sophomore"
@@ -618,7 +618,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 203,
         author: { ar: "يوسف خالد الشريف", en: "Youssef Khaled El-Sherif" },
         initials: { ar: "يخ", en: "YK" },
-        avatarColor: "#0E4F49",
+        avatarColor: "#17786a",
         faculty: {
           ar: "حاسبات ومعلومات - عين شمس • الفرقة الثالثة",
           en: "FCIS - Ain Shams University • Junior"
@@ -672,7 +672,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 201,
         name: { ar: "كريم أشرف سليمان", en: "Karim Ashraf Soliman" },
         initials: { ar: "كأ", en: "KA" },
-        avatarColor: "#0B3B3D",
+        avatarColor: "#0b3b3d",
         faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
         mutual: 6
       },
@@ -680,7 +680,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 202,
         name: { ar: "ندى محمد فؤاد", en: "Nada Mohamed Fouad" },
         initials: { ar: "نم", en: "NF" },
-        avatarColor: "#0B3B3D",
+        avatarColor: "#0b3b3d",
         faculty: { ar: "حاسبات حلوان • الفرقة الثالثة", en: "CS Helwan • Junior" },
         mutual: 3
       }
@@ -691,7 +691,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 102,
         name: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
         initials: { ar: "مط", en: "MT" },
-        avatarColor: "#0A2F30",
+        avatarColor: "#0e4f49",
         faculty: { ar: "حاسبات عين شمس", en: "Ain Shams FCIS" },
         online: true
       },
@@ -699,7 +699,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 103,
         name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
         initials: { ar: "عه", en: "OH" },
-        avatarColor: "#17786A",
+        avatarColor: "#17786a",
         faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
         online: true
       },
@@ -707,7 +707,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 104,
         name: { ar: "سارة محمود إبراهيم", en: "Sara Mahmoud Ibrahim" },
         initials: { ar: "سم", en: "SM" },
-        avatarColor: "#18B9A6",
+        avatarColor: "#17786a",
         faculty: { ar: "تجارة الإسكندرية", en: "Alexandria Commerce" },
         online: true
       },
@@ -715,7 +715,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 105,
         name: { ar: "نور الدين مصطفى", en: "Nour El-Din Mostafa" },
         initials: { ar: "نم", en: "NM" },
-        avatarColor: "#0E4F49",
+        avatarColor: "#17786a",
         faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
         online: false
       }
@@ -728,7 +728,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 101,
         full_name: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
         initials: { ar: "أع", en: "AA" },
-        avatarColor: "#0F8C7C",
+        avatarColor: "#0e4f49",
         faculty: {
           ar: "كلية الهندسة - جامعة القاهرة • الفرقة الثالثة",
           en: "Faculty of Engineering - Cairo University • Junior Year"
@@ -744,7 +744,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 102,
         full_name: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
         initials: { ar: "مط", en: "MT" },
-        avatarColor: "#0B3B3D",
+        avatarColor: "#0e4f49",
         faculty: {
           ar: "حاسبات ومعلومات - عين شمس • الفرقة الرابعة",
           en: "FCIS - Ain Shams University • Senior"
@@ -760,7 +760,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 103,
         full_name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
         initials: { ar: "عه", en: "OH" },
-        avatarColor: "#17786A",
+        avatarColor: "#17786a",
         faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Engineering • Junior" },
         bio: {
           ar: "مهندس نظم مدمجة وروبوتات، عضو فريق التخرج للأنظمة الذكية وـ FreeRTOS.",
@@ -773,7 +773,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 104,
         full_name: { ar: "سارة محمود إبراهيم", en: "Sara Mahmoud Ibrahim" },
         initials: { ar: "سم", en: "SM" },
-        avatarColor: "#18B9A6",
+        avatarColor: "#17786a",
         faculty: {
           ar: "كلية التجارة - جامعة الإسكندرية • الفرقة الثانية",
           en: "Faculty of Commerce - Alexandria Univ • Sophomore"
@@ -789,7 +789,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 105,
         full_name: { ar: "نور الدين مصطفى", en: "Nour El-Din Mostafa" },
         initials: { ar: "نم", en: "NM" },
-        avatarColor: "#0E4F49",
+        avatarColor: "#17786a",
         faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Engineering • Junior" },
         bio: {
           ar: "مطور برمجيات نظم وـ Linux & C++، مهتم ببناء أدوات المصادر المفتوحة للطلاب.",
@@ -802,7 +802,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 201,
         full_name: { ar: "كريم أشرف سليمان", en: "Karim Ashraf Soliman" },
         initials: { ar: "كأ", en: "KA" },
-        avatarColor: "#0B3B3D",
+        avatarColor: "#0b3b3d",
         faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
         bio: {
           ar: "شغوف بتطوير تطبيقات الموبايل وهندسة الشبكات.",
@@ -815,7 +815,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 202,
         full_name: { ar: "ندى محمد فؤاد", en: "Nada Mohamed Fouad" },
         initials: { ar: "نف", en: "NF" },
-        avatarColor: "#0B3B3D",
+        avatarColor: "#0b3b3d",
         faculty: { ar: "حاسبات حلوان • الفرقة الثالثة", en: "CS Helwan • Junior" },
         bio: {
           ar: "مصممة UI/UX ومهتمة بتحليل البيانات وتجربة المستخدم.",
@@ -828,7 +828,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 203,
         full_name: { ar: "يوسف خالد الشريف", en: "Youssef Khaled El-Sherif" },
         initials: { ar: "يخ", en: "YK" },
-        avatarColor: "#0E4F49",
+        avatarColor: "#17786a",
         faculty: {
           ar: "حاسبات ومعلومات - عين شمس • الفرقة الثالثة",
           en: "FCIS - Ain Shams University • Junior"
@@ -844,7 +844,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 204,
         full_name: { ar: "هاجر طارق نبيل", en: "Hagar Tarek Nabil" },
         initials: { ar: "هط", en: "HN" },
-        avatarColor: "#17786A",
+        avatarColor: "#17786a",
         faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
         bio: {
           ar: "مهتمة بتعلم الآلة ومعالجة اللغات الطبيعية العربية.",
@@ -857,7 +857,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 205,
         full_name: { ar: "زياد عماد الدسوقي", en: "Ziad Emad El-Desouky" },
         initials: { ar: "زع", en: "ZD" },
-        avatarColor: "#2FD0BC",
+        avatarColor: "#17786a",
         faculty: { ar: "حاسبات القاهرة • الفرقة الرابعة", en: "FCAI - Cairo Univ • Senior" },
         bio: {
           ar: "مطور Backend وـ Distributed Systems، مشارك في مسابقات البرمجة ICPC.",
@@ -870,7 +870,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 206,
         full_name: { ar: "رنا محمود عادل", en: "Rana Mahmoud Adel" },
         initials: { ar: "رم", en: "RA" },
-        avatarColor: "#0E4F49",
+        avatarColor: "#17786a",
         faculty: { ar: "تجارة الإسكندرية • الفرقة الثانية", en: "Alexandria Commerce • Sophomore" },
         bio: {
           ar: "طالبة نظم معلومات الأعمال وعضو في فريق تنظيم مؤتمرات الطلاب.",
@@ -883,7 +883,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 207,
         full_name: { ar: "مصطفى سامي إبراهيم", en: "Mostafa Samy Ibrahim" },
         initials: { ar: "مس", en: "MS" },
-        avatarColor: "#0E4F49",
+        avatarColor: "#17786a",
         faculty: { ar: "هندسة عين شمس • الفرقة الثالثة", en: "Ain Shams Eng • Junior" },
         bio: {
           ar: "مهتم بالتحكم الآلي والأنظمة الذكية والطاقة المتجددة.",
@@ -1014,11 +1014,11 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 102,
         author: { ar: "مريم طارق", en: "Mariam Tarek" },
         initials: { ar: "مط", en: "MT" },
-        avatarColor: "#17786A",
+        avatarColor: "#0e4f49",
         createdAt: { ar: "منذ 20 دقيقة", en: "20m ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#0e4f49,#17786a)",
+        bg: "linear-gradient(135deg,#0b3b3d,#17786a)",
         caption: {
           ar: "خلصت ملخص الـ AVL Trees أخيراً! بالتوفيق لكل دفعة تالتة في الميدتيرم 📚✨",
           en: "Finally finished the AVL Trees summary! Good luck juniors on midterms 📚✨"
@@ -1033,7 +1033,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 101,
             name: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
             initials: { ar: "أع", en: "AA" },
-            avatarColor: "#0E4F49",
+            avatarColor: "#0e4f49",
             faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
             viewedAt: { ar: "منذ 15 دقيقة", en: "15m ago" },
             reaction: "👍"
@@ -1042,7 +1042,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 103,
             name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
             initials: { ar: "عه", en: "OH" },
-            avatarColor: "#17786A",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
             viewedAt: { ar: "منذ 12 دقيقة", en: "12m ago" },
             reaction: "🔥"
@@ -1051,7 +1051,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 104,
             name: { ar: "سارة محمود إبراهيم", en: "Sara Mahmoud Ibrahim" },
             initials: { ar: "سم", en: "SM" },
-            avatarColor: "#18B9A6",
+            avatarColor: "#17786a",
             faculty: { ar: "تجارة الإسكندرية", en: "Alexandria Commerce" },
             viewedAt: { ar: "منذ 8 دقائق", en: "8m ago" },
             reaction: "❤️"
@@ -1060,7 +1060,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 203,
             name: { ar: "يوسف خالد الشريف", en: "Youssef Khaled El-Sherif" },
             initials: { ar: "يخ", en: "YK" },
-            avatarColor: "#0E4F49",
+            avatarColor: "#17786a",
             faculty: { ar: "حاسبات عين شمس", en: "Ain Shams FCIS" },
             viewedAt: { ar: "منذ 4 دقائق", en: "4m ago" },
             reaction: "❤️"
@@ -1096,11 +1096,11 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 102,
         author: { ar: "مريم طارق", en: "Mariam Tarek" },
         initials: { ar: "مط", en: "MT" },
-        avatarColor: "#3E9E8E",
+        avatarColor: "#0e4f49",
         createdAt: { ar: "منذ 12 دقيقة", en: "12m ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#1e3a4c,#b7791f)",
+        bg: "linear-gradient(135deg,#0e4f49,#d8a02a)",
         caption: {
           ar: "الحالة الثانية: مراجعة سريعة لخوارزميات الـ Graph Traversal قبل الكويز غداً 🧠💡",
           en: "Story 2: Quick review on Graph Traversal algorithms before tomorrow's quiz 🧠💡"
@@ -1115,7 +1115,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 105,
             name: { ar: "نور الدين مصطفى", en: "Nour El-Din Mostafa" },
             initials: { ar: "نم", en: "NM" },
-            avatarColor: "#0E4F49",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             viewedAt: { ar: "منذ 6 دقائق", en: "6m ago" },
             reaction: "💡"
@@ -1124,7 +1124,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 204,
             name: { ar: "هاجر طارق نبيل", en: "Hagar Tarek Nabil" },
             initials: { ar: "هط", en: "HN" },
-            avatarColor: "#17786A",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             viewedAt: { ar: "منذ 3 دقائق", en: "3m ago" },
             reaction: "❤️"
@@ -1148,7 +1148,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 103,
         author: { ar: "عمر هشام", en: "Omar Hesham" },
         initials: { ar: "عه", en: "OH" },
-        avatarColor: "#17786A",
+        avatarColor: "#17786a",
         createdAt: { ar: "منذ ساعة", en: "1h ago" },
         mediaUrl: "",
         mediaType: "text",
@@ -1170,11 +1170,11 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 104,
         author: { ar: "سارة محمود", en: "Sara Mahmoud" },
         initials: { ar: "سم", en: "SM" },
-        avatarColor: "#18B9A6",
+        avatarColor: "#17786a",
         createdAt: { ar: "منذ 3 ساعات", en: "3h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#0b3b3d,#18b9a6)",
+        bg: "linear-gradient(135deg,#0e4f49,#d8a02a)",
         caption: {
           ar: "قهوة الصباح في المكتبة المركزية قبل محاضرة الساعة 10 ☕📖",
           en: "Morning coffee at the Central Library before the 10 AM lecture ☕📖"
@@ -1192,11 +1192,11 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 101,
         author: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
         initials: { ar: "أع", en: "AA" },
-        avatarColor: "#12665E",
+        avatarColor: "#0e4f49",
         createdAt: { ar: "منذ 4 ساعات", en: "4h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#072a2b,#2fd0bc)",
+        bg: "linear-gradient(135deg,#0e4f49,#d8a02a)",
         caption: {
           ar: "تجهيز برزنتيشن مشروع التخرج قبل مناقشة السيمنار غداً 🎓💻",
           en: "Polishing our graduation project slides before tomorrow's seminar 🎓💻"
@@ -1211,7 +1211,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 102,
             name: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
             initials: { ar: "مط", en: "MT" },
-            avatarColor: "#0A2F30",
+            avatarColor: "#0e4f49",
             faculty: { ar: "حاسبات عين شمس • الفرقة الرابعة", en: "Ain Shams FCIS • Senior" },
             viewedAt: { ar: "منذ ساعتين", en: "2h ago" },
             reaction: "❤️"
@@ -1220,7 +1220,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 103,
             name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
             initials: { ar: "عه", en: "OH" },
-            avatarColor: "#17786A",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
             viewedAt: { ar: "منذ ساعة", en: "1h ago" },
             reaction: "🔥"
@@ -1229,7 +1229,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 104,
             name: { ar: "سارة محمود إبراهيم", en: "Sara Mahmoud Ibrahim" },
             initials: { ar: "سم", en: "SM" },
-            avatarColor: "#18B9A6",
+            avatarColor: "#17786a",
             faculty: { ar: "تجارة الإسكندرية", en: "Alexandria Commerce" },
             viewedAt: { ar: "منذ 45 دقيقة", en: "45m ago" },
             reaction: "👍"
@@ -1238,7 +1238,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 203,
             name: { ar: "يوسف خالد الشريف", en: "Youssef Khaled El-Sherif" },
             initials: { ar: "يخ", en: "YK" },
-            avatarColor: "#0E4F49",
+            avatarColor: "#17786a",
             faculty: { ar: "حاسبات عين شمس", en: "Ain Shams FCIS" },
             viewedAt: { ar: "منذ 30 دقيقة", en: "30m ago" },
             reaction: "❤️"
@@ -1247,7 +1247,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 105,
             name: { ar: "نور الدين مصطفى", en: "Nour El-Din Mostafa" },
             initials: { ar: "نم", en: "NM" },
-            avatarColor: "#0E4F49",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             viewedAt: { ar: "منذ 18 دقيقة", en: "18m ago" },
             reaction: null
@@ -1274,11 +1274,11 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 101,
         author: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
         initials: { ar: "أع", en: "AA" },
-        avatarColor: "#0F8C7C",
+        avatarColor: "#0e4f49",
         createdAt: { ar: "منذ ساعتين", en: "2h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#0b3b3d,#7fe3d2)",
+        bg: "linear-gradient(135deg,#0e4f49,#c68f1c)",
         caption: {
           ar: "تحديث فريق التخرج: انتهينا من تجربة واجهة UniSpace الجديدة 🚀✨",
           en: "Grad project update: just wrapped up testing the new UniSpace UI 🚀✨"
@@ -1293,7 +1293,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 102,
             name: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
             initials: { ar: "مط", en: "MT" },
-            avatarColor: "#0B3B3D",
+            avatarColor: "#0e4f49",
             faculty: { ar: "حاسبات عين شمس", en: "Ain Shams FCIS" },
             viewedAt: { ar: "منذ ساعة", en: "1h ago" },
             reaction: "🔥"
@@ -1302,7 +1302,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 103,
             name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
             initials: { ar: "عه", en: "OH" },
-            avatarColor: "#17786A",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             viewedAt: { ar: "منذ 50 دقيقة", en: "50m ago" },
             reaction: "👏"
@@ -1311,7 +1311,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 204,
             name: { ar: "هاجر طارق نبيل", en: "Hagar Tarek Nabil" },
             initials: { ar: "هط", en: "HN" },
-            avatarColor: "#17786A",
+            avatarColor: "#17786a",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             viewedAt: { ar: "منذ 25 دقيقة", en: "25m ago" },
             reaction: "🔥"

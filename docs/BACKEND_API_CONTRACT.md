@@ -1,30 +1,20 @@
-# UniSpace Backend API Contract (Handoff Specification)
+# StudentHub Backend API Contract (Handoff Specification)
 
-This document defines the exact REST API endpoints, payloads, authentication headers, and WebSocket events consumed by the modular `assets/js/services/` layer in **UniSpace**.
+This document defines the exact REST API endpoints, payloads, authentication headers, and WebSocket events consumed by the modular `assets/js/services/` layer in **StudentHub**.
 
 ---
 
 ## 1. Connecting the Live Backend
 
-The front end ships in **demo mode**: every service answers from `assets/js/data/mockData.js`,
-so the site runs on any static host with no backend. Nothing depends on the hostname.
-
-Switch to the real API explicitly, with any one of:
+Open [`assets/js/config/env.js`](../assets/js/config/env.js):
 
 ```js
-// before the scripts load (e.g. an inline script in <head>)
-window.__SH_ENV__ = "prod";
-
-// or a URL parameter
-login.html?env=prod
-
-// or a stored preference
-localStorage.setItem("sh_env", "prod");
+window.StudentHub.Config = {
+  USE_MOCK_API: false, // <-- Flip from `true` to `false`
+  API_BASE_URL: "https://api.your-domain.com/api/v1",
+  WS_URL: "wss://api.your-domain.com/ws"
+};
 ```
-
-Then point the client at your API with `window.__SH_API_BASE__` or `?api=https://api.example.com/api/v1`
-(defaults to `/api/v1`). `WS_URL` is derived from the page host (`wss://<host>/ws`).
-With the API mode on, `USE_MOCK_API` is `false` and `mockData.js` is never loaded.
 
 ### Standard Request Headers (Sent automatically by `assets/js/core/http.js`)
 - `Accept: application/json`

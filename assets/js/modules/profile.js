@@ -57,7 +57,7 @@ window.StudentHub.Modules.Profile = (() => {
         (friend && friend.avatarColor) ||
         (req && req.avatarColor) ||
         (postMatch && postMatch.avatarColor) ||
-        "#0B3B3D",
+        "#0e4f49",
       faculty: base.faculty ||
         (friend && friend.faculty) ||
         (req && req.faculty) ||
@@ -236,7 +236,7 @@ window.StudentHub.Modules.Profile = (() => {
 
   function renderAvatarHtml(person, sizeCls = "sh-avatar-md") {
     const url = sanitizeUrl(person?.profile_picture);
-    const color = sanitizeColor(person?.avatarColor, "#0B3B3D");
+    const color = sanitizeColor(person?.avatarColor, "#0e4f49");
     const initials = loc(person?.initials) || "S";
     return `<span class="sh-avatar ${sizeCls} text-white fw-bold flex-shrink-0" style="${
       url
@@ -331,7 +331,7 @@ window.StudentHub.Modules.Profile = (() => {
     const { renderPostCard } = window.StudentHub.Modules.Feed;
     const safeCover = sanitizeUrl(peer.cover_picture);
     const safeAvatar = sanitizeUrl(peer.profile_picture);
-    const color = sanitizeColor(peer.avatarColor, "#0B3B3D");
+    const color = sanitizeColor(peer.avatarColor, "#0e4f49");
 
     container.innerHTML = `
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
@@ -565,7 +565,7 @@ window.StudentHub.Modules.Profile = (() => {
                 tab === "requests" ? "active" : ""
               } fw-semibold" data-profile-subtab="requests">
                 <i class="bi bi-person-check-fill me-1"></i>${escapeHtml(t("profileTabRequests"))}
-                <span class="badge rounded-pill sh-count ms-1">${reqs.length}</span>
+                <span class="badge rounded-pill text-bg-danger ms-1">${reqs.length}</span>
               </button>
             </li>
             <li class="nav-item">

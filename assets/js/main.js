@@ -45,6 +45,29 @@
     Modules.ThemeLanguage?.closeMobileNavbarCollapse();
   }
 
+  /* Demo accounts are a review aid, not part of a real sign-in. They stay folded
+     behind a labelled disclosure so the form still reads as a normal login, and
+     they disappear completely on a build that talks to the live API. */
+  function setupDemoAccounts(forceOpen) {
+    const section = document.getElementById("demo-accounts-section");
+    if (!section) return;
+    const available = Boolean(Config.USE_MOCK_API);
+    section.classList.toggle("d-none", !available);
+    if (!available) return;
+
+    const toggle = document.getElementById("demo-accounts-toggle");
+    const body = document.getElementById("demo-accounts-body");
+    const setOpen = (open) => {
+      body?.classList.toggle("d-none", !open);
+      toggle?.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle?.classList.toggle("is-open", open);
+      const chevron = toggle?.querySelector("i.bi-chevron-down, i.bi-chevron-up");
+      if (chevron) chevron.className = open ? "bi bi-chevron-up" : "bi bi-chevron-down";
+    };
+    setOpen(Boolean(forceOpen));
+    toggle?.addEventListener("click", () => setOpen(Boolean(body?.classList.contains("d-none"))));
+  }
+
   function renderAll() {
     const page = getCurrentPageName();
     Modules.Navbar?.renderNavbarUser();
@@ -92,6 +115,7 @@
 
     switchStudentTab(tabName) {
       const s = Store.state;
+      Modules.Search?.closeSearchOverlays?.();
       if (getCurrentPageName() !== "student") {
         window.location.href = `${ROUTES.STUDENT}?tab=${encodeURIComponent(tabName)}`;
         return;
@@ -249,6 +273,7 @@
     Modules.ProfileSettingsEvents?.bind(ctx);
     Modules.AdminEvents?.bind(ctx);
     Modules.Search?.bind(ctx);
+    Modules.DemoTools?.bind(ctx);
     Modules.Courses?.bindEvents(ctx);
     Modules.ExamCalendar?.bindEvents();
   }
@@ -299,11 +324,13 @@
     }
 
     if (page === "login") {
-      // Quick demo logins are part of the mock build; a real backend hides them.
-      const demoSection = document.getElementById("demo-accounts-section");
-      if (demoSection) {
-        demoSection.classList.toggle("d-none", !Config.USE_MOCK_API);
-      }
+      setupDemoAccounts(params.get("demo") === "1");
+    }
+
+    // The "simulate the reset link" shortcut belongs to the mock dataset only;
+    // a live build sends a real email and has nothing to simulate.
+    if (page === "forgot-password" && !Config.USE_MOCK_API) {
+      document.getElementById("open-mock-reset-btn")?.classList.add("d-none");
     }
 
     if (page === "student") {
@@ -315,6 +342,7 @@
         s.mobileShowChat = true;
       }
       router.switchStudentTab(validTabs.includes(requestedTab) ? requestedTab : "feed");
+      Modules.DemoTools?.render();
     } else {
       renderAll();
     }

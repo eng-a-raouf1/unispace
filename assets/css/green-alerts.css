@@ -1,0 +1,45 @@
+/* =========================================================
+   UniSpace - alerts in green (PREPARED, NOT SHIPPED)
+   ---------------------------------------------------------
+   Not referenced by any page yet. Enable by adding a <link> after
+   the bundle, once the change is confirmed.
+
+   Red is currently used for two different jobs: an alert (the "سري"
+   announcement badge, the chat and notification counters) and a
+   destructive action (reject, delete). This file moves the first
+   job onto the green ramp and leaves the second alone.
+
+   The counters keep their meaning through size, position and weight
+   rather than hue: a darker green fill with white ink, so an unread
+   count still reads as "look here" next to a mint accent.
+   ========================================================= */
+
+html[data-bs-theme] .sh-badge-secret,
+html[data-bs-theme] .badge.bg-danger:not(.sh-destructive),
+html[data-bs-theme] .sh-notif-count,
+html[data-bs-theme] .sh-chat-count,
+html[data-bs-theme] #notif-count,
+html[data-bs-theme] #chat-count {
+  background-color: #08574e !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(207, 250, 242, 0.35);
+}
+
+html[data-bs-theme="light"] .sh-badge-secret,
+html[data-bs-theme="light"] .badge.bg-danger:not(.sh-destructive),
+html[data-bs-theme="light"] .sh-notif-count,
+html[data-bs-theme="light"] .sh-chat-count,
+html[data-bs-theme="light"] #notif-count,
+html[data-bs-theme="light"] #chat-count {
+  background-color: #0b6f63 !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+/* Destructive stays red, and stays the only red. */
+html[data-bs-theme] .btn-danger,
+html[data-bs-theme] [data-reject-student],
+html[data-bs-theme] [data-delete-post] {
+  background-color: #a81f33 !important;
+  color: #ffffff !important;
+}

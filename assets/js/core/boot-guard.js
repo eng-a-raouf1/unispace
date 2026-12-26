@@ -3,10 +3,6 @@
    - Eliminates Light/Dark & RTL/LTR FOUC before first paint
    - Client-side UX Route & Role routing
    ---------------------------------------------------------
-   The app runs on any static host (or from the file system), so no
-   behaviour here depends on the hostname: preview links, theme and
-   language parameters work the same everywhere.
-
    ⚠️ SECURITY & BACKEND HANDOFF NOTICE (CRITICAL):
    Front-end role checks (e.g. isAdmin, isApprovedStudent, session.role)
    are strictly for USER EXPERIENCE (UX) purposes only!
@@ -24,8 +20,32 @@
 
   window.StudentHub = window.StudentHub || {};
 
+  /* Preview mode (?preview=1) turns off the role checks so the console can be
+     demoed without signing in. That is only ever acceptable on a machine the
+     owner is sitting at: never on a published host. GitHub Pages, tunneled
+     hosts and any other public origin are therefore excluded - ?preview=1 is
+     simply inert there and the normal sign-in guard applies. */
+  function isLocalHostOnly() {
+    try {
+      if (typeof window === "undefined" || !window.location) return false;
+      if (window.location.protocol === "file:") return true;
+      var h = String(window.location.hostname || "").toLowerCase();
+      return (
+        h === "localhost" ||
+        h === "127.0.0.1" ||
+        h === "0.0.0.0" ||
+        h === "[::1]" ||
+        h === "::1" ||
+        h.endsWith(".localhost")
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
   function isPreviewMode() {
     try {
+      if (!isLocalHostOnly()) return false;
       return new URLSearchParams(window.location.search).get("preview") === "1";
     } catch (e) {
       return false;
@@ -33,6 +53,7 @@
   }
 
   function getPreviewParams() {
+    if (!isLocalHostOnly()) return { isPreview: false, theme: null, lang: null, state: null };
     try {
       var p = new URLSearchParams(window.location.search);
       var active = p.get("preview") === "1";
@@ -92,6 +113,7 @@
   window.StudentHub.Guard = {
     evaluateRouteAccess: evaluateRouteAccess,
     isPreviewMode: isPreviewMode,
+    isLocalHostOnly: isLocalHostOnly,
     getPreviewParams: getPreviewParams
   };
 
@@ -113,26 +135,23 @@
     if (lg === "en") {
       var bsCss = document.getElementById("bootstrap-css");
       if (bsCss) {
-        bsCss.href = "assets/vendor/bootstrap/bootstrap.min.css";
+        bsCss.integrity = "sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH";
+        bsCss.crossOrigin = "anonymous";
+        bsCss.href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css";
       }
     }
   } catch (e) {}
 
   // 2. Synchronous Route & Role Guard
-  //    Only a known signed-out session is redirected here; a browser with no
-  //    session at all is left to the app boot (store.js seeds the demo session
-  //    on a first visit, then main.js applies the same verdict).
   var pageName = document.documentElement.getAttribute("data-sh-page") || "student";
   if (!isPreviewMode() && (pageName === "student" || pageName === "verification" || pageName === "admin")) {
     try {
       var rawSess = localStorage.getItem("sh_session");
-      if (rawSess !== null) {
-        var sess = JSON.parse(rawSess);
-        var verdict = evaluateRouteAccess(pageName, sess);
-        if (!verdict.allow && verdict.redirect) {
-          document.documentElement.classList.add("sh-guard-pending");
-          window.location.replace(verdict.redirect);
-        }
+      var sess = rawSess ? JSON.parse(rawSess) : null;
+      var verdict = evaluateRouteAccess(pageName, sess);
+      if (!verdict.allow && verdict.redirect) {
+        document.documentElement.classList.add("sh-guard-pending");
+        window.location.replace(verdict.redirect);
       }
     } catch (err) {
       document.documentElement.classList.add("sh-guard-pending");

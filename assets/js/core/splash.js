@@ -88,7 +88,7 @@
     splash.classList.add("is-static");
     var holdTimer = window.setTimeout(function () {
       fadeOut(200);
-    }, 600);
+    }, 420);
     var skipReduced = function () {
       window.clearTimeout(holdTimer);
       fadeOut(120);
@@ -100,18 +100,18 @@
 
   /* ---------- dust particles ---------- */
   var P = [
-    [-58, -46, 5, "#18B9A6"],
-    [-34, -72, 4, "#FFFFFF"],
-    [-12, -58, 3, "#18B9A6"],
-    [46, -64, 5, "#FFFFFF"],
-    [70, -38, 4, "#18B9A6"],
-    [-64, 20, 4, "#FFFFFF"],
-    [62, 26, 5, "#18B9A6"],
-    [-20, -92, 3, "#FFFFFF"],
-    [26, -88, 4, "#18B9A6"],
-    [-46, 52, 3, "#18B9A6"],
-    [44, 58, 4, "#FFFFFF"],
-    [8, -104, 3, "#18B9A6"]
+    [-58, -46, 5, "#18b9a6"],
+    [-34, -72, 4, "#ffffff"],
+    [-12, -58, 3, "#18b9a6"],
+    [46, -64, 5, "#ffffff"],
+    [70, -38, 4, "#18b9a6"],
+    [-64, 20, 4, "#ffffff"],
+    [62, 26, 5, "#18b9a6"],
+    [-20, -92, 3, "#ffffff"],
+    [26, -88, 4, "#18b9a6"],
+    [-46, 52, 3, "#18b9a6"],
+    [44, 58, 4, "#ffffff"],
+    [8, -104, 3, "#18b9a6"]
   ];
 
   var D = [];
@@ -229,8 +229,13 @@
     });
   }
 
-  var TOTAL = 2800;
-  var FADE = 320;
+  // The splash is a greeting, not a loading gate. Phones get a shorter one
+  // because that is where the wait was actually felt.
+  // Short enough that the greeting never reads as loading: the app is
+  // already mounted behind it, so this is the only wait it adds.
+  var SMALL = window.matchMedia && window.matchMedia("(max-width: 767.98px)").matches;
+  var TOTAL = SMALL ? 620 : 1050;
+  var FADE = 220;
   var start = performance.now();
   var raf = 0;
   var finished = false;

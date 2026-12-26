@@ -26,7 +26,7 @@ html[data-bs-theme] body {
   background: transparent !important;
   color: var(--text);
   font-family: var(--us-font);
-  font-size: 0.9375rem;
+  font-size: 0.95rem;
   line-height: var(--us-leading);
   letter-spacing: var(--us-tracking);
   min-height: 100dvh;
@@ -52,7 +52,7 @@ html:not([data-bs-theme="light"]) body::before {
   inset-inline-start: -120px;
   top: -110px;
   background: var(--mint-500);
-  opacity: 0.55;
+  opacity: 0.14;
 }
 
 html[data-bs-theme="dark"] body::after,
@@ -66,21 +66,21 @@ html:not([data-bs-theme="light"]) body::after {
 }
 
 html[data-bs-theme="light"] body::before {
-  width: 460px;
-  height: 460px;
-  inset-inline-start: -130px;
-  top: -140px;
-  background: #6fd3c0;
-  opacity: 0.6;
+  width: 380px;
+  height: 380px;
+  inset-inline-start: -110px;
+  top: -120px;
+  background: #cffaf2;
+  opacity: 0.5;
 }
 
 html[data-bs-theme="light"] body::after {
-  width: 420px;
-  height: 420px;
-  inset-inline-end: -140px;
-  top: 38vh;
+  width: 340px;
+  height: 340px;
+  inset-inline-end: -120px;
+  top: 40vh;
   background: #8fe0ea;
-  opacity: 0.62;
+  opacity: 0.55;
 }
 
 /* Reusable pieces from the brief */
@@ -94,7 +94,7 @@ html[data-bs-theme="light"] body::after {
   width: 340px;
   height: 340px;
   background: var(--mint-500);
-  opacity: 0.55;
+  opacity: 0.28;
 }
 .orb--teal {
   width: 320px;
@@ -109,12 +109,11 @@ html[data-bs-theme="light"] body::after {
 
 .glass {
   position: relative;
-  background-color: var(--surface);
-  background-image: var(--glass-sheen);
-  border: 1px solid var(--glass-border);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
   border-radius: var(--r-card);
-  backdrop-filter: var(--glass-filter);
-  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: blur(34px) saturate(180%);
+  -webkit-backdrop-filter: blur(34px) saturate(180%);
   box-shadow: var(--shadow-glass);
 }
 
@@ -148,39 +147,26 @@ html[data-bs-theme] .h6 {
   letter-spacing: 0;
 }
 
-/* Headings inside an explicit light-on-dark surface inherit that surface's ink.
-   Without this, the heading rule above repaints them with the body colour and
-   group/profile cover titles go dark-on-dark in the light theme. */
-html[data-bs-theme] .text-white h1,
-html[data-bs-theme] .text-white h2,
-html[data-bs-theme] .text-white h3,
-html[data-bs-theme] .text-white h4,
-html[data-bs-theme] .text-white h5,
-html[data-bs-theme] .text-white h6,
-html[data-bs-theme] .text-white .h1,
-html[data-bs-theme] .text-white .h2,
-html[data-bs-theme] .text-white .h3,
-html[data-bs-theme] .text-white .h4,
-html[data-bs-theme] .text-white .h5,
-html[data-bs-theme] .text-white .h6 {
-  color: inherit;
-}
-
 html[data-bs-theme] .text-body-secondary,
 html[data-bs-theme] .text-muted {
   color: var(--text-muted) !important;
 }
 
 html[data-bs-theme] .text-primary {
-  color: var(--mint-400) !important;
+  color: var(--mint-300) !important;
 }
 
 html[data-bs-theme="light"] .text-primary {
-  color: #0f8c7c !important;
+  color: #08574e !important;
 }
 
+/* Gold is a reward now: only the reward utilities still paint it. */
 html[data-bs-theme] .text-sh-gold {
-  color: var(--mint-500) !important;
+  color: var(--reward-text) !important;
+}
+
+html[data-bs-theme="light"] .text-sh-gold {
+  color: var(--reward-text) !important;
 }
 
 html[data-bs-theme] a {
@@ -195,11 +181,11 @@ html[data-bs-theme] a:hover {
 }
 
 html[data-bs-theme="light"] a:hover {
-  color: var(--ink-on-light);
+  color: #08574e;
 }
 
 html[data-bs-theme] .x-small {
-  font-size: var(--fs-2xs);
+  font-size: 0.76rem;
 }
 
 html[data-bs-theme] hr {
@@ -208,7 +194,7 @@ html[data-bs-theme] hr {
 }
 
 html[data-bs-theme] ::selection {
-  background: rgba(24, 185, 166, 0.35);
+  background: rgba(24, 185, 166, 0.32);
   color: var(--text);
 }
 
@@ -224,9 +210,12 @@ html[data-bs-theme] .us-num {
 html[data-bs-theme] *:focus-visible {
   outline: 2px solid var(--mint-400) !important;
   outline-offset: 2px !important;
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.18) !important;
-  /* No border-radius here. Forcing 8px turned every pill, avatar and circle
-     into a rounded rectangle the moment it took focus. */
+  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.28) !important;
+  border-radius: 8px;
+}
+
+html[data-bs-theme="light"] *:focus-visible {
+  outline-color: var(--mint-600) !important;
 }
 
 /* ---------------------------------------------------------
@@ -234,16 +223,12 @@ html[data-bs-theme] *:focus-visible {
    --------------------------------------------------------- */
 html[data-bs-theme] .card,
 html[data-bs-theme] .sh-card {
-  background-color: var(--surface) !important;
-  /* The sheen is what makes a pane read as glass rather than as a flat
-     fill: one diagonal sheet of light across the top edge, gone by 80%,
-     plus a 3% grain so the surface is frosted, not just tinted. */
-  background-image: var(--glass-sheen);
-  border: 1px solid var(--glass-border) !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--surface-border) !important;
   border-radius: var(--r-card);
   color: var(--text);
-  backdrop-filter: var(--glass-filter);
-  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: blur(34px) saturate(180%);
+  -webkit-backdrop-filter: blur(34px) saturate(180%);
   box-shadow: var(--shadow-glass);
   overflow: hidden;
 }
@@ -285,7 +270,7 @@ html[data-bs-theme] .bg-light {
 html[data-bs-theme="light"] .bg-body-tertiary,
 html[data-bs-theme="light"] .bg-body-secondary,
 html[data-bs-theme="light"] .bg-light {
-  background-color: rgba(255, 255, 255, 0.45) !important;
+  background-color: rgba(255, 255, 255, 0.6) !important;
 }
 
 html[data-bs-theme] .bg-white {
@@ -320,7 +305,7 @@ html[data-bs-theme] .btn:active {
 
 html[data-bs-theme] .btn-primary,
 html[data-bs-theme] .btn-primary:focus {
-  background: linear-gradient(180deg, var(--mint-300), var(--mint-500) 45%, var(--mint-600)) !important;
+  background: linear-gradient(180deg, #2fd0bc, var(--mint-500) 55%, var(--mint-600)) !important;
   border: 1px solid rgba(255, 255, 255, 0.34) !important;
   color: var(--accent-ink) !important;
   box-shadow: var(--shadow-accent);
@@ -328,28 +313,28 @@ html[data-bs-theme] .btn-primary:focus {
   --bs-btn-border-color: transparent;
   --bs-btn-hover-bg: var(--mint-500);
   --bs-btn-hover-border-color: transparent;
-  --bs-btn-hover-color: var(--teal-900);
+  --bs-btn-hover-color: var(--accent-ink);
   --bs-btn-active-bg: var(--mint-600);
   --bs-btn-active-border-color: transparent;
-  --bs-btn-active-color: var(--teal-900);
-  --bs-btn-disabled-bg: rgba(24, 185, 166, 0.4);
-  --bs-btn-disabled-color: rgba(4, 25, 26, 0.6);
+  --bs-btn-active-color: var(--accent-ink);
+  --bs-btn-disabled-bg: rgba(24, 185, 166, 0.42);
+  --bs-btn-disabled-color: rgba(255, 255, 255, 0.72);
 }
 
 html[data-bs-theme] .btn-primary:hover {
-  background: linear-gradient(180deg, #9df0e2, var(--mint-400) 45%, var(--mint-500)) !important;
+  background: linear-gradient(180deg, #9df0e2, var(--mint-500) 45%, var(--mint-600)) !important;
   color: var(--accent-ink) !important;
-  box-shadow: 0 14px 30px rgba(24, 185, 166, 0.42);
+  box-shadow: 0 14px 30px rgba(24, 185, 166, 0.4);
   transform: translateY(-1px);
   filter: none;
 }
 
 html[data-bs-theme] .btn-outline-primary {
   background: transparent;
-  border: 1px solid rgba(24, 185, 166, 0.55);
+  border: 1px solid rgba(127, 227, 210, 0.5);
   color: var(--mint-300);
   --bs-btn-color: var(--mint-300);
-  --bs-btn-border-color: rgba(24, 185, 166, 0.55);
+  --bs-btn-border-color: rgba(127, 227, 210, 0.5);
   --bs-btn-hover-bg: var(--mint-500);
   --bs-btn-hover-border-color: var(--mint-500);
   --bs-btn-hover-color: var(--accent-ink);
@@ -359,14 +344,14 @@ html[data-bs-theme] .btn-outline-primary {
 }
 
 html[data-bs-theme="light"] .btn-outline-primary {
-  color: var(--ink-on-light);
-  --bs-btn-color: var(--ink-on-light);
-  border-color: rgba(11, 111, 99, 0.5);
-  --bs-btn-border-color: rgba(11, 111, 99, 0.5);
+  color: #08574e;
+  --bs-btn-color: #08574e;
+  border-color: rgba(11, 111, 99, 0.4);
+  --bs-btn-border-color: rgba(11, 111, 99, 0.4);
 }
 
 html[data-bs-theme] .btn-outline-primary:hover {
-  background: linear-gradient(180deg, var(--mint-300), var(--mint-500) 60%, var(--mint-600));
+  background: var(--mint-500);
   color: var(--accent-ink) !important;
   box-shadow: var(--shadow-accent);
 }
@@ -383,10 +368,10 @@ html[data-bs-theme] .btn-dark {
   --bs-btn-bg: transparent;
   --bs-btn-border-color: var(--surface-border);
   --bs-btn-hover-bg: rgba(255, 255, 255, 0.14);
-  --bs-btn-hover-border-color: var(--mint-500);
+  --bs-btn-hover-border-color: var(--mint-400);
   --bs-btn-hover-color: var(--text);
   --bs-btn-active-bg: rgba(24, 185, 166, 0.22);
-  --bs-btn-active-border-color: var(--mint-500);
+  --bs-btn-active-border-color: var(--mint-400);
   --bs-btn-active-color: var(--text);
 }
 
@@ -407,76 +392,45 @@ html[data-bs-theme] .btn-light:hover {
   color: var(--text) !important;
 }
 
-/* Warning carries the amber status hue in both themes, so a "pending" control
-   and a "pending" badge are the same colour. */
 html[data-bs-theme] .btn-warning,
 html[data-bs-theme] .btn-outline-warning {
-  background: var(--warning-soft);
-  border: 1px solid var(--warning-border);
-  color: var(--warning-400);
-  --bs-btn-color: var(--warning-400);
+  background: rgba(207, 250, 242, 0.16);
+  border: 1px solid rgba(207, 250, 242, 0.4);
+  color: var(--gold-200);
+  --bs-btn-color: var(--gold-200);
   --bs-btn-bg: transparent;
-  --bs-btn-border-color: var(--warning-border);
-  --bs-btn-hover-bg: rgba(240, 182, 75, 0.26);
-  --bs-btn-hover-border-color: var(--warning-400);
-  --bs-btn-hover-color: var(--warning-400);
+  --bs-btn-border-color: rgba(207, 250, 242, 0.4);
+  --bs-btn-hover-bg: rgba(207, 250, 242, 0.26);
+  --bs-btn-hover-border-color: var(--gold-200);
+  --bs-btn-hover-color: #ffffff;
 }
 
 html[data-bs-theme="light"] .btn-warning,
 html[data-bs-theme="light"] .btn-outline-warning {
-  background: rgba(240, 182, 75, 0.16);
-  border-color: var(--warning-border);
-  color: #6b4a06;
-  --bs-btn-color: #6b4a06;
-}
-
-/* Success = the brand fill. Approving an account is the primary action on
-   that screen, so it carries the same mint as .btn-primary; the status
-   colours (mint / amber / garnet) do the semantic telling apart. Bootstrap's
-   #198754 never appears anywhere in the product. */
-html[data-bs-theme] .btn-success {
-  background: var(--mint-500);
-  border: 1px solid rgba(255, 255, 255, 0.3) !important;
-  color: var(--success-ink) !important;
-  --bs-btn-bg: var(--mint-500);
-  --bs-btn-border-color: transparent;
-  --bs-btn-color: var(--success-ink);
-  --bs-btn-hover-bg: var(--mint-400);
-  --bs-btn-hover-border-color: transparent;
-  --bs-btn-hover-color: var(--success-ink);
-  --bs-btn-active-bg: var(--mint-600);
-  --bs-btn-active-border-color: transparent;
-  --bs-btn-active-color: var(--success-ink);
-  --bs-btn-disabled-bg: rgba(24, 185, 166, 0.4);
-  --bs-btn-disabled-color: rgba(4, 25, 26, 0.65);
-}
-
-html[data-bs-theme] .btn-success:hover {
-  background: var(--mint-400) !important;
-  color: var(--success-ink) !important;
+  background: rgba(24, 185, 166, 0.12);
+  border-color: rgba(24, 185, 166, 0.45);
+  color: var(--ink-on-light);
+  --bs-btn-color: var(--ink-on-light);
 }
 
 html[data-bs-theme] .btn-danger,
 html[data-bs-theme] .btn-outline-danger {
-  background: rgba(200, 68, 90, 0.16);
-  border: 1px solid rgba(255, 201, 208, 0.4);
-  color: var(--danger-text);
-  --bs-btn-color: var(--danger-text);
+  background: rgba(255, 106, 128, 0.14);
+  border: 1px solid rgba(255, 106, 128, 0.42);
+  color: #ffb3bf;
+  --bs-btn-color: #ffb3bf;
   --bs-btn-bg: transparent;
-  --bs-btn-border-color: rgba(255, 201, 208, 0.4);
-  --bs-btn-hover-bg: rgba(200, 68, 90, 0.2);
-  --bs-btn-hover-border-color: var(--danger-text);
-  --bs-btn-hover-color: var(--danger-text);
-  --bs-btn-active-bg: rgba(200, 68, 90, 0.28);
-  --bs-btn-active-color: var(--danger-text);
+  --bs-btn-border-color: rgba(255, 106, 128, 0.42);
+  --bs-btn-hover-bg: rgba(255, 106, 128, 0.26);
+  --bs-btn-hover-border-color: #ff8598;
+  --bs-btn-hover-color: #fff;
 }
 
 html[data-bs-theme="light"] .btn-danger,
 html[data-bs-theme="light"] .btn-outline-danger {
-  color: var(--danger-600);
-  --bs-btn-color: var(--danger-600);
-  border-color: rgba(163, 49, 68, 0.4);
-  --bs-btn-border-color: rgba(163, 49, 68, 0.4);
+  color: #b02a3c;
+  --bs-btn-color: #b02a3c;
+  border-color: rgba(176, 42, 60, 0.35);
 }
 
 html[data-bs-theme] .btn-link {
@@ -500,21 +454,6 @@ html[data-bs-theme="light"] .btn-close {
   opacity: 0.55;
 }
 
-/* Icon sizes live on their own 4px grid instead of borrowing Bootstrap's
-   heading utilities. Use .sh-icon-16/20/24/32 on an icon; fs-* is for type. */
-html[data-bs-theme] .sh-icon-16 {
-  font-size: var(--icon-16);
-}
-html[data-bs-theme] .sh-icon-20 {
-  font-size: var(--icon-20);
-}
-html[data-bs-theme] .sh-icon-24 {
-  font-size: var(--icon-24);
-}
-html[data-bs-theme] .sh-icon-32 {
-  font-size: var(--icon-32);
-}
-
 html[data-bs-theme] .btn .bi,
 html[data-bs-theme] .nav-link .bi {
   vertical-align: -0.08em;
@@ -535,15 +474,15 @@ html[data-bs-theme] .input-group-text {
 }
 
 html[data-bs-theme] .form-control::placeholder {
-  color: var(--text-muted);
+  color: var(--text-faint);
 }
 
 html[data-bs-theme] .form-control:focus,
 html[data-bs-theme] .form-select:focus {
   background: var(--input-bg);
-  border-color: var(--mint-500);
+  border-color: var(--mint-400);
   color: var(--text);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.22);
+  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.28);
 }
 
 html[data-bs-theme] .form-control:disabled,
@@ -553,10 +492,10 @@ html[data-bs-theme] .form-select:disabled {
 }
 
 html[data-bs-theme] .form-label {
-  font-size: 0.6875rem;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-faint);
   font-weight: 600;
   margin-bottom: 0.35rem;
 }
@@ -564,11 +503,11 @@ html[data-bs-theme] .form-label {
 html[dir="rtl"][data-bs-theme] .form-label {
   letter-spacing: 0;
   text-transform: none;
-  font-size: 0.75rem;
+  font-size: 12px;
 }
 
 html[data-bs-theme] .form-text {
-  color: var(--text-muted);
+  color: var(--text-faint);
 }
 
 html[data-bs-theme] .input-group > .form-control,
@@ -615,7 +554,8 @@ html[data-bs-theme="light"] .input-group-text {
 html[data-bs-theme="light"] .form-control:focus,
 html[data-bs-theme="light"] .form-select:focus {
   background: #ffffff;
-  border-color: var(--mint-500);
+  border-color: var(--mint-600);
+  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.16);
 }
 
 html[data-bs-theme="light"] .sh-icon-btn,
@@ -635,8 +575,8 @@ html[data-bs-theme] .form-check-input:checked {
 }
 
 html[data-bs-theme] .form-check-input:focus {
-  border-color: var(--mint-500);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.22);
+  border-color: var(--mint-400);
+  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.28);
 }
 
 html[data-bs-theme] .form-check-label {
@@ -655,8 +595,7 @@ html[data-bs-theme] .form-range::-webkit-slider-thumb {
    --------------------------------------------------------- */
 html[data-bs-theme] .sh-navbar,
 html[data-bs-theme] .navbar {
-  background-color: rgba(6, 32, 33, 0.42) !important;
-  background-image: var(--glass-sheen);
+  background: rgba(4, 25, 26, 0.42) !important;
   border-bottom: 1px solid var(--surface-hairline) !important;
   backdrop-filter: blur(26px) saturate(170%);
   -webkit-backdrop-filter: blur(26px) saturate(170%);
@@ -665,9 +604,8 @@ html[data-bs-theme] .navbar {
 
 html[data-bs-theme="light"] .sh-navbar,
 html[data-bs-theme="light"] .navbar {
-  background-color: rgba(255, 255, 255, 0.38) !important;
-  background-image: var(--glass-sheen);
-  box-shadow: 0 12px 34px rgba(11, 59, 61, 0.12);
+  background: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 10px 30px rgba(11, 59, 61, 0.08);
 }
 
 html[data-bs-theme] .navbar .navbar-collapse {
@@ -683,15 +621,15 @@ html[data-bs-theme] .us-wordmark {
 }
 
 html[data-bs-theme] .sh-brand-title .text-primary {
-  color: var(--mint-400) !important;
+  color: var(--gold-400) !important;
 }
 
 html[data-bs-theme] .sh-brand-sub,
 html[data-bs-theme] .us-tagline {
-  font-size: 0.6875rem;
+  font-size: 9.5px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--text-muted) !important;
+  color: var(--text-faint) !important;
   font-weight: 600;
 }
 
@@ -795,14 +733,13 @@ html[data-bs-theme] .sh-icon-btn {
 }
 
 html[data-bs-theme] .sh-icon-btn:hover {
-  background: rgba(24, 185, 166, 0.2) !important;
-  border-color: var(--mint-500);
+  background: rgba(24, 185, 166, 0.22) !important;
+  border-color: var(--mint-400);
   color: var(--text) !important;
 }
 
 html[data-bs-theme="light"] .sh-icon-btn {
-  background: var(--surface);
-  background-image: var(--glass-sheen);
+  background: rgba(255, 255, 255, 0.62);
   color: var(--teal-700) !important;
 }
 
@@ -842,20 +779,43 @@ html[data-bs-theme] .nav-pills .nav-link {
 }
 
 html[data-bs-theme] .nav-pills .nav-link:hover {
-  background: rgba(24, 185, 166, 0.14);
+  background: rgba(24, 185, 166, 0.16);
   color: var(--text);
 }
 
-html[data-bs-theme] .nav-pills .nav-link.active,
-html[data-bs-theme] .nav-pills:not(.sh-fb-tabs) .nav-link.active,
+/* The top tab bar is a surface with blue text and a 2px gold underline,
+   not a solid gold pill. */
 html[data-bs-theme] .sh-fb-tabs .nav-link.active {
-  background: linear-gradient(180deg, var(--mint-300), var(--mint-500) 55%, var(--mint-600)) !important;
-  color: var(--accent-ink) !important;
-  box-shadow: var(--shadow-accent);
+  background: rgba(24, 185, 166, 0.18) !important;
+  color: var(--mint-300) !important;
+  box-shadow: none;
+}
+
+html[data-bs-theme="light"] .sh-fb-tabs .nav-link.active {
+  background: rgba(24, 185, 166, 0.1) !important;
+  color: #08574e !important;
 }
 
 html[data-bs-theme] .sh-fb-tabs .nav-link.active::after {
-  display: none;
+  display: block;
+  content: "";
+  position: absolute;
+  inset-inline: 24%;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--reward);
+}
+
+html[data-bs-theme="light"] .sh-fb-tabs .nav-link.active::after {
+  background: var(--reward-graphic);
+}
+
+/* Every other pill group takes blue. */
+html[data-bs-theme] .nav-pills:not(.sh-fb-tabs) .nav-link.active {
+  background: var(--mint-500) !important;
+  color: var(--accent-ink) !important;
+  box-shadow: none;
 }
 
 html[data-bs-theme] .sh-fb-tabs .nav-link:hover:not(.active) {
@@ -874,11 +834,11 @@ html[data-bs-theme] .sh-pill {
 
 html[data-bs-theme] .sh-pill:hover {
   color: var(--text);
-  border-color: var(--mint-500);
+  border-color: var(--mint-400);
 }
 
 html[data-bs-theme] .sh-pill.active {
-  background: linear-gradient(180deg, var(--mint-300), var(--mint-500) 60%, var(--mint-600));
+  background: var(--mint-500);
   border-color: transparent;
   color: var(--accent-ink);
   box-shadow: var(--shadow-accent);
@@ -911,64 +871,14 @@ html[data-bs-theme] .text-bg-danger {
 
 html[data-bs-theme] .badge.bg-warning,
 html[data-bs-theme] .text-bg-warning {
-  background-color: var(--warning-400) !important;
-  color: var(--warning-ink) !important;
+  background-color: var(--gold-200) !important;
+  color: var(--teal-700) !important;
 }
 
 html[data-bs-theme] .badge.bg-success,
 html[data-bs-theme] .text-bg-success {
-  background-color: var(--success-500) !important;
-  color: var(--success-ink) !important;
-}
-
-/* Unread counters. A count is information, not an error: brand mint, never
-   red. One class for every counter (bell, chat tab, bottom nav, chat heads)
-   so they cannot drift apart again. */
-html[data-bs-theme] .sh-counter,
-html[data-bs-theme] .badge.sh-counter {
-  background-color: var(--count-bg) !important;
-  color: var(--count-ink) !important;
-  border: 0 !important;
-  font-variant-numeric: tabular-nums;
-  font-weight: 800;
-  line-height: 1.35;
-  min-width: 1.15rem;
-  padding: 0.05rem 0.32rem;
-}
-
-/* Quiet counts: the admin tab counters. Same pill everywhere, neutral, so the
-   tab row reads as navigation rather than three different alerts. */
-html[data-bs-theme] .sh-count,
-html[data-bs-theme] .badge.sh-count {
-  background-color: var(--count-neutral-bg) !important;
-  color: var(--count-neutral-ink) !important;
-  border: 0 !important;
-  font-variant-numeric: tabular-nums;
-  font-weight: 800;
-}
-
-/* An official post is marked, not warned about. */
-html[data-bs-theme] .sh-post-official {
-  border-color: rgba(24, 185, 166, 0.45);
-}
-
-html[data-bs-theme="light"] .sh-post-official {
-  border-color: rgba(11, 59, 61, 0.28);
-}
-
-/* "Official" announcement marker. Being official is a trust signal, not a
-   destructive one, so it uses the deep teal rather than the danger red. */
-html[data-bs-theme] .sh-badge-official {
-  background-color: var(--teal-800) !important;
-  color: var(--mint-200) !important;
-  border: 0;
-  letter-spacing: 0.02em;
-}
-
-html[data-bs-theme="light"] .sh-badge-official {
-  background-color: var(--mint-200) !important;
-  color: var(--teal-700) !important;
-  border-color: rgba(11, 59, 61, 0.16);
+  background-color: rgba(24, 185, 166, 0.92) !important;
+  color: var(--accent-ink) !important;
 }
 
 html[data-bs-theme] .badge.bg-secondary,
@@ -977,96 +887,24 @@ html[data-bs-theme] .text-bg-secondary {
   color: var(--text) !important;
 }
 
-/* Bootstrap colour utilities resolve to brand tokens.
-   Root-cause fix for the whole class of leaks (Bootstrap #dc3545 red,
-   #198754 green, #ffc107 amber and the pastel *-subtle tints) rather than
-   patching one component at a time. */
-html[data-bs-theme] .text-danger,
-html[data-bs-theme] .text-danger-emphasis {
-  color: var(--danger-text) !important;
-}
-
-html[data-bs-theme="light"] .text-danger,
-html[data-bs-theme="light"] .text-danger-emphasis {
-  color: var(--danger-600) !important;
-}
-
-html[data-bs-theme] .text-success,
-html[data-bs-theme] .text-success-emphasis {
+html[data-bs-theme] .text-bg-primary-soft {
+  background-color: rgba(24, 185, 166, 0.2) !important;
   color: var(--mint-300) !important;
 }
 
-html[data-bs-theme="light"] .text-success,
-html[data-bs-theme="light"] .text-success-emphasis {
-  color: var(--mint-600) !important;
-}
-
-html[data-bs-theme] .text-warning,
-html[data-bs-theme] .text-warning-emphasis {
-  color: var(--warning-400) !important;
-}
-
-html[data-bs-theme="light"] .text-warning,
-html[data-bs-theme="light"] .text-warning-emphasis {
-  color: #8a5d06 !important;
-}
-
-html[data-bs-theme] .bg-danger-subtle,
-html[data-bs-theme] .text-bg-danger-subtle {
-  background-color: var(--danger-soft) !important;
-}
-
-html[data-bs-theme] .bg-success-subtle,
-html[data-bs-theme] .text-bg-success-subtle {
-  background-color: rgba(24, 185, 166, 0.16) !important;
-}
-
-html[data-bs-theme] .bg-warning-subtle,
-html[data-bs-theme] .text-bg-warning-subtle {
-  background-color: var(--warning-soft) !important;
-}
-
-html[data-bs-theme] .bg-danger {
-  background-color: var(--danger-500) !important;
-}
-
-html[data-bs-theme] .bg-success {
-  background-color: var(--success-500) !important;
-}
-
-html[data-bs-theme] .bg-warning {
-  background-color: var(--warning-400) !important;
-}
-
-html[data-bs-theme] .border-danger-subtle {
-  border-color: var(--danger-border) !important;
-}
-
-html[data-bs-theme] .border-success-subtle {
-  border-color: rgba(24, 185, 166, 0.4) !important;
-}
-
-html[data-bs-theme] .border-warning-subtle {
-  border-color: var(--warning-border) !important;
-}
-
-html[data-bs-theme] .text-bg-primary-soft {
-  background-color: rgba(24, 185, 166, 0.16) !important;
-  color: var(--mint-200) !important;
-}
-
 html[data-bs-theme="light"] .text-bg-primary-soft {
-  color: var(--ink-on-light) !important;
+  background-color: rgba(24, 185, 166, 0.1) !important;
+  color: #08574e !important;
 }
 
 html[data-bs-theme] .text-bg-amber-soft {
-  background-color: rgba(207, 250, 242, 0.16) !important;
-  color: var(--mint-200) !important;
+  background-color: rgba(24, 185, 166, 0.18) !important;
+  color: var(--mint-300) !important;
 }
 
 html[data-bs-theme="light"] .text-bg-amber-soft {
-  background-color: rgba(24, 185, 166, 0.12) !important;
-  color: var(--ink-on-light) !important;
+  background-color: rgba(24, 185, 166, 0.1) !important;
+  color: #08574e !important;
 }
 
 html[data-bs-theme] .alert {
@@ -1079,27 +917,26 @@ html[data-bs-theme] .alert {
 }
 
 html[data-bs-theme] .alert-danger {
-  background: var(--danger-soft);
-  border-color: var(--danger-border);
-  color: var(--danger-text);
+  background: rgba(255, 93, 114, 0.16);
+  border-color: rgba(255, 93, 114, 0.42);
+  color: #ffd3d9;
 }
 
 html[data-bs-theme="light"] .alert-danger {
-  background: rgba(200, 68, 90, 0.09);
-  border-color: var(--danger-border);
-  color: var(--danger-600);
+  background: rgba(255, 93, 114, 0.1);
+  color: #a01f31;
 }
 
 html[data-bs-theme] .alert-warning {
-  background: var(--warning-soft);
-  border-color: var(--warning-border);
-  color: var(--warning-400);
+  background: rgba(207, 250, 242, 0.14);
+  border-color: rgba(207, 250, 242, 0.34);
+  color: var(--gold-200);
 }
 
 html[data-bs-theme="light"] .alert-warning {
-  background: rgba(240, 182, 75, 0.16);
-  border-color: var(--warning-border);
-  color: #6b4a06;
+  background: rgba(24, 185, 166, 0.1);
+  border-color: rgba(24, 185, 166, 0.3);
+  color: var(--ink-on-light);
 }
 
 html[data-bs-theme] .alert-success {
@@ -1109,12 +946,14 @@ html[data-bs-theme] .alert-success {
 }
 
 html[data-bs-theme="light"] .alert-success {
-  color: var(--ink-on-light);
+  background: rgba(24, 185, 166, 0.1);
+  border-color: rgba(24, 185, 166, 0.28);
+  color: #08574e;
 }
 
 html[data-bs-theme] .alert-info {
-  background: rgba(127, 227, 210, 0.14);
-  border-color: rgba(127, 227, 210, 0.36);
+  background: rgba(24, 185, 166, 0.16);
+  border-color: rgba(24, 185, 166, 0.36);
   color: var(--mint-200);
 }
 
@@ -1129,8 +968,7 @@ html[data-bs-theme] .toast {
 }
 
 html[data-bs-theme="light"] .toast {
-  background-color: rgba(255, 255, 255, 0.72);
-  background-image: var(--glass-sheen);
+  background: rgba(255, 255, 255, 0.88);
 }
 
 html[data-bs-theme] .toast-header {
@@ -1145,8 +983,7 @@ html[data-bs-theme] .toast-header {
 html[data-bs-theme] .dropdown-menu,
 html[data-bs-theme] .sh-dropdown-menu,
 html[data-bs-theme] .sh-search-dropdown {
-  background-color: rgba(8, 42, 43, 0.9);
-  background-image: var(--glass-sheen);
+  background: rgba(8, 42, 43, 0.9);
   border: 1px solid var(--surface-border);
   border-radius: 20px;
   color: var(--text);
@@ -1159,8 +996,7 @@ html[data-bs-theme] .sh-search-dropdown {
 html[data-bs-theme="light"] .dropdown-menu,
 html[data-bs-theme="light"] .sh-dropdown-menu,
 html[data-bs-theme="light"] .sh-search-dropdown {
-  background-color: rgba(255, 255, 255, 0.8);
-  background-image: var(--glass-sheen);
+  background: rgba(255, 255, 255, 0.94);
 }
 
 html[data-bs-theme] .dropdown-item {
@@ -1171,7 +1007,7 @@ html[data-bs-theme] .dropdown-item {
 
 html[data-bs-theme] .dropdown-item:hover,
 html[data-bs-theme] .dropdown-item:focus {
-  background: rgba(24, 185, 166, 0.18);
+  background: rgba(24, 185, 166, 0.22);
   color: var(--text);
 }
 
@@ -1185,15 +1021,14 @@ html[data-bs-theme] .dropdown-divider {
 }
 
 html[data-bs-theme] .dropdown-header {
-  color: var(--text-muted);
-  font-size: 0.6875rem;
+  color: var(--text-faint);
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 html[data-bs-theme] .modal-content {
-  background-color: rgba(9, 44, 45, 0.92) !important;
-  background-image: var(--glass-sheen);
+  background: rgba(8, 42, 43, 0.92) !important;
   border: 1px solid var(--surface-border) !important;
   border-radius: var(--r-card);
   color: var(--text);
@@ -1203,8 +1038,7 @@ html[data-bs-theme] .modal-content {
 }
 
 html[data-bs-theme="light"] .modal-content {
-  background-color: rgba(252, 255, 255, 0.84) !important;
-  background-image: var(--glass-sheen);
+  background: rgba(251, 252, 254, 0.95) !important;
 }
 
 html[data-bs-theme] .modal-header,
@@ -1218,8 +1052,7 @@ html[data-bs-theme] .modal-backdrop.show {
 }
 
 html[data-bs-theme] .offcanvas {
-  background-color: rgba(9, 44, 45, 0.94);
-  background-image: var(--glass-sheen);
+  background: rgba(8, 42, 43, 0.94);
   border-color: var(--surface-border);
   color: var(--text);
   backdrop-filter: blur(30px);
@@ -1227,8 +1060,7 @@ html[data-bs-theme] .offcanvas {
 }
 
 html[data-bs-theme="light"] .offcanvas {
-  background-color: rgba(252, 255, 255, 0.86);
-  background-image: var(--glass-sheen);
+  background: rgba(251, 252, 254, 0.96);
 }
 
 html[data-bs-theme] .offcanvas-header {
@@ -1238,7 +1070,7 @@ html[data-bs-theme] .offcanvas-header {
 html[data-bs-theme] .popover {
   background: rgba(8, 42, 43, 0.95);
   border: 1px solid var(--surface-border);
-  border-radius: 14px;
+  border-radius: 16px;
   color: var(--text);
 }
 
@@ -1255,8 +1087,8 @@ html[data-bs-theme] .popover-body {
 
 html[data-bs-theme] .tooltip-inner {
   background: var(--teal-900);
-  color: var(--mint-200);
-  border: 1px solid rgba(24, 185, 166, 0.4);
+  color: var(--text);
+  border: 1px solid var(--surface-border);
   border-radius: 10px;
 }
 
@@ -1270,17 +1102,17 @@ html[data-bs-theme] .list-group-item {
 }
 
 html[data-bs-theme] .list-group-item:hover {
-  background: rgba(24, 185, 166, 0.1);
+  background: rgba(24, 185, 166, 0.14);
 }
 
 html[data-bs-theme] .sh-nav-list .list-group-item.active {
-  background: rgba(24, 185, 166, 0.18) !important;
-  color: var(--mint-200) !important;
+  background: rgba(24, 185, 166, 0.22) !important;
+  color: var(--mint-300) !important;
 }
 
 html[data-bs-theme="light"] .sh-nav-list .list-group-item.active {
-  background: rgba(24, 185, 166, 0.14) !important;
-  color: var(--ink-on-light) !important;
+  background: rgba(24, 185, 166, 0.1) !important;
+  color: #08574e !important;
 }
 
 html[data-bs-theme] .table {
@@ -1311,16 +1143,16 @@ html[data-bs-theme] .progress {
 }
 
 html[data-bs-theme] .progress-bar {
-  background: linear-gradient(90deg, var(--mint-600), var(--mint-300));
+  background: linear-gradient(90deg, var(--mint-600), var(--mint-400));
 }
 
 html[data-bs-theme] .spinner-border,
 html[data-bs-theme] .spinner-grow {
-  color: var(--mint-500);
+  color: var(--mint-400);
 }
 
 html[data-bs-theme] * {
-  scrollbar-color: rgba(24, 185, 166, 0.5) transparent;
+  scrollbar-color: rgba(47, 208, 188, 0.5) transparent;
   scrollbar-width: thin;
 }
 
@@ -1330,7 +1162,7 @@ html[data-bs-theme] *::-webkit-scrollbar {
 }
 
 html[data-bs-theme] *::-webkit-scrollbar-thumb {
-  background: rgba(24, 185, 166, 0.4);
+  background: rgba(47, 208, 188, 0.42);
   border-radius: 999px;
 }
 
@@ -1342,36 +1174,13 @@ html[data-bs-theme] *::-webkit-scrollbar-track {
    12. App components: covers, avatars, auth aside, cards
    --------------------------------------------------------- */
 html[data-bs-theme] .sh-avatar {
-  background-color: rgba(24, 185, 166, 0.22);
+  background-color: rgba(24, 185, 166, 0.26);
   color: var(--mint-200);
   border: 1px solid var(--surface-border);
 }
 
-/* File-type icons are a label, not a status: muted, so a PDF is not read as
-   an error. The mint "PDF" chip beside it carries the type. */
-html[data-bs-theme] .sh-file-ico {
-  color: var(--text-muted);
-}
-
-/* File/attachment avatars are decoration: a neutral glass tile, not a red
-   alert badge standing in for "this is a PDF". */
-html[data-bs-theme] .sh-avatar-file {
-  background-color: var(--surface-strong);
-  color: var(--text-muted);
-  border: 1px solid var(--surface-border);
-}
-
-html[data-bs-theme] .sh-avatar-file .bi {
-  color: inherit !important;
-}
-
-html[data-bs-theme="light"] .sh-avatar-file {
-  background-color: rgba(11, 59, 61, 0.06);
-  color: var(--text-muted);
-}
-
 html[data-bs-theme] .bg-primary-subtle {
-  background-color: rgba(24, 185, 166, 0.18) !important;
+  background-color: rgba(24, 185, 166, 0.2) !important;
   color: var(--mint-300) !important;
 }
 
@@ -1382,12 +1191,12 @@ html[data-bs-theme] .sh-avatar.text-primary {
 
 html[data-bs-theme="light"] .sh-avatar .bi,
 html[data-bs-theme="light"] .sh-avatar.text-primary {
-  color: var(--ink-on-light) !important;
+  color: #08574e !important;
 }
 
 html[data-bs-theme] .sh-avatar.bg-primary {
-  background: linear-gradient(160deg, var(--mint-400), var(--mint-500) 60%, var(--mint-600)) !important;
-  color: var(--accent-ink) !important;
+  background: linear-gradient(160deg, var(--teal-500), var(--teal-700) 60%, var(--teal-900)) !important;
+  color: #ffffff !important;
 }
 
 html[data-bs-theme] .sh-avatar-ring {
@@ -1403,15 +1212,15 @@ html[data-bs-theme] .sh-group-cover,
 html[data-bs-theme] .sh-profile-hero-cover,
 html[data-bs-theme] .sh-modal-cover-preview {
   background: var(--sh-crest-gradient);
-  border-bottom: 1px solid rgba(24, 185, 166, 0.5);
+  border-bottom: 1px solid var(--surface-hairline);
 }
 
 html[data-bs-theme] .sh-group-cover {
-  border-bottom: 3px solid rgba(24, 185, 166, 0.55);
+  border-bottom: 1px solid var(--surface-hairline);
 }
 
 html[data-bs-theme] .sh-profile-hero-cover {
-  border-bottom: 2px solid rgba(24, 185, 166, 0.5);
+  border-bottom: 1px solid var(--surface-hairline);
 }
 
 html[data-bs-theme] .sh-profile-hero-avatar {
@@ -1425,16 +1234,12 @@ html[data-bs-theme="light"] .sh-profile-hero-avatar {
 /* Auth split panel: deep teal with mint glow instead of navy+gold */
 html[data-bs-theme] .sh-auth-aside {
   background:
-    radial-gradient(120% 90% at 12% 0%, rgba(24, 185, 166, 0.45) 0%, transparent 58%),
+    radial-gradient(120% 90% at 12% 0%, rgba(47, 208, 188, 0.28) 0%, transparent 58%),
     linear-gradient(160deg, var(--teal-600) 0%, var(--teal-700) 52%, var(--teal-900) 100%);
-  border-inline-end: 1px solid rgba(24, 185, 166, 0.45);
+  border-inline-end: 1px solid rgba(47, 208, 188, 0.4);
   color: var(--text);
   position: relative;
   overflow: hidden;
-  /* The panel is taller than its content, so the two blocks sit together in
-     the middle instead of being pushed to opposite ends and leaving a void
-     between the welcome copy and the feature list. */
-  gap: 1.9rem;
 }
 
 html[data-bs-theme] .sh-auth-aside::after {
@@ -1443,8 +1248,8 @@ html[data-bs-theme] .sh-auth-aside::after {
   width: 320px;
   height: 320px;
   border-radius: 50%;
-  background: var(--mint-500);
-  opacity: 0.35;
+  background: var(--mint-400);
+  opacity: 0.24;
   filter: blur(74px);
   inset-inline-end: -120px;
   bottom: -140px;
@@ -1468,55 +1273,62 @@ html[data-bs-theme] .sh-auth-aside .opacity-90 {
 
 html[data-bs-theme] .sh-id-card-mockup {
   background:
-    radial-gradient(110% 90% at 100% 0%, rgba(24, 185, 166, 0.4) 0%, transparent 60%),
+    radial-gradient(110% 90% at 100% 0%, rgba(47, 208, 188, 0.42) 0%, transparent 60%),
     linear-gradient(160deg, var(--teal-600) 0%, var(--teal-700) 55%, var(--teal-900) 100%);
-  border: 1px solid rgba(24, 185, 166, 0.55);
+  border: 1px solid rgba(47, 208, 188, 0.55);
   border-radius: 18px;
   box-shadow: var(--shadow-soft);
 }
 
 html[data-bs-theme] .sh-id-card-mockup::after {
-  background: rgba(24, 185, 166, 0.18);
+  background: rgba(47, 208, 188, 0.18);
 }
 
 html[data-bs-theme] .sh-empty-icon {
-  background: rgba(24, 185, 166, 0.16);
+  background: rgba(24, 185, 166, 0.18);
   color: var(--mint-300);
-  border: 1px solid rgba(24, 185, 166, 0.38);
+  border: 1px solid rgba(24, 185, 166, 0.4);
 }
 
 html[data-bs-theme] .sh-setting-choice {
   background: var(--surface);
   border: 1px solid var(--surface-border);
   color: var(--text);
-  border-radius: 14px;
+  border-radius: 16px;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
 
 html[data-bs-theme] .sh-setting-choice:hover {
-  border-color: var(--mint-500);
+  border-color: var(--mint-400);
   background: rgba(24, 185, 166, 0.12);
 }
 
+/* Selected = blue hairline + a check, never a cream block. */
 html[data-bs-theme] .sh-setting-choice.active {
-  border-color: var(--mint-500);
-  background: rgba(24, 185, 166, 0.18);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.22);
+  border: 1px solid var(--mint-400);
+  background: rgba(24, 185, 166, 0.1);
+  box-shadow: 0 0 0 2px rgba(24, 185, 166, 0.22);
+}
+
+html[data-bs-theme="light"] .sh-setting-choice.active {
+  border-color: var(--mint-600);
+  background: rgba(24, 185, 166, 0.06);
+  box-shadow: 0 0 0 2px rgba(24, 185, 166, 0.14);
 }
 
 html[data-bs-theme] .sh-upload-preview {
-  border: 1px dashed rgba(24, 185, 166, 0.55);
+  border: 1px dashed rgba(47, 208, 188, 0.55);
   background: rgba(255, 255, 255, 0.05);
   border-radius: 18px;
 }
 
 html[data-bs-theme] .sh-notif-item.unread {
-  background: rgba(24, 185, 166, 0.12);
+  background: rgba(24, 185, 166, 0.16);
 }
 
 html[data-bs-theme] .sh-group-item:hover {
-  background: rgba(24, 185, 166, 0.1);
+  background: rgba(24, 185, 166, 0.12);
 }
 
 html[data-bs-theme] .sh-comment-bubble {
@@ -1533,60 +1345,51 @@ html[data-bs-theme] .sh-fb-composer-input {
 }
 
 html[data-bs-theme] .sh-composer-tool:hover {
-  background: rgba(24, 185, 166, 0.14);
+  background: rgba(24, 185, 166, 0.16);
   color: var(--text);
 }
 
+/* Resting is muted, active is blue: the two can never be confused. */
 html[data-bs-theme] .sh-post-action-btn {
   color: var(--text-muted);
 }
 
 html[data-bs-theme] .sh-post-action-btn:hover {
-  background: rgba(24, 185, 166, 0.14);
+  background: rgba(24, 185, 166, 0.16);
   color: var(--text);
 }
 
-/* An active action is a control, not a pane. Only one of them is the loud
-   one per row: the like action keeps the solid accent fill and its own
-   on-accent ink. Mint text on a mint-tinted pane measured 1.5:1 in light,
-   which is what this replaced. */
-html[data-bs-theme] .sh-post-action-btn.liked {
-  background-color: var(--accent);
-  border-color: transparent;
-  color: var(--accent-ink);
+html[data-bs-theme] .sh-post-action-btn.liked,
+html[data-bs-theme] .sh-post-action-btn.saved,
+html[data-bs-theme] .sh-post-action-btn.reaction-love,
+html[data-bs-theme] .sh-post-action-btn.reaction-haha,
+html[data-bs-theme] .sh-post-action-btn.reaction-insightful,
+html[data-bs-theme] .sh-post-action-btn.reaction-fire {
+  color: var(--mint-300) !important;
+  background: rgba(24, 185, 166, 0.2) !important;
 }
 
-html[data-bs-theme] .sh-post-action-btn.liked:hover,
-html[data-bs-theme] .sh-post-action-btn.liked:focus-visible {
-  background-color: var(--sh-primary-hover);
-  color: var(--accent-ink);
+html[data-bs-theme="light"] .sh-post-action-btn.liked,
+html[data-bs-theme="light"] .sh-post-action-btn.saved,
+html[data-bs-theme="light"] .sh-post-action-btn.reaction-love,
+html[data-bs-theme="light"] .sh-post-action-btn.reaction-haha,
+html[data-bs-theme="light"] .sh-post-action-btn.reaction-insightful,
+html[data-bs-theme="light"] .sh-post-action-btn.reaction-fire {
+  color: #08574e !important;
+  background: rgba(24, 185, 166, 0.1) !important;
 }
 
-/* Saved is active too, but it is the second state in the row, so it is an
-   outlined chip instead of a second solid pill: mint ring and mint text on
-   the pane, no fill. The ring is an inset shadow so the row does not shift. */
-html[data-bs-theme] .sh-post-action-btn.saved {
-  background-color: transparent;
-  color: var(--link);
-  box-shadow: inset 0 0 0 1px currentColor;
-}
-
-html[data-bs-theme] .sh-post-action-btn.saved:hover,
-html[data-bs-theme] .sh-post-action-btn.saved:focus-visible {
-  background-color: rgba(24, 185, 166, 0.12);
-  color: var(--link);
-}
-
+/* The bar's surface is owned by post-card.css, which needs a different
+   one per theme so the emoji have something to sit on. Only the blur
+   lives here. */
 html[data-bs-theme] .sh-reaction-tray {
-  background: rgba(8, 42, 43, 0.92);
-  border: 1px solid var(--surface-border);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
 }
 
 /* Stories */
 html[data-bs-theme] .sh-story-ring {
-  background: linear-gradient(135deg, var(--mint-300) 0%, var(--mint-500) 45%, var(--mint-600) 100%);
+  background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-500) 45%, var(--gold-600) 100%);
 }
 
 html[data-bs-theme] .sh-story-ring.viewed {
@@ -1595,7 +1398,7 @@ html[data-bs-theme] .sh-story-ring.viewed {
 
 html[data-bs-theme] .sh-story-ring.sh-story-ring-add {
   background: transparent;
-  border: 2px dashed rgba(24, 185, 166, 0.75);
+  border: 2px dashed rgba(47, 208, 188, 0.8);
 }
 
 html[data-bs-theme] .sh-story-viewer-modal {
@@ -1604,15 +1407,21 @@ html[data-bs-theme] .sh-story-viewer-modal {
 }
 
 html[data-bs-theme] .sh-story-progress-fill {
-  background: linear-gradient(90deg, var(--mint-300), var(--mint-500));
+  background: linear-gradient(90deg, var(--mint-400), var(--mint-500));
 }
 
 /* Messenger */
 html[data-bs-theme] .sh-chat-msg.me {
-  background: linear-gradient(160deg, var(--mint-400), var(--mint-500) 65%, var(--mint-600));
+  background: linear-gradient(160deg, #2fd0bc, var(--mint-500) 65%, var(--mint-600));
   color: var(--accent-ink);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 18px;
+}
+
+html[data-bs-theme] .sh-chat-msg.me .text-body-secondary,
+html[data-bs-theme] .sh-chat-msg.me .x-small,
+html[data-bs-theme] .sh-chat-msg.me small {
+  color: rgba(255, 255, 255, 0.82) !important;
 }
 
 html[data-bs-theme] .sh-chat-msg.peer {
@@ -1623,7 +1432,7 @@ html[data-bs-theme] .sh-chat-msg.peer {
 }
 
 html[data-bs-theme="light"] .sh-chat-msg.peer {
-  background: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.72);
 }
 
 html[data-bs-theme] .sh-chat-composer-bar {
@@ -1636,11 +1445,11 @@ html[data-bs-theme] .sh-chat-composer-bar {
 
 html[data-bs-theme] .sh-chat-thread-item.active,
 html[data-bs-theme] .sh-chat-thread-item:hover {
-  background: rgba(24, 185, 166, 0.14);
+  background: rgba(24, 185, 166, 0.18);
 }
 
 html[data-bs-theme] .sh-chat-send-btn {
-  background: linear-gradient(180deg, var(--mint-300), var(--mint-500) 60%, var(--mint-600));
+  background: linear-gradient(180deg, #2fd0bc, var(--mint-500) 60%, var(--mint-600));
   color: var(--accent-ink);
   box-shadow: var(--shadow-accent);
 }
@@ -1654,8 +1463,7 @@ html[data-bs-theme] .sh-floating-chat-dock .card {
 }
 
 html[data-bs-theme="light"] .sh-mini-chat-win {
-  background-color: rgba(252, 255, 255, 0.86) !important;
-  background-image: var(--glass-sheen);
+  background: rgba(251, 252, 254, 0.96) !important;
 }
 
 html[data-bs-theme] .sh-mini-chat-header {
@@ -1671,42 +1479,36 @@ html[data-bs-theme] .sh-wa-emoji-popover {
 }
 
 html[data-bs-theme="light"] .sh-wa-emoji-popover {
-  background-color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.97);
 }
 
-/* The avatar and its name only. This used to paint a glass card surface with
-   no border-radius at all, which put a visible square behind every round
-   avatar in the chat rail. */
+/* The presence strip is avatars, not cards: no fill, no border. A glass
+   surface here drew a box around every avatar for no reason. */
 html[data-bs-theme] .sh-active-now-pill {
   background: transparent;
   border: 0;
+  border-radius: 0.9rem;
   color: var(--text-muted);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0;
-}
-
-html[data-bs-theme] .sh-active-now-pill:hover,
-html[data-bs-theme] .sh-active-now-pill:focus-visible {
-  color: var(--text);
 }
 
 /* Mobile bottom nav */
 html[data-bs-theme] .sh-bottom-nav {
-  background: rgba(6, 32, 33, 0.82);
+  background: rgba(4, 25, 26, 0.82);
   border-top: 1px solid var(--surface-hairline);
   backdrop-filter: blur(26px);
   -webkit-backdrop-filter: blur(26px);
 }
 
 html[data-bs-theme="light"] .sh-bottom-nav {
-  background-color: rgba(255, 255, 255, 0.72);
-  background-image: var(--glass-sheen);
+  background: rgba(255, 255, 255, 0.85);
 }
 
 html[data-bs-theme] .sh-bottom-nav-item.active {
-  color: var(--mint-400);
+  color: var(--mint-300);
+}
+
+html[data-bs-theme="light"] .sh-bottom-nav-item.active {
+  color: #08574e;
 }
 
 /* Selects keep a readable dropdown list */
@@ -1752,7 +1554,7 @@ html[data-bs-theme] .sh-auth-page main.container-xxl {
   }
   html[data-bs-theme] .card,
   html[data-bs-theme] .sh-card {
-    border-radius: 18px;
+    border-radius: 22px;
   }
 }
 
@@ -1761,7 +1563,7 @@ html[data-bs-theme] .sh-auth-page main.container-xxl {
    --------------------------------------------------------- */
 @media (max-width: 767.98px) {
   html[data-bs-theme] .table-responsive .table {
-    font-size: 0.8125rem;
+    font-size: 0.8rem;
   }
   html[data-bs-theme] .table-responsive .table > :not(caption) > * > * {
     white-space: nowrap;
@@ -1769,5 +1571,1157 @@ html[data-bs-theme] .sh-auth-page main.container-xxl {
   }
   html[data-bs-theme] .table-responsive {
     border-radius: 18px;
+  }
+}
+
+/* ---------------------------------------------------------
+   Blue & gold completion (colour only)
+   The palette swap leaves three Bootstrap semantics off-palette:
+   info alerts kept the dark-theme ink on a light page, "done"
+   markers and the approve action were still Bootstrap green.
+   --------------------------------------------------------- */
+html[data-bs-theme="light"] .alert-info {
+  background: rgba(24, 185, 166, 0.1);
+  border-color: rgba(24, 185, 166, 0.28);
+  color: #08574e;
+}
+
+html[data-bs-theme] .text-success {
+  color: #7fe3d2 !important;
+}
+
+html[data-bs-theme="light"] .text-success {
+  color: var(--teal-500) !important;
+}
+
+html[data-bs-theme] .btn-success {
+  --bs-btn-color: var(--accent-ink);
+  --bs-btn-bg: var(--mint-500);
+  --bs-btn-border-color: rgba(24, 185, 166, 0.55);
+  --bs-btn-hover-bg: var(--mint-600);
+  --bs-btn-hover-border-color: var(--mint-600);
+  --bs-btn-hover-color: var(--accent-ink);
+  --bs-btn-active-bg: var(--mint-600);
+  --bs-btn-active-border-color: var(--mint-600);
+  --bs-btn-active-color: var(--accent-ink);
+  background: linear-gradient(180deg, #2fd0bc, var(--mint-500) 45%, var(--mint-600));
+  border-color: rgba(24, 185, 166, 0.55);
+  color: var(--accent-ink) !important;
+  font-weight: 700;
+}
+
+html[data-bs-theme] .btn-success:hover,
+html[data-bs-theme] .btn-success:focus {
+  background: linear-gradient(180deg, #9df0e2, var(--mint-500) 45%, var(--mint-600));
+  color: var(--accent-ink) !important;
+}
+
+/* =========================================================
+   14. Gold restraint pass
+   ---------------------------------------------------------
+   Gold is the reward, not the accent. It survives in exactly
+   three places: the crest in the logo, the verified badge, and
+   the one action that finishes a screen (login, register,
+   publish, publish-announcement). Everything else is blue.
+   ========================================================= */
+
+/* --- 14.1 the crest and the wordmark --------------------- */
+html[data-bs-theme] .us-lockup,
+html[data-bs-theme] .navbar-brand {
+  color: var(--text) !important;
+}
+
+html[data-bs-theme] .us-lockup .us-wordmark,
+html[data-bs-theme] .sh-brand-title .text-primary {
+  color: var(--reward-text) !important;
+}
+
+html[data-bs-theme="light"] .us-lockup .us-wordmark,
+html[data-bs-theme="light"] .sh-brand-title .text-primary {
+  color: var(--reward-text) !important;
+}
+
+/* The auth hero panel is dark in both themes, so its wordmark takes the
+   bright gold, never the light theme's dark gold (1.3:1 on teal). */
+html[data-bs-theme="light"] .sh-auth-aside .us-wordmark,
+html[data-bs-theme="light"] .sh-auth-aside .us-lockup .us-wordmark {
+  color: var(--gold-300) !important;
+}
+
+/* Danger text: the Bootstrap red is a fill colour, not an ink. */
+html[data-bs-theme] .text-danger {
+  color: #ffb3bf !important;
+}
+
+html[data-bs-theme="light"] .text-danger {
+  color: #b02a3c !important;
+}
+
+/* --- 14.2 the verified badge ----------------------------- */
+html[data-bs-theme] .bi-patch-check-fill,
+html[data-bs-theme] .bi-patch-check-fill.text-primary,
+html[data-bs-theme] .sh-verified-badge {
+  color: var(--reward-graphic) !important;
+}
+
+html[data-bs-theme="light"] .bi-patch-check-fill,
+html[data-bs-theme="light"] .bi-patch-check-fill.text-primary,
+html[data-bs-theme="light"] .sh-verified-badge {
+  color: #0f9c8c !important;
+}
+
+/* --- 14.3 the one gold action per screen ----------------- */
+html[data-bs-theme] #publish-post-btn,
+html[data-bs-theme] #student-login-form button[type="submit"],
+html[data-bs-theme] #student-register-form button[type="submit"],
+html[data-bs-theme] #admin-announcement-form button[type="submit"],
+html[data-bs-theme] #admin-inline-announcement-form button[type="submit"] {
+  background: linear-gradient(180deg, var(--gold-300), var(--gold-500) 45%, var(--gold-600)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  color: var(--reward-ink) !important;
+  box-shadow: 0 10px 24px rgba(24, 185, 166, 0.28) !important;
+}
+
+html[data-bs-theme] #publish-post-btn:hover,
+html[data-bs-theme] #student-login-form button[type="submit"]:hover,
+html[data-bs-theme] #student-register-form button[type="submit"]:hover,
+html[data-bs-theme] #admin-announcement-form button[type="submit"]:hover,
+html[data-bs-theme] #admin-inline-announcement-form button[type="submit"]:hover {
+  background: linear-gradient(180deg, #fbe7ae, var(--gold-400) 45%, var(--gold-500)) !important;
+  color: var(--reward-ink) !important;
+}
+
+/* --- 14.4 group cover: the name has to be readable ------- */
+html[data-bs-theme] .sh-group-cover,
+html[data-bs-theme] .sh-group-cover h1,
+html[data-bs-theme] .sh-group-cover h2,
+html[data-bs-theme] .sh-group-cover h3,
+html[data-bs-theme] .sh-group-cover h4,
+html[data-bs-theme] .sh-group-cover h5,
+html[data-bs-theme] .sh-group-cover h6,
+html[data-bs-theme] .sh-group-cover p,
+html[data-bs-theme] .sh-group-cover .opacity-75 {
+  color: #ffffff;
+}
+
+html[data-bs-theme] .sh-group-cover {
+  background-image:
+    radial-gradient(120% 120% at 88% 0%, rgba(47, 208, 188, 0.42) 0%, transparent 62%),
+    linear-gradient(160deg, var(--teal-600) 0%, var(--teal-700) 55%, var(--teal-900) 100%);
+}
+
+html[data-bs-theme] .sh-group-cover .badge.bg-white {
+  background-color: #ffffff !important;
+  color: var(--teal-700) !important;
+}
+
+/* --- 14.5 profile header: a real cover, a smaller avatar - */
+html[data-bs-theme] .sh-profile-hero-cover,
+html[data-bs-theme] .sh-profile-cover {
+  background-color: var(--teal-700);
+  background-image:
+    radial-gradient(110% 150% at 88% -10%, rgba(47, 208, 188, 0.5) 0%, transparent 58%),
+    radial-gradient(90% 130% at 8% 110%, rgba(24, 185, 166, 0.55) 0%, transparent 62%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 11px),
+    linear-gradient(160deg, #0e4f49 0%, #0b3b3d 55%, #072a2b 100%);
+  background-size: cover;
+  background-position: center;
+}
+
+html[data-bs-theme] .sh-profile-hero-cover {
+  height: 186px;
+}
+
+html[data-bs-theme] .sh-profile-hero-avatar {
+  width: 88px;
+  height: 88px;
+  margin-top: -44px;
+  font-size: 1.85rem;
+  border-width: 3px;
+}
+
+/* --- 14.6 admin KPI tiles: units + one emphasis ---------- */
+html[data-bs-theme] .sh-kpi-card {
+  position: relative;
+}
+
+html[data-bs-theme] .sh-kpi-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+html[data-bs-theme] .sh-kpi-unit {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-inline-start: 0.3rem;
+}
+
+html[data-bs-theme] .sh-kpi-card.sh-kpi-card--hero {
+  border-color: rgba(24, 185, 166, 0.5) !important;
+  background-image: linear-gradient(160deg, rgba(24, 185, 166, 0.22), rgba(24, 185, 166, 0.05)) !important;
+}
+
+html[data-bs-theme] .sh-kpi-card--hero .sh-kpi-value {
+  font-size: 2rem;
+  color: var(--mint-300);
+}
+
+html[data-bs-theme="light"] .sh-kpi-card--hero .sh-kpi-value {
+  color: #08574e;
+}
+
+/* --- 14.7 Arabic-ordered date field --------------------- */
+html[data-bs-theme] .sh-date-field {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+html[data-bs-theme] .sh-date-field .form-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline: 0.6rem 1.6rem;
+  font-size: 0.9rem;
+}
+
+html[data-bs-theme] .sh-date-field .sh-date-year {
+  flex: 0 0 5.6rem;
+}
+
+html[data-bs-theme] .sh-date-field .sh-date-day {
+  flex: 0 0 4.2rem;
+}
+
+html[data-bs-theme] .sh-date-hint {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  margin-top: 0.25rem;
+}
+
+/* --- 14.8 finishing details ----------------------------- */
+/* Avatar rings read as a cut-out edge in both themes. */
+html[data-bs-theme] .sh-profile-hero-avatar,
+html[data-bs-theme] .sh-avatar-ring {
+  border-color: rgba(4, 25, 26, 0.85) !important;
+}
+
+html[data-bs-theme="light"] .sh-profile-hero-avatar,
+html[data-bs-theme="light"] .sh-avatar-ring {
+  border-color: #ffffff !important;
+}
+
+/* Pending/status chips read as neutral, not as gold. */
+html[data-bs-theme] .badge.bg-warning,
+html[data-bs-theme] .text-bg-warning {
+  background-color: rgba(139, 181, 175, 0.3) !important;
+  color: var(--text) !important;
+}
+
+html[data-bs-theme="light"] .badge.bg-warning,
+html[data-bs-theme="light"] .text-bg-warning {
+  background-color: rgba(95, 132, 126, 0.16) !important;
+  color: #2c4a46 !important;
+}
+
+/* The stories strip fades out where it is cut, so the edge reads
+   as "more to scroll" instead of a sliced avatar. */
+html[dir="rtl"] .sh-stories-scroll {
+  padding-inline-end: 0.75rem;
+  -webkit-mask-image: linear-gradient(to left, #000 0, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 0, #000 72%, transparent 100%);
+}
+
+html[dir="ltr"] .sh-stories-scroll {
+  padding-inline-end: 0.75rem;
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 72%, transparent 100%);
+}
+
+html[data-bs-theme] .sh-bottom-nav-ico .sh-bottom-nav-badge {
+  top: -7px;
+  inset-inline-end: -13px;
+}
+
+/* =========================================================
+   15. Auth forms, search fields and the auth top bar
+   ---------------------------------------------------------
+   Three defects live here:
+   1. A grouped field (password + reveal button) drew two
+      separate boxes with hairline borders, so on a phone it
+      read as a bare line instead of a field.
+   2. `type="search"` gets the browser's own clear button,
+      which sat next to the app's clear button: two X's in
+      the same field.
+   3. The auth pages kept language/theme/account inside the
+      collapsed panel, so a phone showed a hamburger with
+      nothing useful behind it.
+   ========================================================= */
+
+/* 15.1 One field, one border: the group is the control. */
+html[data-bs-theme] .sh-auth-page .input-group {
+  background: var(--input-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-control);
+  box-shadow: none;
+  overflow: hidden;
+  flex-wrap: nowrap;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+html[data-bs-theme="light"] .sh-auth-page .input-group {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(11, 59, 61, 0.22);
+}
+
+html[data-bs-theme] .sh-auth-page .input-group:focus-within {
+  border-color: var(--mint-400);
+  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.22);
+}
+
+html[data-bs-theme] .sh-auth-page .input-group > .form-control,
+html[data-bs-theme] .sh-auth-page .input-group > .input-group-text,
+html[data-bs-theme] .sh-auth-page .input-group > .btn {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin-inline-start: 0;
+}
+
+html[data-bs-theme] .sh-auth-page .input-group > .form-control:focus {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+html[data-bs-theme] .sh-auth-page .input-group > .btn {
+  color: var(--text-muted, var(--text));
+  padding-inline: 0.85rem;
+  border-inline-start: 1px solid var(--surface-border);
+}
+
+html[data-bs-theme] .sh-auth-page .input-group > .btn:hover,
+html[data-bs-theme] .sh-auth-page .input-group > .btn:focus-visible {
+  color: var(--mint-500);
+  background: rgba(24, 185, 166, 0.08);
+}
+
+html[data-bs-theme="light"] .sh-auth-page .input-group > .btn {
+  border-inline-start-color: rgba(11, 59, 61, 0.16);
+}
+
+/* 15.2 One clear button per search field, and it never wraps. */
+/* Separate rules: one unsupported pseudo-element invalidates the whole
+   selector list, and Chrome would keep drawing its own clear button. */
+html[data-bs-theme] input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+html[data-bs-theme] input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+html[data-bs-theme] input[type="search"]::-ms-clear {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html[data-bs-theme] .sh-search-form .input-group,
+html[data-bs-theme] .sh-search-sheet .input-group {
+  flex-wrap: nowrap;
+}
+
+/* 15.3 Auth pages keep the language, theme and account controls in the
+   top bar itself; the panel behind the hamburger is empty there. */
+@media (max-width: 991.98px) {
+  .sh-nav-comms-bar .sh-nav-actions-group.sh-nav-actions-inline {
+    width: auto;
+    flex: 0 0 auto;
+    padding-top: 0;
+    justify-content: flex-end !important;
+  }
+}
+
+/* 15.4 The demo state switcher (mock builds only; never rendered on a live
+   build). Sits above the mobile bottom nav, on the side away from the chat dock. */
+html[data-bs-theme] .sh-demo-states {
+  position: fixed;
+  inset-inline-start: 14px;
+  bottom: 14px;
+  z-index: 1035;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100vw - 28px);
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-pill);
+  background: var(--surface-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-soft);
+  font-size: 0.72rem;
+  color: var(--text);
+}
+
+html[data-bs-theme="light"] .sh-demo-states {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(11, 59, 61, 0.16);
+}
+
+html[data-bs-theme] .sh-demo-states__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-inline-end: 0.45rem;
+  border-inline-end: 1px solid var(--surface-border);
+  font-weight: 700;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+html[data-bs-theme] .sh-demo-states__options {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+html[data-bs-theme] .sh-demo-states__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+html[data-bs-theme] .sh-demo-states__btn:hover {
+  color: var(--mint-300);
+  background: rgba(24, 185, 166, 0.12);
+}
+
+html[data-bs-theme] .sh-demo-states__btn.is-active {
+  color: var(--accent-ink);
+  background: var(--mint-500);
+  border-color: rgba(24, 185, 166, 0.6);
+}
+
+@media (max-width: 991.98px) {
+  html[data-bs-theme] .sh-demo-states {
+    bottom: 78px;
+    gap: 0.35rem;
+    padding: 0.3rem 0.4rem;
+  }
+  html[data-bs-theme] .sh-demo-states__label span {
+    display: none;
+  }
+}
+
+/* 15.5 The demo accounts disclosure on the login card. */
+html[data-bs-theme] .sh-demo-toggle {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+html[data-bs-theme] .sh-demo-toggle:hover,
+html[data-bs-theme] .sh-demo-toggle.is-open {
+  color: var(--mint-500);
+}
+
+/* 15.6 On a phone the auth top bar keeps one row: the account action shrinks
+   to its icon (the same action is also linked inside the card). */
+@media (max-width: 575.98px) {
+  .sh-nav-actions-group.sh-nav-actions-inline #nav-register-btn,
+  .sh-nav-actions-group.sh-nav-actions-inline #nav-login-btn {
+    padding-inline: 0.6rem;
+  }
+  .sh-nav-actions-group.sh-nav-actions-inline #nav-register-btn span[data-i18n],
+  .sh-nav-actions-group.sh-nav-actions-inline #nav-login-btn span[data-i18n] {
+    display: none;
+  }
+  .sh-nav-actions-group.sh-nav-actions-inline #nav-register-btn .bi,
+  .sh-nav-actions-group.sh-nav-actions-inline #nav-login-btn .bi {
+    margin-inline-end: 0 !important;
+  }
+}
+
+
+/* =========================================================
+   16. Contrast pass (WCAG AA, 4.5:1 for text)
+   ---------------------------------------------------------
+   The mint accent is a light colour: white text on a solid
+   mint fill, and mint text on a mint-tinted fill, both fall
+   under 4.5:1. Every pair below was measured on the rendered
+   page (text colour vs the composited background behind it).
+   ========================================================= */
+
+/* 16.1 mint text on a mint-tinted fill -> white */
+html[data-bs-theme="dark"] .bg-primary-subtle,
+html[data-bs-theme="dark"] .text-bg-primary-soft,
+html[data-bs-theme="dark"] .text-bg-amber-soft,
+html[data-bs-theme="dark"] .sh-nav-list .list-group-item.active,
+html[data-bs-theme="dark"] .sh-fb-tabs .nav-link.active {
+  color: #ffffff !important;
+}
+
+html[data-bs-theme="dark"] .sh-post-action-btn.liked,
+html[data-bs-theme="dark"] .sh-post-action-btn.saved,
+html[data-bs-theme="dark"] .sh-post-action-btn.reaction-love,
+html[data-bs-theme="dark"] .sh-post-action-btn.reaction-haha,
+html[data-bs-theme="dark"] .sh-post-action-btn.reaction-insightful,
+html[data-bs-theme="dark"] .sh-post-action-btn.reaction-fire {
+  color: #ffffff !important;
+}
+
+html[data-bs-theme="dark"] .sh-kpi-card--hero .sh-kpi-value,
+html[data-bs-theme="dark"] .sh-demo-states__btn:hover,
+html[data-bs-theme="dark"] .sh-demo-states__btn:focus-visible {
+  color: #ffffff;
+}
+
+/* 16.2 a count badge sitting on the active (mint) tab */
+html[data-bs-theme="dark"] .nav-pills .nav-link.active .badge,
+html[data-bs-theme="light"] .nav-pills .nav-link.active .badge {
+  background: rgba(4, 25, 26, 0.45) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+
+/* 16.3 destructive: a solid deep red carries white, a tint does not */
+html[data-bs-theme="dark"] .btn-danger {
+  background: #a33144 !important;
+  border-color: #a33144 !important;
+  color: #ffffff !important;
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #a33144;
+  --bs-btn-border-color: #a33144;
+  --bs-btn-hover-bg: #8d2739;
+  --bs-btn-hover-border-color: #8d2739;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: #7d2232;
+  --bs-btn-active-color: #ffffff;
+}
+
+html[data-bs-theme="dark"] .btn-outline-danger {
+  color: #ffc9d0;
+  --bs-btn-color: #ffc9d0;
+  --bs-btn-hover-bg: #a33144;
+  --bs-btn-hover-border-color: #a33144;
+  --bs-btn-hover-color: #ffffff;
+}
+
+html[data-bs-theme="light"] .btn-outline-danger {
+  color: #8f1f2e;
+  --bs-btn-color: #8f1f2e;
+  border-color: rgba(143, 31, 46, 0.45);
+}
+
+
+/* ---------------------------------------------------------
+   Contrast pass (green build)
+   ---------------------------------------------------------
+   Avatar initials used to be white on whatever fill landed
+   under them. The dark avatarColor steps carry white at 5.2-10:1,
+   but the mint steps carry it at 2.3:1. So every avatar that is
+   painted with the accent gets a deep green fill instead - the
+   ink stays white and the ratio lands at 8:1 and up.
+   --------------------------------------------------------- */
+/* The fill is set on the avatar itself, not on an accent class, so every
+   avatar carries it - the ones in the search overlay included. Inline
+   avatarColor values are dark teals and carry white at 5.2-10:1; this
+   keeps the mint-filled ones in the same range instead of at 2.3:1. */
+html[data-bs-theme] .sh-avatar:not(.sh-avatar--icon),
+html[data-bs-theme] .sh-story-circle-avatar,
+html[data-bs-theme] .sh-profile-hero-avatar {
+  background: linear-gradient(160deg, #0f7f70 0%, #07564c 100%) !important;
+  color: #ffffff !important;
+}
+
+/* Icon circles. The gradient above carries white letters, so it stays on
+   letter avatars, story circles and the profile hero. An icon cannot ride
+   it: the `.sh-avatar .bi` rules set the glyph to #08574e in light theme,
+   which is a dark teal icon on a dark teal fill - 1.1:1, invisible.
+   An icon circle instead gets a tinted fill with a same-hue ink, so the
+   pair is chosen rather than inherited: every pair below is 6.7:1 or
+   better, and the colour still says what it said (danger for PDFs,
+   primary for collections, success for groups). */
+html[data-bs-theme] .sh-avatar.sh-avatar--icon {
+  background: #0d3a36 !important;
+  color: #7fe9d8 !important;
+}
+
+html[data-bs-theme] .sh-avatar.sh-avatar--icon .bi {
+  color: #7fe9d8 !important;
+}
+
+html[data-bs-theme] .sh-avatar.sh-avatar--icon.text-danger {
+  background: #3d1220 !important;
+  color: #ff9fb0 !important;
+}
+
+html[data-bs-theme] .sh-avatar.sh-avatar--icon.text-danger .bi {
+  color: #ff9fb0 !important;
+}
+
+html[data-bs-theme] .sh-avatar.sh-avatar--icon.text-success {
+  background: #0d3527 !important;
+  color: #7ee0a8 !important;
+}
+
+html[data-bs-theme] .sh-avatar.sh-avatar--icon.text-success .bi {
+  color: #7ee0a8 !important;
+}
+
+html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon {
+  background: #d3f0ea !important;
+  color: #0a4f47 !important;
+  border-color: #a9dcd1 !important;
+}
+
+html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon .bi {
+  color: #0a4f47 !important;
+}
+
+html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-danger {
+  background: #fbe1e5 !important;
+  color: #8f1428 !important;
+  border-color: #f0c3ca !important;
+}
+
+html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-danger .bi {
+  color: #8f1428 !important;
+}
+
+html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-success {
+  background: #d9f0e3 !important;
+  color: #0e5c3a !important;
+  border-color: #b2ddc6 !important;
+}
+
+html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-success .bi {
+  color: #0e5c3a !important;
+}
+
+/* File sizes read "2.4 MB". The number and the unit are two Latin runs, and
+   the space between them takes the paragraph direction, so an RTL paragraph
+   flips the pair to "MB 2.4". Isolating the run keeps the number first in
+   both themes and both languages. */
+.sh-file-size {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* 2. Buttons: the mint fill carries the deep teal ink, not white. */
+html[data-bs-theme] .btn-primary,
+html[data-bs-theme] .btn-primary:focus,
+html[data-bs-theme] .btn-primary:active,
+html[data-bs-theme] .btn-check:checked + .btn-primary {
+  color: #04191a !important;
+}
+
+/* The fill is a gradient (see the dump), so the ink has to be the one the
+   gradient can carry. Deep teal on the mint ramp is 8:1 in both themes and
+   keeps the accent button bright, instead of white on mint at 2.4:1. */
+html[data-bs-theme="light"] .btn-primary,
+html[data-bs-theme="light"] .btn-primary:focus,
+html[data-bs-theme="light"] .btn-primary:active {
+  color: #04241f !important;
+  background-color: #18b9a6 !important;
+  border-color: #0f9c8c !important;
+}
+
+html[data-bs-theme] .btn-outline-primary {
+  color: #cffaf2 !important;
+  border-color: rgba(127, 227, 210, 0.55) !important;
+}
+
+html[data-bs-theme="light"] .btn-outline-primary {
+  color: #07564c !important;
+  border-color: rgba(7, 86, 76, 0.45) !important;
+}
+
+/* 4. The name chip in the story viewer header: its own selector. */
+html[data-bs-theme] .sh-story-viewer-header .x-small.fw-semibold,
+html[data-bs-theme] .sh-story-viewers-drawer .x-small.fw-semibold {
+  background: #08574e !important;
+  color: #ffffff !important;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+/* 5. The search dropdown sets its own opacity on the counts. */
+html[data-bs-theme] .sh-search-dropdown .opacity-75 {
+  opacity: 1 !important;
+  color: var(--text) !important;
+}
+
+/* Bootstrap's text-bg-* pairings assume Bootstrap's own fills. Our
+   fills are green steps, so the ink has to be set with them: every
+   variant is a solid green step with the deep-teal ink, and the one
+   destructive variant keeps red but takes a red deep enough to carry
+   white. */
+html[data-bs-theme] .text-bg-success {
+  background-color: #0f9c8c !important;
+  color: #04191a !important;
+}
+
+html[data-bs-theme] .text-bg-primary {
+  background-color: #18b9a6 !important;
+  color: #04191a !important;
+}
+
+html[data-bs-theme] .text-bg-warning,
+html[data-bs-theme] .text-bg-amber-soft {
+  background-color: #2fd0bc !important;
+  color: #04241f !important;
+}
+
+html[data-bs-theme="light"] .text-bg-warning,
+html[data-bs-theme="light"] .text-bg-amber-soft {
+  background-color: #08574e !important;
+  color: #ffffff !important;
+}
+
+html[data-bs-theme] .text-bg-danger {
+  background-color: #a81f33 !important;
+  color: #ffffff !important;
+}
+
+html[data-bs-theme="light"] .text-bg-danger {
+  background-color: #8e1a2c !important;
+  color: #ffffff !important;
+}
+
+/* The tinted-text family: one step brighter in dark, so it clears 4.5
+   on the lightest glass without touching the sheen or the grain. */
+html[data-bs-theme] .text-primary {
+  color: #cffaf2 !important;
+}
+
+html[data-bs-theme="light"] .text-primary {
+  color: #07564c !important;
+}
+
+/* :where() keeps this at zero specificity so it can lift meta text without
+   outranking a component's own ink - an earlier version used !important and
+   silently repainted every .btn-primary and .badge that also carries
+   .x-small, which is what turned those buttons white on mint. */
+html[data-bs-theme] :where(.x-small, .small.text-body-secondary) {
+  color: var(--text);
+}
+
+html[data-bs-theme] .opacity-75 {
+  opacity: 0.9 !important;
+}
+
+
+/* The official badge is the one intentional neutral on the page: a
+   near-black point with white text, kept small. It is what marks an
+   announcement as coming from the administration. */
+html[data-bs-theme] .sh-post-chip.text-bg-danger,
+html[data-bs-theme] .sh-official-badge,
+html[data-bs-theme] .badge.text-bg-danger:not(.rounded-pill):not(.sh-badge-pulse) {
+  background: #0a1719 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  letter-spacing: 0;
+  font-size: 0.68rem;
+  padding: 0.2em 0.55em;
+  border-radius: 0.4rem;
+  font-weight: 600;
+}
+
+html[data-bs-theme="light"] .sh-post-chip.text-bg-danger,
+html[data-bs-theme="light"] .sh-official-badge,
+html[data-bs-theme="light"] .badge.text-bg-danger:not(.rounded-pill):not(.sh-badge-pulse) {
+  background: #0d1f21 !important;
+  color: #ffffff !important;
+  border-color: rgba(13, 31, 33, 0.5);
+}
+
+
+/* Reverted: the counts are not all on a mint pill - some sit on a dark chip,
+   so forcing the deep ink made it worse (2.07 -> 1.88). The dropdown needs
+   its ink decided per state, which I have not done yet. */
+html[data-bs-theme] .sh-search-dropdown .opacity-75 {
+  opacity: 1;
+}
+
+/* Table headers in the admin console sat on a translucent white fill that
+   left the header text at 4.27. The fill goes, the ink stays. */
+html[data-bs-theme] .table > thead > tr > th,
+html[data-bs-theme] .table thead th {
+  background-color: transparent !important;
+  color: var(--text) !important;
+}
+
+
+/* Search overlay grounds.
+   The category pill carries the deep ink on its mint fill; the count inside
+   it was taking the body ink instead of inheriting from the pill.
+   The result titles use Bootstrap's .text-body, which reads its own
+   --bs-body-color and lands on a neutral grey - the one place a neutral was
+   still leaking into the palette. */
+html[data-bs-theme] .sh-search-dropdown .sh-search-cat-btn .opacity-75 {
+  color: inherit !important;
+  opacity: 1 !important;
+}
+
+html[data-bs-theme] .sh-search-dropdown .text-body,
+html[data-bs-theme] .sh-search-dropdown .text-body-secondary {
+  color: var(--text) !important;
+}
+
+
+/* The dropdown floats over the bar, and at 0.02 white it was letting the
+   bar's own glass through - the result titles sat on (116,137,138) and read
+   at 3.49. A floating menu needs its own ground. */
+html[data-bs-theme="dark"] .sh-search-dropdown {
+  background: rgba(6, 38, 40, 0.95) !important;
+}
+
+html[data-bs-theme="light"] .sh-search-dropdown {
+  background: rgba(242, 253, 249, 0.97) !important;
+}
+
+/* Filter chips: the inactive ones were a translucent white on that ground
+   with white ink at 3.69. Solid green steps, ink set with them. */
+html[data-bs-theme="dark"] .sh-search-dropdown .sh-search-cat-btn:not(.active) {
+  background: #0a4b45 !important;
+  color: #ffffff !important;
+  border-color: rgba(127, 227, 210, 0.35) !important;
+}
+
+html[data-bs-theme="light"] .sh-search-dropdown .sh-search-cat-btn:not(.active) {
+  background: #dff6ef !important;
+  color: #07564c !important;
+  border-color: rgba(7, 86, 76, 0.2) !important;
+}
+
+/* =========================================================
+   15. Fix pass: emoji, menus, chat presence, admin on phones
+   ========================================================= */
+
+/* --- 15.1 Emoji surfaces --------------------------------
+   Every surface that can carry an emoji gets the explicit stack
+   (colour emoji families first, see --us-emoji-font) plus
+   font-variant-emoji, so a text face or an icon face can never
+   claim the codepoint and paint it as an outline or a box.
+   font-variant-emoji also forces emoji presentation for the
+   codepoints that have a text form (heart, check, star...). */
+html[data-bs-theme] .sh-post-body,
+html[data-bs-theme] .sh-comment-bubble,
+html[data-bs-theme] .sh-comment-text,
+html[data-bs-theme] .sh-chat-msg,
+html[data-bs-theme] .sh-msg-react-chip,
+html[data-bs-theme] .sh-msg-hover-actions .btn,
+html[data-bs-theme] .sh-wa-emoji-item,
+html[data-bs-theme] .sh-wa-cat-btn,
+html[data-bs-theme] .sh-active-now-pill,
+html[data-bs-theme] .sh-reaction-emoji-chip,
+html[data-bs-theme] .sh-reaction-emoji-btn,
+html[data-bs-theme] .sh-file-chip,
+html[data-bs-theme] .us-emoji {
+  font-family: var(--us-font);
+  font-variant-emoji: emoji;
+}
+
+/* Fields the user types emoji into. */
+html[data-bs-theme] input.form-control,
+html[data-bs-theme] textarea.form-control,
+html[data-bs-theme] .form-select,
+html[data-bs-theme] .dropdown-item,
+html[data-bs-theme] .toast-body,
+html[data-bs-theme] .modal-body,
+html[data-bs-theme] .sh-chat-composer-bar input,
+html[data-bs-theme] .sh-search-item,
+html[data-bs-theme] .sh-dropdown-scroll {
+  font-family: var(--us-font);
+  font-variant-emoji: emoji;
+}
+
+/* --- 15.2 Menu glass: opaque enough to read over content ---
+   The blur is what makes it glass; the fill is what makes the
+   text legible. Menus float over live content, so the surface
+   goes to ~0.97-0.98 and keeps its border, blur and shadow. */
+html[data-bs-theme="dark"] .dropdown-menu,
+html[data-bs-theme="dark"] .sh-dropdown-menu {
+  background: rgba(8, 42, 43, 0.98) !important;
+}
+
+html[data-bs-theme="light"] .dropdown-menu,
+html[data-bs-theme="light"] .sh-dropdown-menu {
+  background: rgba(252, 255, 254, 0.98) !important;
+}
+
+html[data-bs-theme="dark"] .sh-wa-emoji-popover {
+  background: rgba(8, 42, 43, 0.98) !important;
+}
+
+html[data-bs-theme="light"] .sh-wa-emoji-popover {
+  background: rgba(252, 255, 254, 0.98) !important;
+}
+
+/* --- 15.3 Chat "online now" strip -------------------------
+   Flat pills (15.1 keeps the emoji stack on them); the avatar is
+   the control, so only hover/press paints anything. */
+html[data-bs-theme] .sh-active-now-pill {
+  padding: 0.15rem 0.1rem;
+}
+
+html[data-bs-theme] .sh-active-now-pill:hover,
+html[data-bs-theme] .sh-active-now-pill:focus-visible {
+  background: rgba(24, 185, 166, 0.12);
+}
+
+html[data-bs-theme="dark"] .sh-active-now-pill:hover,
+html[data-bs-theme="dark"] .sh-active-now-pill:focus-visible {
+  background: rgba(127, 227, 210, 0.14);
+}
+
+/* --- 15.4 Admin console on a phone -----------------------
+   It was a desktop grid squeezed into 390px: the hero centred
+   itself, the KPI cards wrapped their labels around a 44px icon,
+   the tabs broke into three ragged rows and the tables kept five
+   columns that did not fit. On a phone it now reads top to
+   bottom: hero, then a 2x2 of compact stats, then one scrollable
+   tab row, then each table row as its own labelled card. */
+@media (max-width: 767.98px) {
+  .sh-admin-hero {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 0.85rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .sh-admin-hero > div:first-child,
+  .sh-admin-hero h4,
+  .sh-admin-hero p {
+    text-align: start !important;
+  }
+
+  .sh-admin-hero h4 {
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+
+  .sh-admin-hero p {
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .sh-admin-hero-actions {
+    display: grid !important;
+    /* minmax(0,1fr): a 1fr track's automatic minimum is min-content, so the
+       long button labels used to push the whole hero wider than the phone. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.5rem !important;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sh-admin-hero-actions > * {
+    width: 100%;
+    min-width: 0;
+    font-size: 0.78rem;
+    padding: 0.5rem 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  /* Stats: two even columns, label over value, icon tucked in. */
+  #admin-kpi-row {
+    --bs-gutter-x: 0.55rem;
+    --bs-gutter-y: 0.55rem;
+    margin-bottom: 1rem !important;
+  }
+
+  #admin-kpi-row > [class*="col-"] {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  #admin-kpi-row .sh-kpi-card {
+    height: 100%;
+    padding: 0.6rem 0.65rem !important;
+    display: flex;
+    align-items: center;
+  }
+
+  #admin-kpi-row .sh-kpi-card > .d-flex {
+    width: 100%;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  #admin-kpi-row .sh-kpi-card .x-small {
+    font-size: 0.63rem;
+    line-height: 1.3;
+    display: block;
+  }
+
+  #admin-kpi-row .sh-kpi-value,
+  #admin-kpi-row .sh-kpi-card--hero .sh-kpi-value {
+    font-size: 1.15rem;
+    line-height: 1.2;
+    margin-top: 0.15rem !important;
+  }
+
+  #admin-kpi-row .sh-kpi-unit {
+    font-size: 0.62rem;
+    margin-inline-start: 0.15rem;
+  }
+
+  #admin-kpi-row .sh-kpi-card .sh-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+
+  #admin-kpi-row .sh-kpi-card .sh-avatar i {
+    font-size: 0.85rem !important;
+  }
+
+  /* Tabs: one row that scrolls, instead of three stacked rows. */
+  #adminTabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.4rem !important;
+    margin-bottom: 0.85rem !important;
+    padding-bottom: 0.15rem;
+    scroll-snap-type: x proximity;
+  }
+
+  #adminTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  #adminTabs .nav-item {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  #adminTabs .nav-link {
+    white-space: nowrap;
+    font-size: 0.78rem;
+    padding: 0.42rem 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  #adminTabs .nav-link .badge {
+    font-size: 0.6rem;
+  }
+
+  /* Tables: each row becomes its own card with labelled fields. */
+  .sh-admin-table {
+    display: block;
+  }
+
+  .sh-admin-table thead {
+    display: none;
+  }
+
+  .sh-admin-table tbody {
+    display: block;
+  }
+
+  .sh-admin-table tr {
+    display: block;
+    border: 1px solid var(--surface-border);
+    border-radius: 0.95rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .sh-admin-table tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .sh-admin-table td {
+    display: block;
+    width: 100%;
+    border: 0 !important;
+    padding: 0.2rem 0 !important;
+    text-align: start !important;
+    max-width: none !important;
+  }
+
+  .sh-admin-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-faint);
+    margin-bottom: 0.1rem;
+  }
+
+  .sh-admin-table td:empty {
+    display: none;
+  }
+
+  .sh-admin-table td[data-empty] {
+    text-align: center !important;
+  }
+
+  .sh-admin-table td[data-empty]::before {
+    display: none;
+  }
+
+  .sh-admin-table td:last-child {
+    padding-top: 0.45rem !important;
+  }
+
+  .sh-admin-table td .btn-group {
+    display: flex;
+    width: 100%;
+  }
+
+  .sh-admin-table td .btn-group .btn {
+    flex: 1 1 auto;
+    font-size: 0.75rem;
+    padding: 0.4rem 0.35rem;
+  }
+
+  .sh-admin-table td .d-flex.justify-content-end {
+    justify-content: stretch !important;
+    flex-wrap: wrap;
+  }
+
+  .sh-admin-table td .d-flex.justify-content-end > .btn {
+    flex: 1 1 auto;
+    font-size: 0.75rem;
+  }
+
+  /* Announcements pane: form first, list under it, both full width. */
+  #admin-pane-announcements .col-lg-5,
+  #admin-pane-announcements .col-lg-7 {
+    width: 100%;
   }
 }

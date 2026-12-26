@@ -66,7 +66,7 @@ window.StudentHub.Modules.AuthVerification = (() => {
         </div>
         <div class="d-flex gap-2">
           <a href="${escapeHtml(targetHref)}" class="btn btn-primary btn-sm fw-semibold">${escapeHtml(targetLabel)}</a>
-          <button type="button" class="btn btn-outline-secondary btn-sm" id="banner-logout-btn">${escapeHtml(
+          <button type="button" class="btn btn-outline-danger btn-sm" id="banner-logout-btn">${escapeHtml(
             t("logoutBtn")
           )}</button>
         </div>
@@ -108,48 +108,67 @@ window.StudentHub.Modules.AuthVerification = (() => {
       : true;
   }
 
+  function showLoginError(alertEl, message) {
+    if (!alertEl) return;
+    alertEl.textContent = message;
+    alertEl.classList.remove("d-none");
+  }
+
+  /* One place finishes a sign-in, whichever way it was started, so the demo
+     buttons and the form cannot drift apart. */
+  async function completeLogin(result, alertEl) {
+    if (!result || result.ok === false) {
+      showLoginError(
+        alertEl,
+        result?.reason === "suspended" ? t("loginErrorSuspended") : t("loginErrorInvalid")
+      );
+      return false;
+    }
+
+    alertEl?.classList.add("d-none");
+    const s = store();
+    s.isAuthenticated = true;
+
+    const account = result.account || result.user;
+    if (account) applyAccountToCurrentUser(account);
+
+    persist();
+    syncAuthUI();
+
+    const dest =
+      s.data.currentUser.role === "admin"
+        ? ROUTES.ADMIN
+        : s.data.currentUser.verification_status === "approved"
+          ? ROUTES.STUDENT
+          : ROUTES.VERIFICATION;
+
+    showToast(t("toastLoginSuccess"), "success");
+    if (typeof window !== "undefined" && window.location) {
+      window.location.href = dest;
+    }
+    return true;
+  }
+
   async function performLogin(email, password) {
     const alertEl = document.getElementById("login-error-alert");
     const remember = document.getElementById("login-remember")?.checked ?? true;
-    const s = store();
-
     try {
-      const result = await authService().login({ email, password, remember });
-      if (!result || result.ok === false) {
-        if (alertEl) {
-          alertEl.textContent =
-            result?.reason === "suspended" ? t("loginErrorSuspended") : t("loginErrorInvalid");
-          alertEl.classList.remove("d-none");
-        }
-        return false;
-      }
-
-      if (alertEl) alertEl.classList.add("d-none");
-      s.isAuthenticated = true;
-
-      const account = result.account || result.user;
-      if (account) applyAccountToCurrentUser(account);
-
-      persist();
-      syncAuthUI();
-
-      const dest =
-        s.data.currentUser.role === "admin"
-          ? ROUTES.ADMIN
-          : s.data.currentUser.verification_status === "approved"
-            ? ROUTES.STUDENT
-            : ROUTES.VERIFICATION;
-
-      showToast(t("toastLoginSuccess"), "success");
-      if (typeof window !== "undefined" && window.location) {
-        window.location.href = dest;
-      }
-      return true;
+      return await completeLogin(await authService().login({ email, password, remember }), alertEl);
     } catch (err) {
-      if (alertEl) {
-        alertEl.textContent = err.message || t("loginErrorInvalid");
-        alertEl.classList.remove("d-none");
-      }
+      showLoginError(alertEl, err.message || t("loginErrorInvalid"));
+      return false;
+    }
+  }
+
+  /* The seeded demo accounts carry passwords nobody is told, so the review
+     buttons sign in through this path instead of a shared literal password.
+     It works only on the mock dataset; a live-API build refuses it. */
+  async function performDemoLogin(email) {
+    const alertEl = document.getElementById("login-error-alert");
+    try {
+      return await completeLogin(await authService().loginAsDemo(email), alertEl);
+    } catch (err) {
+      showLoginError(alertEl, err.message || t("loginErrorInvalid"));
       return false;
     }
   }
@@ -248,7 +267,7 @@ window.StudentHub.Modules.AuthVerification = (() => {
                 ? "bi-check-circle-fill text-success"
                 : status === "rejected"
                   ? "bi-x-circle-fill text-danger"
-                  : "bi-clock-history text-warning"
+                  : "bi-clock-history text-primary"
             } fs-4"></i>
             <div class="small fw-semibold mt-1">${escapeHtml(t("verifTimeline3"))}</div>
           </div>
@@ -327,12 +346,29 @@ window.StudentHub.Modules.AuthVerification = (() => {
                </a>`
         }
       </div>`;
+
+    /* Put a file that was chosen before this re-render back on the new input
+       element, so picking an ID and then having the view redraw does not
+       silently empty the field. */
+    const pendingFile = s.verifPendingFile;
+    const freshInput = document.getElementById("verif-file-input");
+    if (pendingFile && freshInput) {
+      try {
+        const dt = new DataTransfer();
+        dt.items.add(pendingFile);
+        freshInput.files = dt.files;
+      } catch (_) {
+        /* Older browsers: the file stays on state and the submit handler
+           falls back to it. */
+      }
+    }
   }
 
   return {
     syncAuthUI,
     renderSignedInNoticeOnAuthPages,
     performLogin,
+    performDemoLogin,
     performLogout,
     renderVerificationView
   };

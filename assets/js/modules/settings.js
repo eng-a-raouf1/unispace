@@ -68,7 +68,7 @@ window.StudentHub.Modules.Settings = (() => {
               s.theme === "light" ? "active" : ""
             }" data-settings-theme="light">
               <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="fw-bold"><i class="bi bi-sun-fill text-warning me-2"></i>${escapeHtml(
+                <span class="fw-bold"><i class="bi bi-sun-fill text-primary me-2"></i>${escapeHtml(
                   t("themeLightCardTitle")
                 )}</span>
                 ${s.theme === "light" ? '<i class="bi bi-check-circle-fill text-primary"></i>' : ""}
@@ -195,9 +195,9 @@ window.StudentHub.Modules.Settings = (() => {
               <label for="settings-birthdate-input" class="form-label small fw-semibold">${escapeHtml(
                 t("birthDateLabel")
               )}</label>
-              <input type="date" id="settings-birthdate-input" class="form-control" value="${escapeHtml(
-                u.birth_date || ""
-              )}" />
+              <div class="sh-date-field" id="settings-birthdate-field" data-date-target="settings-birthdate-input"></div>
+              <div class="sh-date-hint">${escapeHtml(t("dateFieldHint"))}</div>
+              <input type="hidden" id="settings-birthdate-input" value="${escapeHtml(u.birth_date || "")}" />
             </div>
             <div class="col-12 text-end">
               <button type="submit" class="btn btn-primary btn-sm px-4 fw-semibold">
@@ -487,12 +487,12 @@ window.StudentHub.Modules.Settings = (() => {
       <div class="card sh-card p-4 border-danger-subtle">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
           <div>
-            <h6 class="fw-bold mb-1"><i class="bi bi-box-arrow-right me-1"></i>${escapeHtml(
+            <h6 class="fw-bold mb-1 text-danger"><i class="bi bi-box-arrow-right me-1"></i>${escapeHtml(
               t("sessionControlTitle")
             )}</h6>
             <div class="x-small text-body-secondary">${escapeHtml(t("sessionControlHint"))}</div>
           </div>
-          <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold" data-settings-logout="1">
+          <button type="button" class="btn btn-outline-danger btn-sm fw-semibold" data-settings-logout="1">
             <i class="bi bi-box-arrow-right me-1"></i>${escapeHtml(t("logoutBtn"))}
           </button>
         </div>
@@ -530,6 +530,10 @@ window.StudentHub.Modules.Settings = (() => {
           ${tab === "appearance" ? appearanceHtml : tab === "account" ? accountHtml : privacyHtml}
         </div>
       </div>`;
+
+    // The date fields are built after the markup lands, from the ISO value
+    // the hidden input already holds.
+    window.StudentHub.Modules.DateField?.mountAll(container);
   }
 
   function resetDrafts() {

@@ -124,12 +124,32 @@ window.StudentHub.Modules.Admin = (() => {
       {
         label: t("kpiStudents"),
         val: d.managedUsers.length + 1240,
+        unit: t("kpiStudentsUnit"),
         icon: "bi-people-fill",
+        cls: "text-primary",
+        hero: true
+      },
+      {
+        label: t("kpiPendingVerifs"),
+        val: pendingVerifs,
+        unit: t("kpiPendingVerifsUnit"),
+        icon: "bi-person-vcard-fill",
         cls: "text-primary"
       },
-      { label: t("kpiPendingVerifs"), val: pendingVerifs, icon: "bi-person-vcard-fill", cls: "text-warning" },
-      { label: t("kpiOpenReports"), val: openReports, icon: "bi-flag-fill", cls: "text-danger" },
-      { label: t("kpiActiveGroups"), val: d.groups.length, icon: "bi-collection-fill", cls: "text-success" }
+      {
+        label: t("kpiOpenReports"),
+        val: openReports,
+        unit: t("kpiOpenReportsUnit"),
+        icon: "bi-flag-fill",
+        cls: "text-danger"
+      },
+      {
+        label: t("kpiActiveGroups"),
+        val: d.groups.length,
+        unit: t("kpiActiveGroupsUnit"),
+        icon: "bi-collection-fill",
+        cls: "text-success"
+      }
     ];
 
     const kpiRow = document.getElementById("admin-kpi-row");
@@ -138,13 +158,17 @@ window.StudentHub.Modules.Admin = (() => {
         .map(
           (k) => `
         <div class="col-6 col-xl-3">
-          <div class="card sh-card p-3">
+          <div class="card sh-card p-3 sh-kpi-card${k.hero ? " sh-kpi-card--hero" : ""}">
             <div class="d-flex justify-content-between align-items-center">
               <div>
                 <div class="x-small text-body-secondary fw-semibold">${escapeHtml(k.label)}</div>
-                <div class="fs-4 fw-bold mt-1">${k.val}</div>
+                <div class="sh-kpi-value ${k.hero ? "" : "fs-4"} fw-bold mt-1">
+                  ${escapeHtml(Number(k.val).toLocaleString("en-US"))}<span class="sh-kpi-unit">${escapeHtml(
+                    k.unit || ""
+                  )}</span>
+                </div>
               </div>
-              <span class="sh-avatar sh-avatar-md bg-body-tertiary ${k.cls}">
+              <span class="sh-avatar sh-avatar--icon sh-avatar-md bg-body-tertiary ${k.cls}">
                 <i class="bi ${k.icon} fs-4"></i>
               </span>
             </div>
@@ -169,13 +193,15 @@ window.StudentHub.Modules.Admin = (() => {
             .map(
               (v) => `
         <tr>
-          <td>
+          <td data-label="${escapeHtml(t("colStudent"))}">
             <div class="fw-bold small">${escapeHtml(loc(v.studentName))}</div>
             <div class="x-small text-body-secondary">${escapeHtml(v.email)}</div>
           </td>
-          <td class="small">${escapeHtml(loc(v.university))}</td>
-          <td class="x-small text-body-secondary">${escapeHtml(v.submittedAt)}</td>
-          <td>
+          <td class="small" data-label="${escapeHtml(t("colUniversity"))}">${escapeHtml(loc(v.university))}</td>
+          <td class="x-small text-body-secondary" data-label="${escapeHtml(t("colSubmittedAt"))}">${escapeHtml(
+            v.submittedAt
+          )}</td>
+          <td data-label="${escapeHtml(t("colStatus"))}">
             ${verifStatusBadge(v.status)}
             ${
               v.status === "rejected" && v.rejectionReason
@@ -183,7 +209,7 @@ window.StudentHub.Modules.Admin = (() => {
                 : ""
             }
           </td>
-          <td class="text-end">
+          <td class="text-end" data-label="${escapeHtml(t("colActions"))}">
             <div class="btn-group btn-group-sm">
               <button type="button" class="btn btn-outline-primary" data-inspect-verif="${v.verification_id}">
                 <i class="bi bi-eye me-1"></i>${escapeHtml(t("inspectBtn"))}
@@ -203,7 +229,7 @@ window.StudentHub.Modules.Admin = (() => {
         </tr>`
             )
             .join("")
-        : `<tr><td colspan="5" class="text-center text-body-secondary py-4 small">
+        : `<tr><td colspan="5" data-empty class="text-center text-body-secondary py-4 small">
              <i class="bi bi-patch-check fs-4 d-block mb-1 opacity-50"></i>${escapeHtml(t("noPendingVerifs"))}
            </td></tr>`;
     }
@@ -224,8 +250,10 @@ window.StudentHub.Modules.Admin = (() => {
               const isAuthorSuspended = authorUsr?.status === "suspended";
               return `
         <tr>
-          <td class="small fw-semibold">${escapeHtml(loc(r.reporterName))}</td>
-          <td class="small text-body-secondary" style="max-width:260px;">
+          <td class="small fw-semibold" data-label="${escapeHtml(t("colReporter"))}">${escapeHtml(
+            loc(r.reporterName)
+          )}</td>
+          <td class="small text-body-secondary" data-label="${escapeHtml(t("colReportedPost"))}" style="max-width:260px;">
             <div>${escapeHtml(loc(r.postPreview))}</div>
             ${
               r.postAuthorName
@@ -240,13 +268,13 @@ window.StudentHub.Modules.Admin = (() => {
                 : ""
             }
           </td>
-          <td>
+          <td data-label="${escapeHtml(t("colReason"))}">
             <span class="badge text-bg-danger-subtle text-danger-emphasis">${escapeHtml(
               reasonLabelMap[r.reason] || r.reason
             )}</span>
             ${r.details ? `<div class="x-small text-body-secondary mt-1">${escapeHtml(loc(r.details))}</div>` : ""}
           </td>
-          <td>
+          <td data-label="${escapeHtml(t("colStatus"))}">
             <span class="badge ${
               r.status === "resolved"
                 ? "text-bg-success"
@@ -263,7 +291,7 @@ window.StudentHub.Modules.Admin = (() => {
               )}
             </span>
           </td>
-          <td class="text-end">
+          <td class="text-end" data-label="${escapeHtml(t("colActions"))}">
             ${
               r.status === "pending"
                 ? `<div class="d-flex flex-wrap justify-content-end gap-1">
@@ -287,7 +315,7 @@ window.StudentHub.Modules.Admin = (() => {
         </tr>`;
             })
             .join("")
-        : `<tr><td colspan="5" class="text-center text-body-secondary py-4 small">
+        : `<tr><td colspan="5" data-empty class="text-center text-body-secondary py-4 small">
              <i class="bi bi-shield-check fs-4 d-block mb-1 opacity-50"></i>${escapeHtml(t("noReportsQueue"))}
            </td></tr>`;
     }
@@ -301,7 +329,7 @@ window.StudentHub.Modules.Admin = (() => {
             <div class="p-3 rounded-3 border bg-body-tertiary d-flex justify-content-between align-items-start gap-3">
               <div>
                 <div class="d-flex align-items-center gap-2 mb-1">
-                  <span class="badge sh-badge-official">${escapeHtml(t("officialBadge"))}</span>
+                  <span class="badge text-bg-danger">${escapeHtml(t("officialBadge"))}</span>
                   <span class="x-small fw-bold text-primary">${escapeHtml(loc(ann.dept))}</span>
                   <span class="x-small text-body-secondary">• ${escapeHtml(loc(ann.date))}</span>
                 </div>
@@ -326,19 +354,19 @@ window.StudentHub.Modules.Admin = (() => {
             .map(
               (u) => `
         <tr>
-          <td class="small fw-bold">${escapeHtml(loc(u.name))}</td>
-          <td class="small text-body-secondary">${escapeHtml(u.email)}</td>
-          <td>
+          <td class="small fw-bold" data-label="${escapeHtml(t("colStudent"))}">${escapeHtml(loc(u.name))}</td>
+          <td class="small text-body-secondary" data-label="${escapeHtml(t("colEmail"))}">${escapeHtml(u.email)}</td>
+          <td data-label="${escapeHtml(t("colRole"))}">
             <span class="badge text-bg-primary-soft">
               ${escapeHtml(u.role === "mod" ? t("roleModLabel") : t("roleUserLabel"))}
             </span>
           </td>
-          <td>
+          <td data-label="${escapeHtml(t("colStatus"))}">
             <span class="badge ${u.status === "active" ? "text-bg-success" : "text-bg-danger"}">
               ${escapeHtml(u.status === "active" ? t("statusActive") : t("statusSuspended"))}
             </span>
           </td>
-          <td class="text-end">
+          <td class="text-end" data-label="${escapeHtml(t("colActions"))}">
             <button type="button" class="btn btn-sm ${
               u.status === "active" ? "btn-outline-danger" : "btn-outline-success"
             }" data-toggle-user-status="${u.user_id}">
@@ -348,7 +376,7 @@ window.StudentHub.Modules.Admin = (() => {
         </tr>`
             )
             .join("")
-        : `<tr><td colspan="5" class="text-center text-body-secondary py-4 small">${escapeHtml(
+        : `<tr><td colspan="5" data-empty class="text-center text-body-secondary py-4 small">${escapeHtml(
             t("noManagedUsers")
           )}</td></tr>`;
     }

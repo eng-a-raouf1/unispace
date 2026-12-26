@@ -61,6 +61,26 @@ window.StudentHub.Services.Auth = (() => {
     return { ok: true, account };
   }
 
+  /* Demo sign-in for the review buttons on the login page. The seeded accounts
+     carry passwords that are not published anywhere, so the buttons do not go
+     through password verification - and this path only exists on the mock
+     dataset. A build pointed at the live API returns an error instead. */
+  async function loginAsDemo(email) {
+    if (!cfg().USE_MOCK_API) return { ok: false, reason: "demo_disabled" };
+    const cleanEmail = String(email || "")
+      .trim()
+      .toLowerCase();
+    const account = (store().data.authAccounts || []).find(
+      (a) => String(a.email || "").toLowerCase() === cleanEmail
+    );
+    if (!account) return { ok: false, reason: "invalid" };
+
+    const managed = (store().data.managedUsers || []).find((u) => u.user_id === account.user_id);
+    if (managed && managed.status === "suspended") return { ok: false, reason: "suspended" };
+
+    return { ok: true, account, demo: true };
+  }
+
   async function register({ full_name, email, password, faculty, idCardFile, previewImg }) {
     if (!cfg().USE_MOCK_API) {
       const fd = new FormData();
@@ -185,5 +205,5 @@ window.StudentHub.Services.Auth = (() => {
     return { ok: true };
   }
 
-  return { login, register, logout, resubmitIdCard, changePassword };
+  return { login, loginAsDemo, register, logout, resubmitIdCard, changePassword };
 })();

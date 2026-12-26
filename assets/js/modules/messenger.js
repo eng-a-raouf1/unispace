@@ -36,7 +36,7 @@ window.StudentHub.Modules.Messenger = (() => {
                   ? "bi-camera-video-fill text-info"
                   : att.type === "image"
                     ? "bi-image-fill text-success"
-                    : "bi-file-earmark-text-fill sh-file-ico";
+                    : "bi-file-earmark-text-fill text-danger";
             return `
             <div class="d-flex align-items-center gap-2 p-2 rounded-3 bg-body-tertiary border sh-attach-card">
               <i class="bi ${icon} flex-shrink-0"></i>
@@ -94,7 +94,7 @@ window.StudentHub.Modules.Messenger = (() => {
                 <div class="p-2 rounded bg-dark bg-opacity-10 border border-white border-opacity-25 mb-1 d-flex flex-wrap align-items-center gap-2 x-small sh-attach-card">
                   <i class="bi bi-camera-video-fill fs-6 flex-shrink-0"></i>
                   <span class="fw-semibold sh-break-filename min-w-0" style="flex:1 1 130px">${escapeHtml(att.name)}</span>
-                  <span class="opacity-75 flex-shrink-0">(${escapeHtml(att.size)})</span>
+                  <span class="opacity-75 flex-shrink-0">(<span class="sh-file-size">${escapeHtml(att.size)}</span>)</span>
                 </div>`;
             }
           } else if (att.type === "image" && sanitizeUrl(att.url)) {
@@ -104,7 +104,7 @@ window.StudentHub.Modules.Messenger = (() => {
               <div class="p-2 rounded bg-dark bg-opacity-10 border border-white border-opacity-25 mb-1 d-flex flex-wrap align-items-center gap-2 x-small sh-attach-card">
                 <i class="bi bi-paperclip fs-6 flex-shrink-0"></i>
                 <span class="fw-semibold sh-break-filename min-w-0" style="flex:1 1 130px">${escapeHtml(att.name)}</span>
-                <span class="opacity-75 flex-shrink-0">(${escapeHtml(att.size)})</span>
+                <span class="opacity-75 flex-shrink-0">(<span class="sh-file-size">${escapeHtml(att.size)}</span>)</span>
               </div>`;
           }
         }
@@ -156,7 +156,7 @@ window.StudentHub.Modules.Messenger = (() => {
 
         const readReceiptHtml = isMe
           ? idx === lastReadMyIdx && peerObj
-            ? `<span class="sh-avatar sh-avatar-xs text-white fw-bold ms-1" style="width:15px;height:15px;font-size:0.6875rem;background:${sanitizeColor(
+            ? `<span class="sh-avatar sh-avatar-xs text-white fw-bold ms-1" style="width:15px;height:15px;font-size:0.5rem;background:${sanitizeColor(
                 peerObj.avatarColor
               )}" title="${escapeHtml(t("readReceiptRead"))}">${escapeHtml(loc(peerObj.initials))}</span>`
             : `<i class="bi ${m.is_read ? "bi-check2-all text-info" : "bi-check2"} fs-6" title="${escapeHtml(
@@ -431,7 +431,7 @@ window.StudentHub.Modules.Messenger = (() => {
                 </button>
                 ${
                   unread
-                    ? `<span class="position-absolute top-0 start-0 badge rounded-pill sh-counter sh-badge-pulse" style="font-size:var(--fs-2xs)">${unread}</span>`
+                    ? `<span class="position-absolute top-0 start-0 badge rounded-pill bg-danger sh-badge-pulse" style="font-size:0.65rem">${unread}</span>`
                     : ""
                 }
               </div>`;
@@ -770,7 +770,7 @@ window.StudentHub.Modules.Messenger = (() => {
                   }">
                     ${last ? escapeHtml(getLastMsgPreview(last)) : escapeHtml(loc(f.faculty))}
                   </div>
-                  <span class="badge rounded-pill bg-primary ${unread ? "" : "d-none"}" style="font-size:var(--fs-2xs)" data-chat-unread="${
+                  <span class="badge rounded-pill bg-primary ${unread ? "" : "d-none"}" style="font-size:0.62rem" data-chat-unread="${
                     f.user_id
                   }">${unread}</span>
                 </div>
@@ -808,7 +808,7 @@ window.StudentHub.Modules.Messenger = (() => {
                  <button type="button" class="btn sh-icon-btn" style="width:36px;height:36px" data-toggle-mute-peer="${
                    activePeer.user_id
                  }" title="${escapeHtml(isMuted ? t("unmuteChatBtn") : t("muteChatBtn"))}">
-                   <i class="bi ${isMuted ? "bi-bell-slash-fill text-body-secondary" : "bi-bell-fill text-primary"}"></i>
+                   <i class="bi ${isMuted ? "bi-bell-slash-fill text-danger" : "bi-bell-fill text-primary"}"></i>
                  </button>
                </div>
              </div>
@@ -880,7 +880,7 @@ window.StudentHub.Modules.Messenger = (() => {
             <i class="bi ${c.type === "video" ? "bi-camera-video-fill" : "bi-telephone-fill"} me-1"></i>
             ${escapeHtml(c.type === "video" ? t("videoCallTitle") : t("audioCallTitle"))}
           </span>
-          <div class="sh-avatar sh-avatar-lg text-white fw-bold mx-auto mt-1 mb-2 sh-call-ring-pulse" style="width:82px;height:82px;font-size:var(--fs-xl);background:${sanitizeColor(
+          <div class="sh-avatar sh-avatar-lg text-white fw-bold mx-auto mt-1 mb-2 sh-call-ring-pulse" style="width:82px;height:82px;font-size:1.7rem;background:${sanitizeColor(
             peer.avatarColor
           )};border:3px solid rgba(255,255,255,0.45)">
             ${escapeHtml(loc(peer.initials))}

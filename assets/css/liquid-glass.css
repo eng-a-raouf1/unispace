@@ -1,0 +1,514 @@
+/* =========================================================
+   UniSpace — liquid glass + motion
+   ---------------------------------------------------------
+   Two jobs, one sheet, loaded last.
+
+   1. GLASS. The old recipe put backdrop-filter: blur(34px) on
+      every card (55 layers on the feed alone). Blur is the most
+      expensive thing a phone does per frame, and on a static
+      gradient it bought almost nothing. Now only layers that
+      actually float over moving content blur; everything else
+      gets the same look from light, not from filtering: a
+      layered translucent fill, a specular top edge, an inner
+      rim and a soft cast shadow. That is what the iOS material
+      is made of anyway.
+
+   2. MOTION. Transform and opacity only, so it stays on the
+      compositor. Everything here is off under
+      prefers-reduced-motion.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1.1 The canvas the glass sits on
+   ---------------------------------------------------------
+   Glass reads as glass only when there is something behind it
+   to see. The page gradient is the whole trick: a bright mint
+   pool top-inline-start, a cooler teal pool top-inline-end, a
+   low wide glow behind the feed and a dark floor at the bottom.
+   Every surface below is a tinted pane over this, never a
+   flat fill, so the panel edge catches a different part of the
+   gradient than its middle.
+   --------------------------------------------------------- */
+html[data-bs-theme="dark"] {
+  --glass-sheen: rgba(255, 255, 255, 0.2);
+  --glass-edge: rgba(255, 255, 255, 0.46);
+  --glass-edge-soft: rgba(255, 255, 255, 0.14);
+  --glass-cast: rgba(1, 20, 21, 0.5);
+  --glass-rim: rgba(255, 255, 255, 0.07);
+}
+
+html[data-bs-theme="light"] {
+  --glass-sheen: rgba(255, 255, 255, 0.92);
+  --glass-edge: rgba(255, 255, 255, 0.98);
+  --glass-edge-soft: rgba(11, 59, 61, 0.1);
+  --glass-cast: rgba(11, 59, 61, 0.16);
+  --glass-rim: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------------------------------------------------------
+   1.2 The material
+   ---------------------------------------------------------
+   Same layer budget as before: cards still paint no
+   backdrop-filter. The glass is built from four cheap things
+   instead - a tinted fill that lets the canvas through, a
+   bright top bevel, an inner rim light and a soft cast shadow -
+   plus a corner sheen in ::after. All of them are one paint,
+   no filter, so scrolling stays on the compositor.
+   --------------------------------------------------------- */
+html[data-bs-theme] .card,
+html[data-bs-theme] .sh-card,
+html[data-bs-theme] .glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-sheen),
+    inset 0 0 0 1px var(--glass-rim),
+    inset 0 -1px 0 var(--glass-edge-soft),
+    inset 0 -28px 54px rgba(2, 26, 27, 0.16),
+    0 26px 60px var(--glass-cast),
+    0 2px 6px rgba(2, 18, 18, 0.22) !important;
+}
+
+html[data-bs-theme="dark"] .card,
+html[data-bs-theme="dark"] .sh-card,
+html[data-bs-theme="dark"] .glass {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E") repeat,
+    linear-gradient(
+      172deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.09) 34%,
+      rgba(255, 255, 255, 0.055) 68%,
+      rgba(4, 30, 32, 0.07) 100%
+    ),
+    rgba(255, 255, 255, 0.02) !important;
+}
+
+html[data-bs-theme="light"] .card,
+html[data-bs-theme="light"] .sh-card,
+html[data-bs-theme="light"] .glass {
+  box-shadow:
+    inset 0 1px 0 var(--glass-sheen),
+    inset 0 0 0 1px var(--glass-rim),
+    inset 0 -1px 0 rgba(11, 59, 61, 0.06),
+    inset 0 -34px 64px rgba(24, 185, 166, 0.09),
+    0 22px 52px var(--glass-cast),
+    0 2px 6px rgba(11, 59, 61, 0.06) !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E") repeat,
+    linear-gradient(
+      172deg,
+      rgba(244, 255, 251, 0.6) 0%,
+      rgba(228, 250, 243, 0.4) 38%,
+      rgba(214, 246, 237, 0.3) 70%,
+      rgba(178, 233, 219, 0.42) 100%
+    ),
+    rgba(214, 246, 237, 0.14) !important;
+}
+
+/* The specular corner: one diagonal sheen, brighter at the
+   inline-start top corner, fading out before the middle. This is
+   what makes the pane look like it has a surface rather than a
+   colour. */
+html[data-bs-theme] .sh-card,
+html[data-bs-theme] .card {
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-bs-theme] .sh-card::after,
+html[data-bs-theme] .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      130% 78% at 6% -6%,
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(255, 255, 255, 0.04) 34%,
+      transparent 62%
+    ),
+    linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.015) 26%,
+      transparent 50%
+    );
+  mix-blend-mode: screen;
+  z-index: -1;
+}
+
+html[data-bs-theme="light"] .sh-card::after,
+html[data-bs-theme="light"] .card::after {
+  background:
+    radial-gradient(
+      120% 70% at 12% 0%,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.4) 32%,
+      transparent 60%
+    ),
+    linear-gradient(152deg, rgba(255, 255, 255, 0.6) 0%, transparent 44%);
+  mix-blend-mode: normal;
+}
+
+/* A thin light line under the top edge, so the bevel has depth. */
+html[data-bs-theme] .sh-card::before,
+html[data-bs-theme] .card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 14px;
+  top: 0;
+  height: 1px;
+  border-radius: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--glass-sheen) 18%,
+    var(--glass-sheen) 82%,
+    transparent 100%
+  );
+  opacity: 0.9;
+  z-index: 1;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Cards inside a card must not paint the bevel twice. */
+html[data-bs-theme] .card .card::after,
+html[data-bs-theme] .card .sh-card::after,
+html[data-bs-theme] .card .card::before,
+html[data-bs-theme] .card .sh-card::before {
+  display: none;
+}
+
+/* Nested surfaces stay flat: no double material, no double cost. */
+html[data-bs-theme] .card .card,
+html[data-bs-theme] .card .sh-card,
+html[data-bs-theme] .card-body .card {
+  background: rgba(255, 255, 255, 0.045) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 0 rgba(2, 18, 18, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.19) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-bs-theme="light"] .card .card,
+html[data-bs-theme="light"] .card .sh-card,
+html[data-bs-theme="light"] .card-body .card {
+  background: rgba(219, 248, 239, 0.62) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 0 rgba(11, 59, 61, 0.04) !important;
+  border-color: rgba(11, 59, 61, 0.09) !important;
+}
+
+/* 1.3 Real blur is reserved for layers that float over content.
+   Same element set as before - the layer count does not grow -
+   but the radius and saturation go up, because these are the
+   surfaces that actually have content moving underneath them. */
+html[data-bs-theme] .navbar,
+html[data-bs-theme] .sh-navbar,
+html[data-bs-theme] .dropdown-menu,
+html[data-bs-theme] .sh-dropdown-menu,
+html[data-bs-theme] .sh-search-dropdown,
+html[data-bs-theme] .modal-content,
+html[data-bs-theme] .offcanvas,
+html[data-bs-theme] .toast,
+html[data-bs-theme] .sh-bottom-nav,
+html[data-bs-theme] .sh-floating-chat-dock .card,
+html[data-bs-theme] .sh-mini-chat-win,
+html[data-bs-theme] .sh-wa-emoji-popover,
+html[data-bs-theme] .sh-reaction-tray {
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+}
+
+/* Everything else that used to blur: same look, no filter. */
+html[data-bs-theme] .sh-icon-btn,
+html[data-bs-theme] .sh-profile-pill,
+html[data-bs-theme] .sh-pill,
+html[data-bs-theme] .sh-setting-choice,
+html[data-bs-theme] .sh-chat-composer-bar,
+html[data-bs-theme] .sh-search-form .input-group,
+html[data-bs-theme] .sh-active-now-pill {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 1.4 The bar at the top is the one surface with the page
+   scrolling right under it, so it gets the clearest glass. */
+html[data-bs-theme="dark"] .sh-navbar,
+html[data-bs-theme="dark"] .navbar {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%),
+    rgba(5, 34, 36, 0.34) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 34px rgba(1, 20, 21, 0.34) !important;
+}
+
+html[data-bs-theme="light"] .sh-navbar,
+html[data-bs-theme="light"] .navbar {
+  background:
+    linear-gradient(180deg, rgba(240, 255, 250, 0.92) 0%, rgba(219, 248, 239, 0.72) 100%),
+    rgba(219, 248, 239, 0.4) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 12px 34px rgba(11, 59, 61, 0.12) !important;
+}
+
+/* ---------------------------------------------------------
+   2. Motion
+   --------------------------------------------------------- */
+
+/* 2.1 Cards arrive, they do not appear. */
+@keyframes us-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html[data-bs-theme] .sh-card,
+html[data-bs-theme] .card {
+  animation: us-rise 0.42s var(--ease-out) both;
+}
+
+/* The feed staggers, so a list reads as a list and not a wall. */
+#news-feed-container > *:nth-child(1) { animation-delay: 0.02s; }
+#news-feed-container > *:nth-child(2) { animation-delay: 0.07s; }
+#news-feed-container > *:nth-child(3) { animation-delay: 0.12s; }
+#news-feed-container > *:nth-child(4) { animation-delay: 0.17s; }
+#news-feed-container > *:nth-child(5) { animation-delay: 0.22s; }
+#news-feed-container > *:nth-child(6) { animation-delay: 0.27s; }
+#news-feed-container > *:nth-child(n + 7) { animation-delay: 0.3s; }
+
+/* 2.2 The active tab underline slides between tabs. */
+html[data-bs-theme] .sh-fb-tabs .nav-link.active::after {
+  animation: us-underline 0.34s var(--ease-out) both;
+}
+
+@keyframes us-underline {
+  from {
+    transform: scaleX(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* 2.3 The gold that stayed earns its keep: a slow glint on the
+   verified badge and on the one gold action. */
+@keyframes us-glint {
+  0%,
+  72%,
+  100% {
+    filter: none;
+  }
+  80% {
+    filter: drop-shadow(0 0 6px rgba(24, 185, 166, 0.85)) brightness(1.18);
+  }
+  88% {
+    filter: none;
+  }
+}
+
+html[data-bs-theme] .bi-patch-check-fill {
+  animation: us-glint 6.5s ease-in-out infinite;
+}
+
+@keyframes us-breathe {
+  0%,
+  100% {
+    box-shadow: 0 8px 20px rgba(24, 185, 166, 0.24);
+  }
+  50% {
+    box-shadow: 0 10px 26px rgba(24, 185, 166, 0.42);
+  }
+}
+
+html[data-bs-theme] #publish-post-btn {
+  animation: us-breathe 4.4s ease-in-out infinite;
+}
+
+html[data-bs-theme] #publish-post-btn:hover {
+  animation: none;
+}
+
+/* 2.4 Surfaces respond to the pointer, lightly. */
+html[data-bs-theme] .sh-card:hover,
+html[data-bs-theme] .sh-story-circle-item:hover .sh-story-ring {
+  will-change: transform;
+}
+
+html[data-bs-theme] .sh-pill,
+html[data-bs-theme] .sh-icon-btn,
+html[data-bs-theme] .sh-setting-choice,
+html[data-bs-theme] .sh-bottom-nav-item,
+html[data-bs-theme] .sh-post-action-btn {
+  transition:
+    transform 0.18s var(--ease-out),
+    background-color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out),
+    color 0.18s var(--ease-out),
+    box-shadow 0.18s var(--ease-out);
+}
+
+html[data-bs-theme] .sh-pill:active,
+html[data-bs-theme] .sh-icon-btn:active,
+html[data-bs-theme] .sh-bottom-nav-item:active {
+  transform: scale(0.96);
+}
+
+/* 2.5 Toasts come in from the edge. */
+@keyframes us-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html[data-bs-theme] .toast.show {
+  animation: us-toast-in 0.3s var(--ease-out) both;
+}
+
+/* 2.6 Dropdowns unfold instead of snapping. */
+/* The entrance animates the individual translate/scale properties, never
+   `transform`. Popper positions every post menu with an inline transform, and
+   an animation on `transform` wins over that inline style for as long as it
+   runs - with fill-mode `both` it wins forever, so the menu snapped back to
+   the trigger's top-left corner and covered the author line. `translate` and
+   `scale` compose with `transform` instead of replacing it, so the menu keeps
+   Popper's offset and still slides and fades in. */
+@keyframes us-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.985;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+html[data-bs-theme] .dropdown-menu.show,
+html[data-bs-theme] .sh-search-dropdown:not(.d-none) {
+  animation: us-menu-in 0.2s var(--ease-out) both;
+  transform-origin: top center;
+}
+
+/* 2.7 The composer send button answers the first keystroke. */
+@keyframes us-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+html[data-bs-theme] .sh-fb-composer-input:not(:placeholder-shown) ~ .sh-composer-send-btn {
+  animation: us-pop 0.28s var(--ease-out) both;
+}
+
+/* 2.8 Reduced motion: everything above is decoration. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-bs-theme] .sh-card,
+  html[data-bs-theme] .card,
+  html[data-bs-theme] .bi-patch-check-fill,
+  html[data-bs-theme] #publish-post-btn,
+  html[data-bs-theme] .toast.show,
+  html[data-bs-theme] .dropdown-menu.show,
+  html[data-bs-theme] .sh-fb-tabs .nav-link.active::after {
+    animation: none !important;
+  }
+}
+
+/* 2.9 Phones do less: the material stays, the long animations go. */
+@media (max-width: 767.98px) {
+  html[data-bs-theme] .sh-card,
+  html[data-bs-theme] .card {
+    animation-duration: 0.28s;
+  }
+  html[data-bs-theme] .bi-patch-check-fill,
+  html[data-bs-theme] #publish-post-btn {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   1.5 Depth and response
+   ---------------------------------------------------------
+   Two shadows, not one: a tight contact shadow that grounds the
+   pane on the page, and a wide ambient one that lifts it. Hovering
+   or focusing inside a card raises it 2px and deepens both - a
+   transform and a box-shadow, so it stays on the compositor.
+   --------------------------------------------------------- */
+html[data-bs-theme] .sh-card,
+html[data-bs-theme] .card {
+  transition:
+    transform 0.22s var(--ease-out),
+    box-shadow 0.22s var(--ease-out),
+    border-color 0.22s var(--ease-out);
+}
+
+html[data-bs-theme="dark"] .sh-card:hover,
+html[data-bs-theme="dark"] .card:hover,
+html[data-bs-theme="dark"] .sh-card:focus-within,
+html[data-bs-theme="dark"] .card:focus-within {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(255, 255, 255, 0.56) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -30px 58px rgba(2, 26, 27, 0.18),
+    0 34px 74px rgba(1, 18, 19, 0.58),
+    0 3px 8px rgba(2, 18, 18, 0.3) !important;
+}
+
+html[data-bs-theme="light"] .sh-card:hover,
+html[data-bs-theme="light"] .card:hover,
+html[data-bs-theme="light"] .sh-card:focus-within,
+html[data-bs-theme="light"] .card:focus-within {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(255, 255, 255, 1) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(11, 59, 61, 0.08),
+    inset 0 -34px 64px rgba(24, 185, 166, 0.12),
+    0 30px 64px rgba(11, 59, 61, 0.2),
+    0 3px 8px rgba(11, 59, 61, 0.08) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-bs-theme] .sh-card:hover,
+  html[data-bs-theme] .card:hover,
+  html[data-bs-theme] .sh-card:focus-within,
+  html[data-bs-theme] .card:focus-within {
+    transform: none;
+  }
+}

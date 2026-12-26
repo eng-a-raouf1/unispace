@@ -46,6 +46,28 @@ window.StudentHub.Modules.FeedEvents = (() => {
     if (typeof renderAll === "function") renderAll();
   }
 
+  /* The reaction bar opens on hover on a mouse, which leaves a phone with
+     no way to reach it. Tapping like now opens it too (and the like still
+     registers). It closes itself, on the next tap outside, or when a
+     reaction is picked. */
+  let trayTimer = 0;
+
+  function closeReactionTrays(except) {
+    document.querySelectorAll(".sh-reaction-wrap.tray-open").forEach((w) => {
+      if (w !== except) w.classList.remove("tray-open");
+    });
+  }
+
+  function openReactionTray(pid) {
+    const btn = document.querySelector(`[data-toggle-like="${pid}"]`);
+    const wrap = btn ? btn.closest(".sh-reaction-wrap") : null;
+    if (!wrap) return;
+    closeReactionTrays(wrap);
+    wrap.classList.add("tray-open");
+    window.clearTimeout(trayTimer);
+    trayTimer = window.setTimeout(() => wrap.classList.remove("tray-open"), 6000);
+  }
+
   function bind(ctx) {
     const s = Store.state;
     const { renderAll, router } = ctx;
@@ -56,19 +78,30 @@ window.StudentHub.Modules.FeedEvents = (() => {
     const mobileSearchInput = document.getElementById("mobile-search-input");
     const mobileClearSearchBtn = document.getElementById("mobile-search-clear");
 
-    const updateSearchQuery = (val) => {
+    // Keystroke path. The field that fired the event is never rewritten and
+    // nothing rebuilds it: rewriting a focused field or re-rendering it mid
+    // word is what eats characters. Only the results list updates per key;
+    // the feed behind it re-filters once typing pauses.
+    let feedSearchTimer = 0;
+    const updateSearchQuery = (val, source) => {
       s.searchQuery = val;
       const hasText = Boolean(val.trim());
       clearSearchBtn?.classList.toggle("d-none", !hasText);
       mobileClearSearchBtn?.classList.toggle("d-none", !hasText);
-      if (searchInput && searchInput.value !== val) searchInput.value = val;
-      if (mobileSearchInput && mobileSearchInput.value !== val) mobileSearchInput.value = val;
+      // Mirror into the other field only.
+      if (source !== searchInput && searchInput && searchInput.value !== val) searchInput.value = val;
+      if (source !== mobileSearchInput && mobileSearchInput && mobileSearchInput.value !== val)
+        mobileSearchInput.value = val;
       Modules.Search?.renderUI(val);
-      renderAll();
+      window.clearTimeout(feedSearchTimer);
+      feedSearchTimer = window.setTimeout(() => {
+        Modules.Feed?.renderNewsFeed();
+        Modules.Feed?.renderGroupsSidebar?.();
+      }, 180);
     };
 
-    searchInput?.addEventListener("input", (e) => updateSearchQuery(e.target.value));
-    mobileSearchInput?.addEventListener("input", (e) => updateSearchQuery(e.target.value));
+    searchInput?.addEventListener("input", (e) => updateSearchQuery(e.target.value, e.target));
+    mobileSearchInput?.addEventListener("input", (e) => updateSearchQuery(e.target.value, e.target));
     clearSearchBtn?.addEventListener("click", () => updateSearchQuery(""));
     mobileClearSearchBtn?.addEventListener("click", () => updateSearchQuery(""));
 
@@ -96,6 +129,18 @@ window.StudentHub.Modules.FeedEvents = (() => {
       document
         .getElementById("composer-group-select-wrap")
         ?.classList.toggle("d-none", e.target.value !== "group");
+    });
+
+    // Composer keystroke path: grow the box, keep the caret, touch nothing else.
+    const composerInput = document.getElementById("new-post-content");
+    const growComposer = () => {
+      if (!composerInput) return;
+      composerInput.style.height = "auto";
+      composerInput.style.height = `${Math.min(composerInput.scrollHeight, 220)}px`;
+    };
+    composerInput?.addEventListener("input", () => {
+      s.composerDraft = composerInput.value;
+      growComposer();
     });
 
     document.getElementById("new-post-media-input")?.addEventListener("change", (e) => {
@@ -177,10 +222,26 @@ window.StudentHub.Modules.FeedEvents = (() => {
           compAtt
         );
 
+        // Never report success on text that did not land as typed.
+        const expected = text.replace(/\s+/g, " ").trim();
+        const saved = (s.data.posts || []).find(
+          (p) => p.user_id === u.user_id && p.visibility === visibility
+        );
+        const savedText = saved ? String(loc(saved.content) || "").replace(/\s+/g, " ").trim() : expected;
+        if (saved && savedText !== expected) {
+          saved.content = { ar: text, en: text };
+          Store.saveState?.();
+          if (window.console && console.warn) {
+            console.warn("[composer] stored text differed from the typed text; restored the typed text.");
+          }
+        }
+
         if (contentEl) {
           contentEl.value = "";
+          contentEl.style.height = "";
           clearFieldValidation(contentEl);
         }
+        s.composerDraft = "";
         s.composerAttachment = null;
         Modules.Feed.renderComposerAttachmentPreview();
         Modules.Navbar.renderNavbarUser();
@@ -189,6 +250,11 @@ window.StudentHub.Modules.FeedEvents = (() => {
       } finally {
         setButtonLoading(publishBtn, false);
       }
+    });
+
+    // A tap anywhere outside the reaction bar puts it away.
+    document.addEventListener("pointerdown", (e) => {
+      if (!e.target.closest(".sh-reaction-wrap")) closeReactionTrays();
     });
 
     // Delegated Feed, Post & Story Clicks
@@ -296,6 +362,8 @@ window.StudentHub.Modules.FeedEvents = (() => {
       // Posts Interactions & Reactions
       const setReactionBtn = e.target.closest("[data-set-reaction]");
       if (setReactionBtn) {
+        window.clearTimeout(trayTimer);
+        closeReactionTrays();
         const [pidStr, rKey] = setReactionBtn.dataset.setReaction.split(":");
         const pid = Number(pidStr);
         await Services.Feed.reactToPost(pid, rKey);
@@ -393,6 +461,7 @@ window.StudentHub.Modules.FeedEvents = (() => {
         await Services.Feed.reactToPost(pid, "like");
         renderAll();
         animatePop(document.querySelector(`[data-toggle-like="${pid}"]`));
+        openReactionTray(pid);
         return;
       }
 
@@ -538,7 +607,7 @@ window.StudentHub.Modules.FeedEvents = (() => {
             user_id: peerId,
             name: story.author,
             initials: story.initials || { ar: "ط", en: "S" },
-            avatarColor: story.avatarColor || "#0B3B3D",
+            avatarColor: story.avatarColor || "#0e4f49",
             faculty: { ar: "زميل جامعي", en: "Campus Classmate" },
             online: true
           };
@@ -600,7 +669,7 @@ window.StudentHub.Modules.FeedEvents = (() => {
       const videoCaption = sanitizeText(document.getElementById("story-video-caption-input")?.value, 300);
       const allowRepost = document.getElementById("story-allow-repost-check")?.checked ?? true;
       const activeSwatch = document.querySelector(".sh-story-swatch.active");
-      const bg = activeSwatch ? activeSwatch.dataset.storyBg : "linear-gradient(135deg,#0e4f49,#17786a)";
+      const bg = activeSwatch ? activeSwatch.dataset.storyBg : "linear-gradient(135deg,#0b3b3d,#17786a)";
       const file = mediaInput?.files?.[0];
 
       if (!file && !caption && !videoCaption) {

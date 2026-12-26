@@ -1,16 +1,15 @@
 {
   "name": "unispace-ui",
   "version": "1.0.0",
-  "description": "UniSpace — واجهة أمامية متكاملة (Zero-Build Modular Vanilla ES6 + Bootstrap 5.3) لشبكة أكاديمية واجتماعية للطلاب، بهوية أخضر داكن #0B3B3D ونعناعي #18B9A6، وضعان داكن وفاتح، عربي RTL وإنجليزي LTR، وتعمل ببيانات تجريبية على أي استضافة ساكنة بدون إعداد.",
+  "description": "UniSpace — واجهة أمامية متكاملة (Zero-Build Modular Vanilla ES6 + Bootstrap 5.3) لشبكة أكاديمية واجتماعية للطلاب، بهوية زجاج أخضر (Deep teal #14276f + Mint #e5b02f)، وضعان داكن وفاتح، عربي RTL وإنجليزي LTR، وشاشة بداية متحركة.",
   "main": "index.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "serve": "node scripts/serve.mjs 8123",
     "lint": "eslint assets/js",
-    "format": "prettier --write \"assets/js/**/*.js\" \"assets/css/**/*.css\" \"tests/**/*.js\" \"scripts/**/*.mjs\"",
-    "format:check": "prettier --check \"assets/js/**/*.js\" \"assets/css/**/*.css\" \"tests/**/*.js\" \"scripts/**/*.mjs\"",
+    "format": "prettier --write \"assets/js/**/*.js\" \"assets/css/**/*.css\"",
+    "format:check": "prettier --check \"assets/js/**/*.js\" \"assets/css/**/*.css\"",
     "test:e2e": "playwright test",
     "test": "npm run lint && npm run test:e2e"
   },
@@ -26,10 +25,14 @@
     "url": "https://github.com/eng-a-raouf1/unispace/issues"
   },
   "homepage": "https://eng-a-raouf1.github.io/unispace/",
+  "dependencies": {
+    "puppeteer-core": "^25.19.0"
+  },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "eslint": "^10.16.0",
     "eslint-plugin-no-unsanitized": "^4.1.5",
-    "prettier": "^3.10.1"
+    "prettier": "^3.10.1",
+    "terser": "^5.36.0"
   }
 }

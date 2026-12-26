@@ -5,7 +5,7 @@
 /* Composer & Filter Pills */
 .sh-composer-input {
   resize: none;
-  border-radius: 18px;
+  border-radius: 1.15rem;
   padding: 0.65rem 1rem;
   border-color: transparent;
 }
@@ -25,8 +25,8 @@
 }
 
 .sh-fb-composer-input:focus {
-  border-color: var(--sh-accent);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.16);
+  border-color: var(--mint-400);
+  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.22);
 }
 
 .sh-composer-send-btn {
@@ -39,9 +39,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: 0.98rem;
   background: var(--sh-gradient);
-  border: 1px solid rgba(24, 185, 166, 0.7);
+  border: 1px solid rgba(127, 227, 210, 0.45);
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(11, 59, 61, 0.22);
 }
@@ -51,24 +51,25 @@
   transform: translateY(-1px);
 }
 
+/* The publish action is the one gold button on the feed. */
 html[data-bs-theme="dark"] .sh-composer-send-btn {
   background: var(--sh-gold-gradient);
-  border-color: var(--sh-accent-bright);
-  color: #072a2b;
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #04191a;
 }
 
 .sh-composer-select {
   width: auto;
   max-width: 148px;
   border-radius: 999px;
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   padding-inline-end: 1.85rem;
 }
 
 @media (max-width: 575.98px) {
   .sh-composer-select {
     max-width: 116px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
   }
   .sh-composer-footer {
     flex-wrap: wrap;
@@ -90,7 +91,7 @@ html[data-bs-theme="dark"] .sh-composer-input {
 }
 
 .sh-composer-tool {
-  border-radius: 10px;
+  border-radius: 0.6rem;
   color: var(--bs-body-color);
   background: transparent;
   border: 0;
@@ -155,7 +156,7 @@ html[dir="ltr"] .sh-filter-pills {
 @media (max-width: 575.98px) {
   .sh-pill {
     padding: 0.3rem 0.75rem;
-    font-size: 0.8125rem;
+    font-size: 0.8rem;
   }
 }
 
@@ -165,39 +166,30 @@ html[data-bs-theme="dark"] .sh-pill {
 }
 
 .sh-pill.active {
-  background: var(--sh-gradient);
-  border-color: var(--sh-accent);
-  color: #ffffff;
+  background: var(--mint-500);
+  border-color: var(--mint-500);
+  color: var(--accent-ink);
 }
 
 html[data-bs-theme="dark"] .sh-pill.active {
-  background: var(--sh-gold-gradient);
-  border-color: var(--sh-accent-bright);
-  color: #072a2b;
+  background: var(--mint-500);
+  border-color: var(--mint-400);
+  color: var(--accent-ink);
 }
 
 /* Post Cards & Multi-Reactions */
-/* Contain, never crop. A portrait photo keeps its whole frame and letterboxes
-   onto a neutral backdrop; a wide one fills the column and grows to its own
-   height. height:auto plus max-height is what makes both look deliberate. */
 .sh-post-media {
+  max-height: 440px;
   width: 100%;
-  height: auto;
-  max-height: 520px;
-  object-fit: contain;
-  background: rgba(4, 25, 26, 0.35);
-  border-radius: var(--r-chip);
+  object-fit: cover;
+  border-radius: 0.75rem;
   border: 1px solid var(--bs-border-color);
 }
 
-html[data-bs-theme="light"] .sh-post-media {
-  background: rgba(11, 59, 61, 0.06);
-}
-
 .sh-post-action-btn {
-  border-radius: 10px;
+  border-radius: 0.6rem;
   font-weight: 600;
-  font-size: 0.8125rem;
+  font-size: 0.84rem;
   padding-inline: 0.35rem;
   white-space: nowrap;
   color: var(--bs-secondary-color);
@@ -224,13 +216,18 @@ html[data-bs-theme="dark"] .sh-post-action-btn.liked {
 }
 
 .sh-post-action-btn.reaction-love {
-  color: var(--danger-text);
-  background-color: var(--danger-soft);
+  color: #e11d48;
+  background-color: rgba(225, 29, 72, 0.1);
 }
 
 .sh-post-action-btn.reaction-haha {
-  color: var(--warning-400);
-  background-color: var(--warning-soft);
+  color: #0f9c8c;
+  background-color: rgba(217, 119, 6, 0.12);
+}
+
+html[data-bs-theme="dark"] .sh-post-action-btn.reaction-haha {
+  color: #2fd0bc;
+  background-color: rgba(47, 208, 188, 0.18);
 }
 
 .sh-reaction-emoji-stack {
@@ -242,13 +239,28 @@ html[data-bs-theme="dark"] .sh-post-action-btn.liked {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
-  font-size: 0.8125rem;
-  background: var(--bs-tertiary-bg);
-  border: 1.5px solid var(--bs-body-bg);
+  font-size: 0.82rem;
+  line-height: 1;
+  font-family:
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla",
+    "EmojiOne Color", "Android Emoji", "Segoe UI Symbol", sans-serif;
+  font-variant-emoji: emoji;
+  color: #ffffff;
+  filter: none;
+  opacity: 1;
+  text-shadow: none;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   margin-inline-start: -4px;
+}
+
+html[data-bs-theme="light"] .sh-reaction-emoji-chip {
+  color: #08282a;
+  background: #ffffff;
+  border-color: rgba(11, 59, 61, 0.16);
 }
 
 .sh-reaction-emoji-chip:first-child {
@@ -260,27 +272,20 @@ html[data-bs-theme="dark"] .sh-post-action-btn.liked {
   background-color: var(--sh-accent-soft);
 }
 
-html[data-bs-theme="dark"] .sh-post-action-btn.reaction-insightful {
+html[data-bs-theme="dark"] .sh-post-action-btn.reaction-insightful,
+html[data-bs-theme="dark"] .sh-post-action-btn.saved {
   color: var(--sh-accent-bright);
   background-color: rgba(24, 185, 166, 0.18);
 }
 
 .sh-post-action-btn.reaction-fire {
-  color: var(--warning-500);
-  background-color: var(--warning-soft);
+  color: #ea580c;
+  background-color: rgba(234, 88, 12, 0.12);
 }
 
-/* Saved is a quiet state: mint text and a filled bookmark, never a second
-   filled button next to Like. One filled action per row, so the row always
-   says which one is the strongest state. */
 .sh-post-action-btn.saved {
   color: var(--sh-accent-hover);
-  background-color: transparent;
-}
-
-html[data-bs-theme="dark"] .sh-post-action-btn.saved {
-  color: var(--sh-primary-light-accent);
-  background-color: transparent;
+  background-color: var(--sh-accent-soft);
 }
 
 .sh-reaction-wrap {
@@ -307,14 +312,29 @@ html[data-bs-theme="dark"] .sh-post-action-btn.saved {
   box-shadow: 0 10px 26px rgba(7, 42, 43, 0.26);
 }
 
+/* The bar is a surface, not a tint: an emoji has to read against it in
+   both themes, and the same bar has to stay legible when the device
+   falls back to a monochrome emoji font. Light bar + dark ink in the
+   light theme, near-black bar + white ink in the dark theme. Either
+   way the fallback glyph keeps a 14:1 contrast, and a colour emoji
+   font (when the device has one) sits on a neutral ground instead of
+   being washed into the page. */
 html[data-bs-theme="light"] .sh-reaction-tray {
-  background-color: #ffffff;
-  border: 1px solid var(--sh-border-light);
+  background: linear-gradient(180deg, #ffffff 0%, #f1fbf8 100%);
+  border: 1px solid rgba(11, 59, 61, 0.14);
+  box-shadow:
+    0 14px 32px rgba(11, 59, 61, 0.18),
+    0 1px 2px rgba(11, 59, 61, 0.1),
+    inset 0 1px 0 #ffffff;
 }
 
 html[data-bs-theme="dark"] .sh-reaction-tray {
-  background-color: var(--sh-surface-elevated-dark);
-  border: 1px solid rgba(24, 185, 166, 0.3);
+  background: linear-gradient(180deg, rgba(13, 50, 52, 0.99) 0%, rgba(4, 24, 26, 0.992) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 16px 36px rgba(0, 12, 13, 0.62),
+    0 1px 2px rgba(0, 12, 13, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .sh-reaction-wrap:hover .sh-reaction-tray,
@@ -324,13 +344,36 @@ html[data-bs-theme="dark"] .sh-reaction-tray {
   transform: translateY(0) scale(1);
 }
 
+/* The glyph itself.
+   The stack names colour emoji fonts first, so the codepoint is never
+   claimed by an Arabic/Latin text font or by a monochrome symbol font
+   (that was the bug: the button inherited the body stack, which starts
+   with Cairo, and the inherited near-white `color` painted whatever
+   monochrome fallback the device had). `font-variant-emoji: emoji` asks
+   for the colour presentation of the characters that have both, and the
+   explicit `color` below is only the ink for the monochrome fallback -
+   a colour emoji ignores it. No filter, no text-shadow, no opacity on
+   the glyph: each of those is enough on its own to flatten a colour
+   emoji into a single tone. */
 .sh-reaction-emoji-btn {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 0;
   background: transparent;
-  font-size: 1.125rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  font-family:
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla",
+    "EmojiOne Color", "Android Emoji", "Segoe UI Symbol", sans-serif !important;
+  font-weight: 400 !important;
+  font-variant-emoji: emoji;
+  font-feature-settings: normal;
+  color: #ffffff;
+  filter: none;
+  opacity: 1;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -338,8 +381,36 @@ html[data-bs-theme="dark"] .sh-reaction-tray {
   transition: transform 0.18s var(--sh-ease-spring);
 }
 
-.sh-reaction-emoji-btn:hover {
-  transform: scale(1.36) translateY(-4px);
+html[data-bs-theme="light"] .sh-reaction-emoji-btn {
+  color: #08282a;
+}
+
+/* No ring, no border, no per-glyph box: at 38px an inset hairline reads as
+   a stray bubble around the emoji. The spacing does the separating, and
+   hover/focus lifts the one glyph under the pointer. */
+.sh-reaction-emoji-btn:hover,
+.sh-reaction-emoji-btn:focus-visible {
+  transform: scale(1.32) translateY(-4px);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+html[data-bs-theme="light"] .sh-reaction-emoji-btn:hover,
+html[data-bs-theme="light"] .sh-reaction-emoji-btn:focus-visible {
+  background: rgba(24, 185, 166, 0.12);
+}
+
+/* Phone: bigger targets, and the bar is allowed to be wider than the
+   cell it hangs off. */
+@media (max-width: 767.98px) {
+  .sh-reaction-tray {
+    gap: 0.1rem;
+    padding: 0.4rem 0.45rem;
+  }
+  .sh-reaction-emoji-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 1.55rem;
+  }
 }
 
 .sh-reaction-stack-badge {
@@ -369,4 +440,57 @@ html[data-bs-theme="dark"] .sh-comment-bubble {
 .sh-clickable-author:hover {
   text-decoration: underline !important;
   color: var(--sh-primary) !important;
+}
+
+/* =========================================================
+   Fix pass: the composer footer on a phone
+   ---------------------------------------------------------
+   It used to wrap: the three tool icons took one line and the two
+   selects took the next, each at close to half the width, with the
+   footer's border-top leaving an empty band between them. On a
+   phone the footer is one row now - compact 32px tools grouped
+   together on one side, the two chips sharing the rest of the
+   width and truncating instead of pushing the row apart.
+   ========================================================= */
+@media (max-width: 575.98px) {
+  .sh-composer-footer {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.4rem !important;
+  }
+
+  .sh-composer-footer > .d-flex:first-child {
+    gap: 0.1rem;
+  }
+
+  .sh-composer-footer .sh-composer-tool {
+    min-width: 32px;
+    min-height: 32px;
+    width: 32px;
+    padding: 0;
+    font-size: 0.95rem;
+  }
+
+  .sh-composer-footer > .d-flex:last-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0.3rem !important;
+    justify-content: flex-end;
+  }
+
+  html[data-bs-theme] .sh-composer-footer .sh-composer-select {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    /* .form-select-sm in styles.css pins the padding and height with
+       !important, and .form-select::picker-icon hides the arrow - so the
+       2rem end padding reserved for an arrow that is not there. With the
+       arrow gone the chip can be symmetric, and the label fits. */
+    padding-inline: 0.5rem !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+  }
 }

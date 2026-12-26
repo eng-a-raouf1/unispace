@@ -49,8 +49,8 @@
 
 .sh-chat-msg {
   padding: 0.55rem 0.9rem;
-  border-radius: 18px;
-  font-size: 0.9375rem;
+  border-radius: 1.15rem;
+  font-size: 0.9rem;
   line-height: 1.45;
   position: relative;
   min-width: 0;
@@ -80,7 +80,7 @@ html[data-bs-theme="dark"] .sh-chat-msg.peer {
   inset-inline-end: 8px;
   padding: 0.05rem 0.35rem;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
   border: 1px solid var(--bs-border-color);
   background-color: var(--bs-body-bg);
@@ -182,7 +182,7 @@ html[data-bs-theme="dark"] .sh-voice-rec-banner {
   .sh-chat-tool-btn {
     width: 30px;
     height: 30px;
-    font-size: 0.8125rem;
+    font-size: 0.85rem;
   }
   .sh-chat-send-btn {
     width: 32px;
@@ -206,7 +206,7 @@ html[data-bs-theme="dark"] .sh-voice-rec-banner {
 
 .sh-chat-msg.peer .sh-voice-play-btn {
   background: var(--sh-primary);
-  color: #ffffff;
+  color: var(--accent-ink);
 }
 
 html[data-bs-theme="dark"] .sh-chat-msg.peer .sh-voice-play-btn {
@@ -246,21 +246,11 @@ html[data-bs-theme="dark"] .sh-chat-msg.peer .sh-voice-play-btn {
   animation-delay: 0.34s;
 }
 
-/* A fixed box with a fixed ratio, so a thread does not reflow when an image
-   decodes. Same rule as a post: show the whole image, do not crop it. */
 .sh-chat-video-thumb {
-  width: 240px;
-  max-width: 100%;
-  aspect-ratio: 4 / 3;
-  height: auto;
-  object-fit: contain;
-  background: rgba(4, 25, 26, 0.32);
-  border-radius: var(--r-chip);
+  max-width: 240px;
+  max-height: 180px;
+  border-radius: 0.75rem;
   display: block;
-}
-
-html[data-bs-theme="light"] .sh-chat-video-thumb {
-  background: rgba(11, 59, 61, 0.06);
 }
 
 .sh-typing-dots {
@@ -333,7 +323,7 @@ html[data-bs-theme="light"] .sh-chat-video-thumb {
 }
 
 .sh-chat-thread-item {
-  border-radius: 10px;
+  border-radius: 0.75rem;
 }
 
 .sh-chat-thread-item:hover {
@@ -354,7 +344,7 @@ html[data-bs-theme="dark"] .sh-chat-thread-item.active {
   z-index: 1085;
   width: 316px;
   max-width: calc(100vw - 16px);
-  border-radius: 14px;
+  border-radius: 0.95rem;
   border: 1px solid var(--bs-border-color);
   overflow: hidden;
   animation: shMsgSlideIn 0.14s var(--sh-ease-out);
@@ -373,7 +363,7 @@ html[data-bs-theme="dark"] .sh-wa-emoji-popover {
 .sh-wa-cat-btn {
   border: 0;
   color: var(--bs-secondary-color);
-  border-radius: 8px;
+  border-radius: 0.5rem;
   padding: 0.25rem 0.45rem;
   position: relative;
 }
@@ -409,10 +399,10 @@ html[data-bs-theme="dark"] .sh-wa-cat-btn:hover {
 .sh-wa-emoji-item {
   border: 0;
   background: transparent;
-  font-size: 1.5rem;
+  font-size: 1.32rem;
   line-height: 1;
   padding: 0.35rem 0.15rem;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -446,7 +436,7 @@ html[data-bs-theme="dark"] .sh-wa-cat-btn:hover {
 .sh-mini-chat-win {
   width: 332px;
   height: 435px;
-  border-radius: 14px 0.9rem 0 0;
+  border-radius: 0.9rem 0.9rem 0 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -520,15 +510,15 @@ html[data-bs-theme="dark"] .sh-mini-chat-win {
   .sh-logo-mark {
     width: 34px;
     height: 34px;
-    font-size: 1.125rem;
+    font-size: 1.05rem;
   }
   .sh-brand-title {
-    font-size: 1.125rem !important;
+    font-size: 1.05rem !important;
   }
   .sh-icon-btn {
     width: 34px;
     height: 34px;
-    font-size: 0.9375rem;
+    font-size: 0.92rem;
   }
   .sh-profile-pill {
     padding: 0.18rem 0.42rem 0.18rem 0.25rem;
@@ -541,7 +531,7 @@ html[data-bs-theme="dark"] .sh-mini-chat-win {
     margin-bottom: 0.75rem !important;
   }
   .sh-card {
-    border-radius: 14px;
+    border-radius: 0.9rem;
   }
   #student-subview-feed .form-select-sm {
     max-width: 100%;
@@ -580,10 +570,10 @@ html[data-bs-theme="dark"] .sh-mini-chat-win {
   .sh-icon-btn {
     width: 31px;
     height: 31px;
-    font-size: 0.8125rem;
+    font-size: 0.85rem;
   }
   .sh-brand-title {
-    font-size: 0.9375rem !important;
+    font-size: 0.95rem !important;
   }
 }
 

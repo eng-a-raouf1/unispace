@@ -3,9 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0B3B3D" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0b3b3d" />
   <meta name="description" content="UniSpace — الشبكة الأكاديمية والاجتماعية الخاصة بطلاب الجامعات لتبادل الملخصات، المناقشات الدراسية، والتواصل الطلابي الآمن." />
   <meta property="og:title" content="UniSpace | الشبكة الأكاديمية لطلاب الجامعات" />
   <meta property="og:description" content="منصة طلابية موثقة لتبادل الملخصات الدراسية، الأسئلة الأكاديمية، والمجموعات الجامعية." />
@@ -14,26 +12,36 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
   <title>UniSpace | الشبكة الأكاديمية لطلاب الجامعات</title>
 
-  <!-- Self-hosted fonts (Cairo for Arabic, Inter for English) -->
-  <link rel="stylesheet" href="assets/vendor/fonts/fonts.css" />
-  <!-- Bootstrap 5.3.3 CSS (local copy, swapped RTL/LTR at runtime) -->
-  <link id="bootstrap-css" rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.rtl.min.css" />
+  <!-- Performance Preconnects -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+  <!-- Google Fonts: Cairo (Arabic) & Inter (English) -->
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..700&family=Inter:wght@400&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..700&family=Inter:wght@400&display=swap" /></noscript>
+
+  <!-- Bootstrap 5.3.3 CSS (Swapped dynamically between RTL and LTR) -->
+  <link
+    id="bootstrap-css"
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+    integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb"
+    crossorigin="anonymous"
+  />
+  <link rel="stylesheet" href="assets/css/icons-subset.css" />
+  <link rel="stylesheet" href="assets/dist/unispace.bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/green-alerts.css" />
   <script src="assets/js/core/boot-guard.js"></script>
   <script src="assets/js/config/env.js"></script>
 
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
 
   <!-- Modular Design Tokens, Motion & Theme CSS -->
-  <link rel="stylesheet" href="assets/css/tokens.css" />
-  <link rel="stylesheet" href="assets/css/splash.css" />
-  <link rel="stylesheet" href="assets/css/animations.css" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
-  <link rel="stylesheet" href="assets/css/components/navbar.css" />
-  <link rel="stylesheet" href="assets/css/components/post-card.css" />
-  <link rel="stylesheet" href="assets/css/components/stories.css" />
-  <link rel="stylesheet" href="assets/css/components/messenger.css" />
-  <link rel="stylesheet" href="assets/css/unispace.css" />
 </head>
 <body>
 
@@ -49,7 +57,7 @@
           <div class="us-splash__dust" id="us-splash-dust"></div>
           <span class="us-splash__ring" id="us-splash-ring"></span>
           <div class="us-splash__logoBox" id="us-splash-tile">
-            <svg id="us-splash-logo" class="us-splash__logo us-logo" viewBox="0 0 96 96" role="img" aria-label="UniSpace"><defs><linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4FBF5"/></linearGradient><linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFF2EA"/><stop offset="1" stop-color="#8FDCCB"/></linearGradient><linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8E3D6"/><stop offset="1" stop-color="#3E9E8E"/></linearGradient><linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786A"/><stop offset="1" stop-color="#0B3B3D"/></linearGradient><linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B3D"/><stop offset="1" stop-color="#072B2C"/></linearGradient><linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A3436"/><stop offset="1" stop-color="#08302F"/></linearGradient></defs><path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/><polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/><polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/><circle cx="48" cy="37" r="4" fill="#18B9A6"/><path d="M48 37 L80 40" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><g class="us-tassel"><path d="M80 40 L80 66" fill="none" stroke="#18B9A6" stroke-width="3" stroke-linecap="round"/><path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18B9A6"/></g></svg>
+            <svg id="us-splash-logo" class="us-splash__logo us-logo" viewBox="0 0 96 96" role="img" aria-label="UniSpace"><defs><linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4fbf5"/></linearGradient><linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cff2ea"/><stop offset="1" stop-color="#8fdccb"/></linearGradient><linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e3d6"/><stop offset="1" stop-color="#3e9e8e"/></linearGradient><linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786a"/><stop offset="1" stop-color="#0b3b3d"/></linearGradient><linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3b3d"/><stop offset="1" stop-color="#072a2b"/></linearGradient><linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3436"/><stop offset="1" stop-color="#08302f"/></linearGradient></defs><path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/><polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/><polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/><circle cx="48" cy="37" r="4" fill="#18b9a6"/><path d="M48 37 L80 40" fill="none" stroke="#18b9a6" stroke-width="3" stroke-linecap="round"/><g class="us-tassel"><path d="M80 40 L80 66" fill="none" stroke="#18b9a6" stroke-width="3" stroke-linecap="round"/><path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18b9a6"/></g></svg>
           </div>
         </div>
         <div class="us-splash__word" id="us-splash-word"><span class="us-w">U</span><span class="us-w">n</span><span class="us-w">i</span><span class="us-g">S</span><span class="us-g">p</span><span class="us-g">a</span><span class="us-g">c</span><span class="us-g">e</span></div>
@@ -90,7 +98,7 @@
             </button>
             <button type="button" class="nav-link py-2 px-2 small fw-semibold position-relative" role="tab" aria-selected="false" data-student-tab="chat" data-i18n-title="tabChat" title="الشات">
               <i class="bi bi-chat-dots-fill fs-5"></i><span class="d-none d-sm-inline ms-1" data-i18n="tabChat">الشات</span>
-              <span id="chat-tab-unread-badge" class="badge rounded-pill sh-counter ms-1 d-none" style="font-size:var(--fs-2xs);">0</span>
+              <span id="chat-tab-unread-badge" class="badge rounded-pill bg-danger ms-1 d-none" style="font-size:0.65rem;">0</span>
             </button>
             <button type="button" class="nav-link py-2 px-2 small fw-semibold" role="tab" aria-selected="false" data-student-tab="settings" data-i18n-title="tabSettings" title="الإعدادات">
               <i class="bi bi-gear-fill fs-5"></i><span class="d-none d-sm-inline ms-1" data-i18n="tabSettings">الإعدادات</span>
@@ -239,7 +247,7 @@
                     <input type="file" id="new-post-media-input" class="d-none" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/ogg" />
 
                     <label for="new-post-pdf-input" class="btn btn-sm sh-composer-tool mb-0 fw-semibold text-nowrap" data-i18n-title="composerPdfBtn" title="ملف PDF">
-                      <i class="bi bi-file-earmark-pdf-fill sh-file-ico"></i>
+                      <i class="bi bi-file-earmark-pdf-fill text-danger"></i>
                       <span class="d-none d-sm-inline ms-1" data-i18n="composerPdfBtn">ملف PDF</span>
                     </label>
                     <input type="file" id="new-post-pdf-input" class="d-none" accept=".pdf,application/pdf" />
@@ -253,7 +261,7 @@
                       title="إدراج إيموجي"
                       aria-label="إدراج إيموجي"
                     >
-                      <i class="bi bi-emoji-smile text-warning"></i>
+                      <i class="bi bi-emoji-smile text-primary"></i>
                     </button>
                   </div>
 
@@ -299,7 +307,7 @@
                   <i class="bi bi-megaphone-fill me-1"></i>
                   <span data-i18n="officialAnnouncementsTitle">إعلانات رسمية</span>
                 </h6>
-                <span class="badge sh-badge-official" data-i18n="officialBadge">رسمي</span>
+                <span class="badge text-bg-danger" data-i18n="officialBadge">رسمي</span>
               </div>
               <div class="card-body p-3 d-flex flex-column gap-3" id="official-announcements-list"></div>
             </div>
@@ -386,7 +394,7 @@
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <form id="report-form">
+        <form id="report-form" novalidate>
           <div class="modal-body">
             <input type="hidden" id="report-post-id" />
             <div class="p-2 rounded bg-body-tertiary border mb-3 small text-body-secondary" id="report-post-preview"></div>
@@ -394,7 +402,7 @@
               <label for="report-reason-select" class="form-label fw-semibold" data-i18n="reportReasonLabel">
                 سبب البلاغ
               </label>
-              <select id="report-reason-select" class="form-select" required>
+              <select id="report-reason-select" name="reason" class="form-select" required>
                 <option value="spam" data-i18n="reasonSpam">محتوى ترويجي أو سبام</option>
                 <option value="misleading" data-i18n="reasonMisleading">معلومات أكاديمية مضللة</option>
                 <option value="harassment" data-i18n="reasonHarassment">إساءة أو تنمر</option>
@@ -475,19 +483,21 @@
 
             <div class="mb-3">
               <label for="profile-name-input" class="form-label fw-semibold" data-i18n="fullNameLabel">الاسم الكامل</label>
-              <input type="text" id="profile-name-input" class="form-control" required />
+              <input type="text" id="profile-name-input" name="full_name" class="form-control" required />
             </div>
             <div class="mb-3">
               <label for="profile-faculty-input" class="form-label fw-semibold" data-i18n="facultyLabel">الكلية والفرقة</label>
-              <input type="text" id="profile-faculty-input" class="form-control" required />
+              <input type="text" id="profile-faculty-input" name="faculty" class="form-control" required />
             </div>
             <div class="mb-3">
               <label for="profile-bio-input" class="form-label fw-semibold" data-i18n="bioLabel">نبذة تعريفية (Bio)</label>
               <textarea id="profile-bio-input" class="form-control" rows="2"></textarea>
             </div>
             <div class="mb-0">
-              <label for="profile-birthdate-input" class="form-label fw-semibold" data-i18n="birthDateLabel">تاريخ الميلاد</label>
-              <input type="date" id="profile-birthdate-input" class="form-control" />
+              <label class="form-label fw-semibold" data-i18n="birthDateLabel">تاريخ الميلاد</label>
+              <div class="sh-date-field" id="profile-birthdate-field" data-date-target="profile-birthdate-input"></div>
+              <div class="sh-date-hint" data-i18n="dateFieldHint">يوم / شهر / سنة</div>
+              <input type="hidden" id="profile-birthdate-input" name="birth_date" />
             </div>
           </div>
           <div class="modal-footer">
@@ -542,9 +552,9 @@
             <div class="mb-3">
               <label class="form-label small fw-semibold" data-i18n="storyBgLabel">خلفية الستوري النصية</label>
               <div class="d-flex gap-2" id="story-bg-picker">
-                <button type="button" class="btn sh-story-swatch active" aria-label="خلفية زمردية" data-story-bg="linear-gradient(135deg,#0e4f49,#17786a)" style="background:linear-gradient(135deg,#0e4f49,#17786a)"></button>
-                <button type="button" class="btn sh-story-swatch" aria-label="خلفية نعناعية" data-story-bg="linear-gradient(135deg,#0b3b3d,#18b9a6)" style="background:linear-gradient(135deg,#0b3b3d,#18b9a6)"></button>
-                <button type="button" class="btn sh-story-swatch" aria-label="خلفية نعناعية فاتحة" data-story-bg="linear-gradient(135deg,#072a2b,#2fd0bc)" style="background:linear-gradient(135deg,#072a2b,#2fd0bc)"></button>
+                <button type="button" class="btn sh-story-swatch active" aria-label="خلفية بترولية" data-story-bg="linear-gradient(135deg,#0b3b3d,#17786a)" style="background:linear-gradient(135deg,#0b3b3d,#17786a)"></button>
+                <button type="button" class="btn sh-story-swatch" aria-label="خلفية ذهبية" data-story-bg="linear-gradient(135deg,#0f9c8c,#18b9a6)" style="background:linear-gradient(135deg,#0f9c8c,#18b9a6)"></button>
+                <button type="button" class="btn sh-story-swatch" aria-label="خلفية كحلي وذهبي" data-story-bg="linear-gradient(135deg,#0e4f49,#d8a02a)" style="background:linear-gradient(135deg,#0e4f49,#d8a02a)"></button>
                 <button type="button" class="btn sh-story-swatch" aria-label="خلفية بنفسجية" data-story-bg="linear-gradient(135deg,#5b21b6,#9d174d)" style="background:linear-gradient(135deg,#5b21b6,#9d174d)"></button>
               </div>
             </div>
@@ -631,9 +641,11 @@
       <span data-i18n="tabGroups">الجروبات</span>
     </button>
     <button type="button" class="sh-bottom-nav-item position-relative" data-student-tab="chat" data-i18n-aria-label="tabChat">
-      <i class="bi bi-chat-dots-fill"></i>
+      <span class="sh-bottom-nav-ico">
+        <i class="bi bi-chat-dots-fill"></i>
+        <span id="chat-bottom-badge" class="badge rounded-pill bg-danger sh-bottom-nav-badge d-none">0</span>
+      </span>
       <span data-i18n="tabChat">الشات</span>
-      <span id="chat-bottom-badge" class="badge rounded-pill sh-counter position-absolute d-none" style="font-size:var(--fs-2xs); top:4px; right:calc(50% - 18px);">0</span>
     </button>
     <button type="button" class="sh-bottom-nav-item" data-student-tab="profile" data-i18n-aria-label="tabProfile">
       <i class="bi bi-person-fill"></i>
@@ -667,45 +679,20 @@
   </div>
 
   <!-- Bootstrap 5.3.3 Bundle JS -->
-  <script defer src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
 
   <!-- Config, Core & Architecture -->
-  <script defer src="assets/js/core/i18n.js"></script>
-  <script defer src="assets/js/core/http.js"></script>
-  <script defer src="assets/js/core/store.js"></script>
-  <script defer src="assets/js/core/ui-utils.js"></script>
-  <script defer src="assets/js/core/brand.js"></script>
-  <script defer src="assets/js/core/splash.js"></script>
 
   <!-- Domain API Services (REST + FormData + WebSocket Ready) -->
-  <script defer src="assets/js/services/authService.js"></script>
-  <script defer src="assets/js/services/feedService.js"></script>
-  <script defer src="assets/js/services/groupsService.js"></script>
-  <script defer src="assets/js/services/profileService.js"></script>
-  <script defer src="assets/js/services/chatService.js"></script>
 
   <!-- Feature UI Modules -->
-  <script defer src="assets/js/modules/layout.js"></script>
-  <script defer src="assets/js/modules/navbar.js"></script>
-  <script defer src="assets/js/modules/stories.js"></script>
-  <script defer src="assets/js/modules/feed.js"></script>
-  <script defer src="assets/js/modules/groups.js"></script>
-  <script defer src="assets/js/modules/courses.js"></script>
-  <script defer src="assets/js/modules/examCalendar.js"></script>
-  <script defer src="assets/js/modules/profile.js"></script>
-  <script defer src="assets/js/modules/voiceRecorder.js"></script>
-  <script defer src="assets/js/modules/messenger.js"></script>
-  <script defer src="assets/js/modules/emojiPicker.js"></script>
-  <script defer src="assets/js/modules/settings.js"></script>
-  <script defer src="assets/js/modules/authVerification.js"></script>
-  <script defer src="assets/js/modules/themeLanguage.js"></script>
-  <script defer src="assets/js/modules/authEvents.js"></script>
-  <script defer src="assets/js/modules/feedEvents.js"></script>
-  <script defer src="assets/js/modules/chatEvents.js"></script>
-  <script defer src="assets/js/modules/profileSettingsEvents.js"></script>
-  <script defer src="assets/js/modules/search.js"></script>
 
   <!-- Application Bootstrapper & Coordinator -->
-  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/dist/unispace.bundle.min.js"></script>
 </body>
 </html>
