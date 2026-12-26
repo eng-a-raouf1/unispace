@@ -462,7 +462,7 @@ window.StudentHub.Modules.Messenger = (() => {
                 )}" data-restore-mini="${pid}" title="${escapeHtml(loc(peer.name))}">
                   ${escapeHtml(loc(peer.initials))}
                   <span class="position-absolute bottom-0 end-0 p-1 border border-2 border-white rounded-circle ${
-                    peer.online ? "bg-success sh-online-pulse" : "bg-secondary"
+                    peer.online ? "bg-success" : "bg-secondary"
                   }"></span>
                 </button>
                 ${
@@ -625,7 +625,7 @@ window.StudentHub.Modules.Messenger = (() => {
               ${escapeHtml(loc(activePeer.initials))}
             </span>
             <span class="position-absolute bottom-0 end-0 p-1 border border-2 border-white rounded-circle ${
-              activePeer.online ? "bg-success sh-online-pulse" : "bg-secondary"
+              activePeer.online ? "bg-success" : "bg-secondary"
             }"></span>
           </span>
           <div class="min-w-0">
@@ -735,7 +735,7 @@ window.StudentHub.Modules.Messenger = (() => {
                    )}">
                      ${escapeHtml(loc(f.initials))}
                    </span>
-                   <span class="position-absolute bottom-0 end-0 p-1 border border-2 border-white rounded-circle bg-success sh-online-pulse"></span>
+                   <span class="position-absolute bottom-0 end-0 p-1 border border-2 border-white rounded-circle bg-success"></span>
                  </span>
                  <div class="x-small fw-semibold text-body text-truncate mt-1">${escapeHtml(
                    loc(f.name).split(" ")[0]
@@ -790,7 +790,7 @@ window.StudentHub.Modules.Messenger = (() => {
                   ${escapeHtml(loc(f.initials))}
                 </span>
                 <span class="position-absolute bottom-0 end-0 p-1 border border-2 border-white rounded-circle ${
-                  f.online ? "bg-success sh-online-pulse" : "bg-secondary"
+                  f.online ? "bg-success" : "bg-secondary"
                 }"></span>
               </span>
               <div class="flex-grow-1 overflow-hidden">

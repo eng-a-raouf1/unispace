@@ -140,7 +140,7 @@ window.StudentHub.Modules.Navbar = (() => {
               ${escapeHtml(loc(f.initials))}
             </span>
             <span class="position-absolute bottom-0 end-0 p-1 border border-2 border-white rounded-circle ${
-              f.online ? "bg-success sh-online-pulse" : "bg-secondary"
+              f.online ? "bg-success" : "bg-secondary"
             }"></span>
           </span>
           <div class="flex-grow-1 overflow-hidden">

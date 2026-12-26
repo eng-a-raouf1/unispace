@@ -678,19 +678,6 @@ html[data-bs-theme="light"] .us-splash__foot {
   }
 }
 
-/* Live Classmate Online Ripple */
-@keyframes shOnlineRipple {
-  0% {
-    box-shadow: 0 0 0 0 rgba(38, 53, 217, 0.52);
-  }
-  70% {
-    box-shadow: 0 0 0 6px rgba(38, 53, 217, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(38, 53, 217, 0);
-  }
-}
-
 /* Gentle Unread Badge Pulse */
 @keyframes shBadgeGlow {
   0%,
@@ -795,10 +782,6 @@ html[data-bs-theme="light"] .us-splash__foot {
 
 .sh-post-card:nth-child(4) {
   animation-delay: 0.12s;
-}
-
-.sh-online-pulse {
-  animation: shOnlineRipple 2.2s infinite;
 }
 
 .sh-badge-pulse {
