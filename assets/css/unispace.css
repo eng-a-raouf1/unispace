@@ -42,45 +42,45 @@ html[data-bs-theme] body::after {
   border-radius: 50%;
   pointer-events: none;
   z-index: -1;
-  filter: blur(74px);
+  filter: blur(130px);
 }
 
 html[data-bs-theme="dark"] body::before,
 html:not([data-bs-theme="light"]) body::before {
-  width: 380px;
-  height: 380px;
-  inset-inline-start: -120px;
-  top: -110px;
+  width: 520px;
+  height: 520px;
+  inset-inline-start: -150px;
+  top: -140px;
   background: var(--mint-500);
-  opacity: 0.14;
+  opacity: 0.10;
 }
 
 html[data-bs-theme="dark"] body::after,
 html:not([data-bs-theme="light"]) body::after {
-  width: 340px;
-  height: 340px;
-  inset-inline-end: -130px;
-  top: 42vh;
+  width: 460px;
+  height: 460px;
+  inset-inline-end: -160px;
+  top: 40vh;
   background: var(--teal-600);
-  opacity: 0.75;
+  opacity: 0.42;
 }
 
 html[data-bs-theme="light"] body::before {
-  width: 380px;
-  height: 380px;
-  inset-inline-start: -110px;
-  top: -120px;
+  width: 520px;
+  height: 520px;
+  inset-inline-start: -140px;
+  top: -150px;
   background: #dde0fe;
-  opacity: 0.5;
+  opacity: 0.32;
 }
 
 html[data-bs-theme="light"] body::after {
-  width: 340px;
-  height: 340px;
-  inset-inline-end: -120px;
-  top: 40vh;
+  width: 460px;
+  height: 460px;
+  inset-inline-end: -150px;
+  top: 38vh;
   background: #7a83f8;
-  opacity: 0.55;
+  opacity: 0.30;
 }
 
 /* Reusable pieces from the brief */
@@ -176,8 +176,7 @@ html[data-bs-theme] a {
 
 html[data-bs-theme] a:hover {
   color: var(--mint-300);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
 html[data-bs-theme="light"] a:hover {

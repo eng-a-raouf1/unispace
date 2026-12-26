@@ -233,16 +233,17 @@ html[data-bs-theme="dark"] .sh-post-action-btn.reaction-haha {
 .sh-reaction-emoji-stack {
   display: inline-flex;
   align-items: center;
+  gap: 2px;
 }
 
 .sh-reaction-emoji-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
-  font-size: 0.82rem;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  font-size: 1rem;
   line-height: 1;
   font-family:
     "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla",
@@ -252,15 +253,15 @@ html[data-bs-theme="dark"] .sh-post-action-btn.reaction-haha {
   filter: none;
   opacity: 1;
   text-shadow: none;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  margin-inline-start: -4px;
+  background: none;
+  border: 0;
+  margin-inline-start: 2px;
 }
 
 html[data-bs-theme="light"] .sh-reaction-emoji-chip {
-  color: #141414;
-  background: #ffffff;
-  border-color: rgba(17, 17, 17, 0.16);
+  color: inherit;
+  background: none;
+  border-color: transparent;
 }
 
 .sh-reaction-emoji-chip:first-child {

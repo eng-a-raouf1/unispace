@@ -148,7 +148,7 @@ window.StudentHub.Store = (() => {
       activeChatPeerId: 102,
       mobileShowChat: false,
       chatFilter: "all",
-      showChatInfoPanel: true,
+      showChatInfoPanel: false,
       chatSearchQuery: "",
       pendingChatAttachment: null,
       floatingPendingAttachments: {},

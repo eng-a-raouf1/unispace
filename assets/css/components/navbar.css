@@ -93,6 +93,16 @@ html[data-bs-theme="dark"] .sh-navbar {
   max-width: 360px;
 }
 
+/* r15: the search field read as a stub next to the rest of the bar. From
+   the desktop breakpoint it grows to half the viewport, capped so the brand
+   and the action cluster keep their space. */
+@media (min-width: 992px) {
+  .sh-search-form {
+    width: 100%;
+    max-width: min(50vw, 720px);
+  }
+}
+
 .sh-search-form .input-group {
   border-radius: 999px;
   overflow: hidden;

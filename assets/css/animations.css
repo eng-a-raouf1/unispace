@@ -130,21 +130,28 @@
   animation: shViewFade 0.22s var(--sh-ease-out);
 }
 
-.sh-post-card {
+/* r15: this entrance ran on every re-render, so accepting a friend request
+   (or liking, or commenting) made the whole feed vanish and slide back in.
+   It now runs on the first paint only; main.js sets data-sh-painted after
+   the boot render. */
+html:not([data-sh-painted]) .sh-post-card {
   animation: shFadeSlideIn 0.28s var(--sh-ease-out) both;
+}
+
+.sh-post-card {
   content-visibility: auto;
   contain-intrinsic-size: auto 340px;
 }
 
-.sh-post-card:nth-child(2) {
+html:not([data-sh-painted]) .sh-post-card:nth-child(2) {
   animation-delay: 0.04s;
 }
 
-.sh-post-card:nth-child(3) {
+html:not([data-sh-painted]) .sh-post-card:nth-child(3) {
   animation-delay: 0.08s;
 }
 
-.sh-post-card:nth-child(4) {
+html:not([data-sh-painted]) .sh-post-card:nth-child(4) {
   animation-delay: 0.12s;
 }
 

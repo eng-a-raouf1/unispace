@@ -2951,7 +2951,7 @@ window.StudentHub.Store = (() => {
       activeChatPeerId: 102,
       mobileShowChat: false,
       chatFilter: "all",
-      showChatInfoPanel: true,
+      showChatInfoPanel: false,
       chatSearchQuery: "",
       pendingChatAttachment: null,
       floatingPendingAttachments: {},
@@ -15833,7 +15833,13 @@ window.StudentHub.Modules.DemoTools = (() => {
     toggle?.addEventListener("click", () => setOpen(Boolean(body?.classList.contains("d-none"))));
   }
 
+  let hasRenderedOnce = false;
+
   function renderAll() {
+    /* r15: after the boot render the post-card entrance animation is switched
+       off, so a re-render (accept a friend, like, comment) no longer blanks
+       the feed and slides it back in. */
+    if (hasRenderedOnce) document.documentElement.setAttribute("data-sh-painted", "");
     const page = getCurrentPageName();
     /* Every re-render replaces the feed's DOM wholesale, which drops the
        document's scroll position: liking a post, opening comments or sending a
@@ -15877,6 +15883,7 @@ window.StudentHub.Modules.DemoTools = (() => {
     ) {
       window.scrollTo(0, scrollBefore.y);
     }
+    hasRenderedOnce = true;
   }
 
   const router = {

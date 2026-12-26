@@ -215,9 +215,7 @@ html[data-bs-theme="dark"] .navbar {
     linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%),
     rgba(17, 17, 17, 0.34) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 12px 34px rgba(17, 17, 17, 0.34) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
 
 html[data-bs-theme="light"] .sh-navbar,
@@ -226,9 +224,7 @@ html[data-bs-theme="light"] .navbar {
     linear-gradient(180deg, rgba(238, 240, 255, 0.92) 0%, rgba(238, 240, 255, 0.72) 100%),
     rgba(238, 240, 255, 0.4) !important;
   border-bottom: 1px solid rgba(17, 17, 17, 0.10) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 8px 20px rgba(17, 17, 17, 0.06) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1) !important;
 }
 
 /* ---------------------------------------------------------
@@ -247,8 +243,13 @@ html[data-bs-theme="light"] .navbar {
   }
 }
 
-html[data-bs-theme] .sh-card,
-html[data-bs-theme] .card {
+/* r15: this ran on every re-render. Accepting a friend request, liking or
+   commenting rebuilt the feed and every card fell to opacity 0 and rose
+   again for 0.42s (plus up to 0.3s of stagger), so the page blanked and came
+   back. It now runs on the first paint only; main.js sets data-sh-painted
+   after the boot render. */
+html[data-bs-theme]:not([data-sh-painted]) .sh-card,
+html[data-bs-theme]:not([data-sh-painted]) .card {
   animation: us-rise 0.42s var(--ease-out) both;
 }
 
@@ -2141,4 +2142,16 @@ html[data-bs-theme] #sh-global-search-form .input-group > .form-control {
 
 html[data-bs-theme] #sh-global-search-form .input-group > .input-group-text {
   padding-inline-end: 0.15rem;
+}
+
+/* =========================================================
+   n.37 r15, the settings panels lose their grey edge
+   ---------------------------------------------------------
+   Every settings card carried a 1px rgba(148,160,255,.3) edge that read as a
+   dull grey outline in both themes. The card keeps its glass fill, its radius
+   and its shadow; the edge is gone. The hairline that separates a card's
+   header from its rows is untouched.
+   ========================================================= */
+html[data-bs-theme] #settings-page-container .card.sh-card {
+  border-color: transparent !important;
 }
