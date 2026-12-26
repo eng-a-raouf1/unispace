@@ -117,6 +117,25 @@ html[data-bs-theme="dark"] .sh-navbar {
   box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.16);
 }
 
+/* r17: the focused search field drew the global 2px focus outline on the input
+   itself. The input fills the pill and the pill clips its overflow, so the only
+   part of that outline left visible was a purple vertical line beside the
+   magnifier. The field's own ring is the focus indicator now, and it is
+   neutral instead of purple. Scoped here, so the global focus ring elsewhere
+   is untouched. */
+html[data-bs-theme] .sh-search-form .form-control:focus,
+html[data-bs-theme] .sh-search-form .form-control:focus-visible {
+  outline: none !important;
+}
+
+html[data-bs-theme] .sh-search-form .input-group:focus-within {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
+}
+
+html[data-bs-theme="light"] .sh-search-form .input-group:focus-within {
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+}
+
 html[data-bs-theme="light"] .sh-search-form .input-group {
   background-color: var(--sh-surface-elevated-light);
 }
