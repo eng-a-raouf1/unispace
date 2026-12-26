@@ -888,10 +888,15 @@ html[data-bs-theme="dark"] .sh-auth-page .card.sh-card {
 html[data-bs-theme="dark"] .text-primary,
 html[data-bs-theme="dark"] .link-primary,
 html[data-bs-theme="dark"] a.text-primary,
-html[data-bs-theme="dark"] .sh-post-chip,
 html[data-bs-theme="dark"] .sh-post-action-btn.liked,
 html[data-bs-theme="dark"] .sh-post-action-btn.saved {
   color: #8e96fa !important;
+}
+
+/* r18: the post chip sat at 4.34:1 on the tinted card; one step up the ramp
+   clears AA without leaving the palette. */
+html[data-bs-theme="dark"] .sh-post-chip {
+  color: var(--mint-200) !important;
 }
 
 html[data-bs-theme="dark"] .sh-post-chip {
@@ -2003,6 +2008,13 @@ html[data-bs-theme] .sh-avatar.text-white .sh-avatar-initials {
 
 html[data-bs-theme="dark"] .sh-post-actions {
   border-top-color: rgba(255, 255, 255, 0.12);
+  /* r18: the like and comment counts inherited #3b46f2 and measured 2.81:1 on
+     the card footer; the accent step below it is 6.7:1. */
+  color: var(--mint-300);
+}
+
+html[data-bs-theme="dark"] .sh-post-actions .sh-post-action.liked {
+  color: var(--mint-300);
 }
 
 .sh-post-actions .sh-post-action {

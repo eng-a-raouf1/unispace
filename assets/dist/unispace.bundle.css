@@ -5028,7 +5028,8 @@ html[data-bs-theme] .sh-chat-msg.me {
 html[data-bs-theme] .sh-chat-msg.me .text-body-secondary,
 html[data-bs-theme] .sh-chat-msg.me .x-small,
 html[data-bs-theme] .sh-chat-msg.me small {
-  color: rgba(17, 17, 17, 0.92) !important;
+  /* r18: dark ink on the blue bubble measured 2.86:1 for the file chip. */
+  color: #ffffff !important;
 }
 
 html[data-bs-theme] .sh-chat-msg.peer {
@@ -5721,6 +5722,9 @@ html[data-bs-theme] .sh-profile-hero-avatar {
 /* --- 14.6 admin KPI tiles: units + one emphasis ---------- */
 html[data-bs-theme] .sh-kpi-card {
   position: relative;
+  /* r18: the columns are already stretched by the row, so the cards fill them
+     and the row reads as one size instead of one tile standing 14px taller. */
+  height: 100%;
 }
 
 html[data-bs-theme] .sh-kpi-value {
@@ -6246,7 +6250,9 @@ html[data-bs-theme] .btn-primary,
 html[data-bs-theme] .btn-primary:focus,
 html[data-bs-theme] .btn-primary:active,
 html[data-bs-theme] .btn-check:checked + .btn-primary {
-  color: #111111 !important;
+  /* r18: dark ink on the blue fill measured 3.53:1; the accent ink is 4.8:1 on
+     the lightest gradient stop and 8.1:1 on the darkest. */
+  color: var(--accent-ink) !important;
 }
 
 /* The fill is a gradient (see the dump), so the ink has to be the one the
@@ -6255,7 +6261,7 @@ html[data-bs-theme] .btn-check:checked + .btn-primary {
 html[data-bs-theme="light"] .btn-primary,
 html[data-bs-theme="light"] .btn-primary:focus,
 html[data-bs-theme="light"] .btn-primary:active {
-  color: #111111 !important;
+  color: var(--accent-ink) !important;
   background-color: #3b46f2 !important;
   border-color: #2635d9 !important;
 }
@@ -7708,10 +7714,15 @@ html[data-bs-theme="dark"] .sh-auth-page .card.sh-card {
 html[data-bs-theme="dark"] .text-primary,
 html[data-bs-theme="dark"] .link-primary,
 html[data-bs-theme="dark"] a.text-primary,
-html[data-bs-theme="dark"] .sh-post-chip,
 html[data-bs-theme="dark"] .sh-post-action-btn.liked,
 html[data-bs-theme="dark"] .sh-post-action-btn.saved {
   color: #8e96fa !important;
+}
+
+/* r18: the post chip sat at 4.34:1 on the tinted card; one step up the ramp
+   clears AA without leaving the palette. */
+html[data-bs-theme="dark"] .sh-post-chip {
+  color: var(--mint-200) !important;
 }
 
 html[data-bs-theme="dark"] .sh-post-chip {
@@ -8823,6 +8834,13 @@ html[data-bs-theme] .sh-avatar.text-white .sh-avatar-initials {
 
 html[data-bs-theme="dark"] .sh-post-actions {
   border-top-color: rgba(255, 255, 255, 0.12);
+  /* r18: the like and comment counts inherited #3b46f2 and measured 2.81:1 on
+     the card footer; the accent step below it is 6.7:1. */
+  color: var(--mint-300);
+}
+
+html[data-bs-theme="dark"] .sh-post-actions .sh-post-action.liked {
+  color: var(--mint-300);
 }
 
 .sh-post-actions .sh-post-action {

@@ -1434,7 +1434,8 @@ html[data-bs-theme] .sh-chat-msg.me {
 html[data-bs-theme] .sh-chat-msg.me .text-body-secondary,
 html[data-bs-theme] .sh-chat-msg.me .x-small,
 html[data-bs-theme] .sh-chat-msg.me small {
-  color: rgba(17, 17, 17, 0.92) !important;
+  /* r18: dark ink on the blue bubble measured 2.86:1 for the file chip. */
+  color: #ffffff !important;
 }
 
 html[data-bs-theme] .sh-chat-msg.peer {
@@ -2127,6 +2128,9 @@ html[data-bs-theme] .sh-profile-hero-avatar {
 /* --- 14.6 admin KPI tiles: units + one emphasis ---------- */
 html[data-bs-theme] .sh-kpi-card {
   position: relative;
+  /* r18: the columns are already stretched by the row, so the cards fill them
+     and the row reads as one size instead of one tile standing 14px taller. */
+  height: 100%;
 }
 
 html[data-bs-theme] .sh-kpi-value {
@@ -2652,7 +2656,9 @@ html[data-bs-theme] .btn-primary,
 html[data-bs-theme] .btn-primary:focus,
 html[data-bs-theme] .btn-primary:active,
 html[data-bs-theme] .btn-check:checked + .btn-primary {
-  color: #111111 !important;
+  /* r18: dark ink on the blue fill measured 3.53:1; the accent ink is 4.8:1 on
+     the lightest gradient stop and 8.1:1 on the darkest. */
+  color: var(--accent-ink) !important;
 }
 
 /* The fill is a gradient (see the dump), so the ink has to be the one the
@@ -2661,7 +2667,7 @@ html[data-bs-theme] .btn-check:checked + .btn-primary {
 html[data-bs-theme="light"] .btn-primary,
 html[data-bs-theme="light"] .btn-primary:focus,
 html[data-bs-theme="light"] .btn-primary:active {
-  color: #111111 !important;
+  color: var(--accent-ink) !important;
   background-color: #3b46f2 !important;
   border-color: #2635d9 !important;
 }
