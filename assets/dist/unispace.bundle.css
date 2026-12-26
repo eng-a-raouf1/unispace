@@ -7842,16 +7842,37 @@ html[data-bs-theme="light"] #chat-bottom-badge {
 
 /* n.8 the composer footer's tool labels were overflowing their own
    group at desktop widths (icons landed outside the box and crossed
-   the neighbouring label). Let the row wrap and stop the groups
-   from being squeezed below their content. */
+   the neighbouring label). Stop the groups being squeezed below their
+   content. n.36 below keeps the row on one line at every width, so the
+   wrap this rule used to ask for is gone. */
 html[data-bs-theme] .sh-composer-footer {
-  flex-wrap: wrap !important;
-  row-gap: 0.45rem !important;
+  flex-wrap: nowrap !important;
+  row-gap: 0 !important;
+  column-gap: 0.35rem !important;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 576px) {
   html[data-bs-theme] .sh-composer-footer > div {
     min-width: max-content;
+  }
+}
+
+/* n.36 (r14) the composer footer wrapped at ~770px: the card is at its
+   narrowest there (488px inside a 768-790 viewport), the three tool
+   chips plus the two select chips need 467px, and the row dropped the
+   two chips onto a second line (Ahmed, Telegram 268352138). The row is
+   now nowrap at every width and the chips compact instead: smaller
+   horizontal padding and label size between 576 and 991px, where the
+   card is tightest. Measured: content 467px -> 425px, against a 448px
+   minimum container in that band, so nothing clips or overflows. */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  html[data-bs-theme] .sh-composer-footer .sh-composer-tool {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  html[data-bs-theme] .sh-composer-footer > div:last-child {
+    gap: 0.25rem !important;
   }
 }
 
