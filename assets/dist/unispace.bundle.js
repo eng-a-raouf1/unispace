@@ -6722,6 +6722,18 @@ window.StudentHub.Modules.Feed = (() => {
       .join("")}</span>`;
   }
 
+  /* Counts read as Arabic-Indic numerals in the Arabic UI, as in the
+     reference: ٢٨٠ rather than 280. */
+  function fmtCount(n) {
+    const value = Number(n) || 0;
+    const arabic = (document.documentElement.getAttribute("lang") || "ar") === "ar";
+    try {
+      return value.toLocaleString(arabic ? "ar-EG" : "en-US");
+    } catch (e) {
+      return String(value);
+    }
+  }
+
   function renderPostCard(post, { allowModeratorDelete = false } = {}) {
     const s = store();
     const badge = getPostBadge(post.post_type);
@@ -6927,56 +6939,52 @@ window.StudentHub.Modules.Feed = (() => {
             </div>
           </div>
 
-          <div class="row g-1 text-center">
-            <div class="col-3">
-              <div class="sh-reaction-wrap">
-                <div class="sh-reaction-tray">
-                  ${Object.entries(REACTION_MAP)
-                    .map(
-                      ([key, r]) => `
-                    <button type="button" class="sh-reaction-emoji-btn" data-set-reaction="${
-                      post.post_id
-                    }:${key}" title="${escapeHtml(t(r.labelKey))}">
-                      ${r.emoji}
-                    </button>`
-                    )
-                    .join("")}
-                  <button type="button" class="sh-reaction-emoji-btn sh-reaction-plus" data-open-reaction-sheet="${
+          <div class="sh-post-actions">
+            <div class="sh-reaction-wrap">
+              <div class="sh-reaction-tray">
+                ${Object.entries(REACTION_MAP)
+                  .map(
+                    ([key, r]) => `
+                  <button type="button" class="sh-reaction-emoji-btn" data-set-reaction="${
                     post.post_id
-                  }" title="المزيد من التفاعلات" aria-label="المزيد من التفاعلات">
-                    <i class="bi bi-plus-lg"></i>
-                  </button>
-                </div>
-                <button type="button" class="btn sh-post-action-btn w-100 ${
-                  reactMeta ? reactMeta.cls : ""
-                }" data-toggle-like="${post.post_id}">
-                  <span class="me-1">${reactMeta ? reactMeta.emoji : '<i class="bi bi-hand-thumbs-up"></i>'}</span>
-                  <span class="d-none d-sm-inline">${escapeHtml(
-                    reactMeta ? t(reactMeta.labelKey) : t("likeBtn")
-                  )}</span>
+                  }:${key}" title="${escapeHtml(t(r.labelKey))}">
+                    ${r.emoji}
+                  </button>`
+                  )
+                  .join("")}
+                <button type="button" class="sh-reaction-emoji-btn sh-reaction-plus" data-open-reaction-sheet="${
+                  post.post_id
+                }" title="المزيد من التفاعلات" aria-label="المزيد من التفاعلات">
+                  <i class="bi bi-plus-lg"></i>
                 </button>
               </div>
-            </div>
-            <div class="col-3">
-              <button type="button" class="btn sh-post-action-btn w-100" data-toggle-comments="${post.post_id}">
-                <i class="bi bi-chat-dots me-1"></i>
-                <span class="d-none d-sm-inline">${escapeHtml(t("commentBtn"))}</span>
+              <button type="button" class="sh-post-action ${
+                reactMeta ? reactMeta.cls : ""
+              }" data-toggle-like="${post.post_id}">
+                <span class="sh-post-action__icon">${
+                  reactMeta ? reactMeta.emoji : '<i class="bi bi-hand-thumbs-up"></i>'
+                }</span>
+                <span class="sh-post-action__count">${fmtCount(post.likesCount)}</span>
               </button>
             </div>
-            <div class="col-3">
-              <button type="button" class="btn sh-post-action-btn w-100 ${
-                post.savedByMe ? "saved" : ""
-              }" data-toggle-save="${post.post_id}">
-                <i class="bi ${post.savedByMe ? "bi-bookmark-fill" : "bi-bookmark"} me-1"></i>
-                <span class="d-none d-sm-inline">${escapeHtml(post.savedByMe ? t("savedBtn") : t("saveBtn"))}</span>
-              </button>
-            </div>
-            <div class="col-3">
-              <button type="button" class="btn sh-post-action-btn w-100" data-open-share="${post.post_id}">
-                <i class="bi bi-share me-1"></i>
-                <span class="d-none d-sm-inline">${escapeHtml(t("shareBtn"))}</span>
-              </button>
-            </div>
+
+            <button type="button" class="sh-post-action" data-toggle-comments="${post.post_id}">
+              <i class="bi bi-chat-dots"></i>
+              <span class="sh-post-action__count">${fmtCount(post.comments.length)}</span>
+            </button>
+
+            <button type="button" class="sh-post-action" data-open-share="${post.post_id}">
+              <i class="bi bi-share"></i>
+              <span class="sh-post-action__count">${fmtCount(post.sharesCount || post.shares || 0)}</span>
+            </button>
+
+            <button type="button" class="sh-post-action ${post.savedByMe ? "saved" : ""}" data-toggle-save="${
+              post.post_id
+            }" aria-label="${escapeHtml(post.savedByMe ? t("savedBtn") : t("saveBtn"))}">
+              <i class="bi ${post.savedByMe ? "bi-bookmark-fill" : "bi-bookmark"}"></i>
+            </button>
+
+            ${renderPostReactionStackHtml(post)}
           </div>
 
           <div class="mt-3 pt-3 border-top ${commentsOpen ? "" : "d-none"}" id="comments-box-${post.post_id}">

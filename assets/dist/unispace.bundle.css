@@ -8742,3 +8742,97 @@ html[data-bs-theme] .sh-avatar.text-white .sh-avatar-initials {
   pointer-events: none;
 }
 
+
+/* =========================================================
+   n.32 the post action row, Facebook pattern
+   ---------------------------------------------------------
+   One flat row under the post: icon plus count, no boxes, no pills, no
+   labels. Reading from the start in RTL: the reaction, the comments, the
+   share, the bookmark with no count, then the stack of reaction circles at
+   the far end. A single hairline separates it from the post body.
+   ========================================================= */
+
+.sh-post-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(27, 36, 82, 0.12);
+}
+
+html[data-bs-theme="dark"] .sh-post-actions {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.sh-post-actions .sh-post-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sh-post-actions .sh-post-action:hover,
+.sh-post-actions .sh-post-action:focus-visible {
+  background: rgba(59, 70, 242, 0.08);
+}
+
+.sh-post-actions .sh-post-action .bi {
+  font-size: 1.05rem;
+}
+
+.sh-post-actions .sh-post-action__count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.sh-post-actions .sh-post-action.liked {
+  color: #3b46f2;
+}
+
+.sh-post-actions .sh-reaction-wrap {
+  margin: 0;
+}
+
+.sh-post-actions .sh-reaction-emoji-stack {
+  margin-inline-start: auto;
+}
+
+/* n.31 the two composer chips shrank below their text and the label broke
+   onto two lines. The chip now sizes to its text and never wraps; if the
+   pair no longer fits the row, the chip group scrolls sideways instead of
+   squeezing, wrapping or clipping a label. */
+@media (max-width: 575.98px) {
+  html[data-bs-theme] .sh-composer-select--btn {
+    flex: 0 0 auto !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+
+  html[data-bs-theme] .sh-composer-select--btn > span {
+    white-space: nowrap !important;
+  }
+
+  html[data-bs-theme] .sh-composer-footer > div:last-child {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html[data-bs-theme] .sh-composer-footer > div:last-child::-webkit-scrollbar {
+    display: none;
+  }
+}
+
