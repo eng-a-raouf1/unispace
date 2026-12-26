@@ -24,6 +24,21 @@ window.StudentHub.Modules.FeedEvents = (() => {
     clearFieldValidation
   } = UI;
 
+  /* The composer's two chips are ours now: a native <select> opens the
+     Android system dialog, which draws itself in Material colours that are
+     not the product palette and cannot be styled from here. */
+  const POST_TYPE_ITEMS = [
+    { value: "question", key: "typeQuestion" },
+    { value: "summary", key: "typeSummary" },
+    { value: "academic", key: "typeAcademic" },
+    { value: "social", key: "typeSocial" }
+  ];
+  const VISIBILITY_ITEMS = [
+    { value: "public", key: "visPublic" },
+    { value: "friends", key: "visFriends" },
+    { value: "group", key: "visGroup" }
+  ];
+
   function resetFeedFilters(renderAll) {
     const s = Store.state;
     const searchInput = document.getElementById("global-search-input");
@@ -51,6 +66,38 @@ window.StudentHub.Modules.FeedEvents = (() => {
      registers). It closes itself, on the next tap outside, or when a
      reaction is picked. */
   let trayTimer = 0;
+
+  /* One control, two gestures: a tap likes the post straight away, a hold
+     opens the reaction row so a different emoji can be picked. The click that
+     follows a hold is swallowed, so a long press never likes as well. */
+  let pressTimer = 0;
+  let suppressLikeClick = false;
+  let pressStart = null;
+
+  document.addEventListener("pointerdown", (e) => {
+    const btn = e.target.closest("[data-toggle-like]");
+    if (!btn) return;
+    suppressLikeClick = false;
+    pressStart = { x: e.clientX, y: e.clientY };
+    window.clearTimeout(pressTimer);
+    pressTimer = window.setTimeout(() => {
+      suppressLikeClick = true;
+      openReactionTray(Number(btn.dataset.toggleLike));
+    }, 420);
+  });
+
+  function endLikePress(e) {
+    if (pressStart && (Math.abs(e.clientX - pressStart.x) > 12 || Math.abs(e.clientY - pressStart.y) > 12)) {
+      suppressLikeClick = false;
+    }
+    window.clearTimeout(pressTimer);
+    pressStart = null;
+  }
+  document.addEventListener("pointerup", endLikePress);
+  document.addEventListener("pointercancel", endLikePress);
+  document.addEventListener("contextmenu", (e) => {
+    if (e.target.closest("[data-toggle-like]")) e.preventDefault();
+  });
 
   function closeReactionTrays(except) {
     document.querySelectorAll(".sh-reaction-wrap.tray-open").forEach((w) => {
@@ -457,11 +504,61 @@ window.StudentHub.Modules.FeedEvents = (() => {
 
       const likeBtn = e.target.closest("[data-toggle-like]");
       if (likeBtn) {
+        if (suppressLikeClick) {
+          suppressLikeClick = false;
+          return;
+        }
         const pid = Number(likeBtn.dataset.toggleLike);
         await Services.Feed.reactToPost(pid, "like");
         renderAll();
         animatePop(document.querySelector(`[data-toggle-like="${pid}"]`));
-        openReactionTray(pid);
+        return;
+      }
+
+      const reactionSheetBtn = e.target.closest("[data-open-reaction-sheet]");
+      if (reactionSheetBtn) {
+        const pid = Number(reactionSheetBtn.dataset.openReactionSheet);
+        const post = s.data.posts.find((p) => p.post_id === pid);
+        const current = post?.myReaction || (post?.likedByMe ? "like" : null);
+        window.clearTimeout(trayTimer);
+        closeReactionTrays();
+        Modules.Picker.open({
+          grid: true,
+          items: Object.entries(window.StudentHub.Config.REACTION_MAP).map(([k, r]) => ({
+            value: k,
+            label: t(r.labelKey),
+            emoji: r.emoji,
+            selected: current === k
+          })),
+          onPick: async (key) => {
+            await Services.Feed.reactToPost(pid, key);
+            renderAll();
+            animatePop(document.querySelector(`[data-toggle-like="${pid}"]`));
+          }
+        });
+        return;
+      }
+
+      const pickerSelectBtn = e.target.closest("[data-picker-select]");
+      if (pickerSelectBtn) {
+        const id = pickerSelectBtn.dataset.pickerSelect;
+        const hidden = document.getElementById(id);
+        const items = id === "new-post-type" ? POST_TYPE_ITEMS : VISIBILITY_ITEMS;
+        Modules.Picker.open({
+          title: pickerSelectBtn.getAttribute("aria-label") || "",
+          items: items.map((it) => ({ value: it.value, label: t(it.key), selected: hidden?.value === it.value })),
+          onPick: (value) => {
+            const chosen = items.find((x) => x.value === value);
+            if (!chosen || !hidden) return;
+            hidden.value = value;
+            const label = document.querySelector(`[data-picker-label="${id}"]`);
+            if (label) {
+              label.textContent = t(chosen.key);
+              label.setAttribute("data-i18n", chosen.key);
+            }
+            hidden.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
         return;
       }
 

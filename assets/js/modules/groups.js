@@ -8,7 +8,8 @@ window.StudentHub.Modules = window.StudentHub.Modules || {};
 window.StudentHub.Modules.Groups = (() => {
   "use strict";
 
-  const { t, loc, escapeHtml, renderEmptyState } = window.StudentHub.UI;
+  const { t, loc, fileNameHtml,
+    escapeHtml, renderEmptyState } = window.StudentHub.UI;
   const store = () => window.StudentHub.Store.state;
 
   function renderGroupDetail(groupId) {
@@ -152,7 +153,7 @@ window.StudentHub.Modules.Groups = (() => {
                               <i class="bi bi-file-earmark-pdf-fill fs-4"></i>
                             </span>
                             <div class="min-w-0 flex-grow-1">
-                              <div class="fw-bold small sh-break-filename">${escapeHtml(pdf.title)}</div>
+                              <div class="fw-bold small sh-break-filename" dir="auto">${fileNameHtml(pdf.title)}</div>
                               <div class="x-small text-body-secondary">
                                 ${escapeHtml(pdf.size)} • ${escapeHtml(t("pdfUploadedBy"))} ${escapeHtml(
                                   loc(pdf.uploader)

@@ -9,7 +9,8 @@ window.StudentHub.Modules.Feed = (() => {
   "use strict";
 
   const { REACTION_MAP } = window.StudentHub.Config;
-  const { t, loc, escapeHtml, sanitizeUrl, sanitizeColor, getPostAvatarHtml, renderEmptyState } =
+  const { t, loc, fileNameHtml,
+    escapeHtml, sanitizeUrl, sanitizeColor, getPostAvatarHtml, renderEmptyState } =
     window.StudentHub.UI;
   const store = () => window.StudentHub.Store.state;
 
@@ -118,7 +119,7 @@ window.StudentHub.Modules.Feed = (() => {
            <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
              <i class="bi bi-file-earmark-pdf-fill text-primary fs-4 flex-shrink-0"></i>
              <div class="min-w-0 flex-grow-1">
-               <div class="small fw-semibold sh-break-filename">${escapeHtml(post.attachment.name)}</div>
+               <div class="small fw-semibold sh-break-filename" dir="auto">${fileNameHtml(post.attachment.name)}</div>
                <div class="x-small text-body-secondary"><span class="sh-file-size">${escapeHtml(post.attachment.size)}</span></div>
              </div>
            </div>
@@ -299,6 +300,11 @@ window.StudentHub.Modules.Feed = (() => {
                     </button>`
                     )
                     .join("")}
+                  <button type="button" class="sh-reaction-emoji-btn sh-reaction-plus" data-open-reaction-sheet="${
+                    post.post_id
+                  }" title="المزيد من التفاعلات" aria-label="المزيد من التفاعلات">
+                    <i class="bi bi-plus-lg"></i>
+                  </button>
                 </div>
                 <button type="button" class="btn sh-post-action-btn w-100 ${
                   reactMeta ? reactMeta.cls : ""
@@ -877,7 +883,7 @@ window.StudentHub.Modules.Feed = (() => {
         <div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1">
           ${previewInner}
           <div class="min-w-0 flex-grow-1">
-            <div class="small fw-semibold sh-break-filename">${escapeHtml(att.name)}</div>
+            <div class="small fw-semibold sh-break-filename" dir="auto">${fileNameHtml(att.name)}</div>
             <div class="x-small text-body-secondary"><span class="sh-file-size">${escapeHtml(att.size)}</span></div>
           </div>
         </div>

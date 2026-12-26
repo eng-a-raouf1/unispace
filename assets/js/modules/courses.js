@@ -9,7 +9,8 @@ window.StudentHub.Modules.Courses = (() => {
   "use strict";
 
   const { Store, UI, Modules } = window.StudentHub;
-  const { t, loc, escapeHtml, renderEmptyState, showToast } = UI;
+  const { t, loc, fileNameHtml,
+    escapeHtml, renderEmptyState, showToast } = UI;
 
   function renderCourseDetail(courseId) {
     const s = Store.state;
@@ -51,7 +52,7 @@ window.StudentHub.Modules.Courses = (() => {
                     <div class="d-flex align-items-center gap-2 min-w-0">
                       <i class="bi bi-file-earmark-pdf-fill text-primary fs-5 flex-shrink-0"></i>
                       <div class="min-w-0">
-                        <div class="small fw-bold sh-break-filename">${escapeHtml(r.title)}</div>
+                        <div class="small fw-bold sh-break-filename" dir="auto">${fileNameHtml(r.title)}</div>
                         <div class="x-small text-body-secondary">${escapeHtml(r.size)}</div>
                       </div>
                     </div>

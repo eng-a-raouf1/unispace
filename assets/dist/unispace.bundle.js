@@ -1103,7 +1103,7 @@ window.StudentHub.MockData = function createInitialData() {
         createdAt: { ar: "منذ 12 دقيقة", en: "12m ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#1b2452,#d8a02a)",
+        bg: "linear-gradient(135deg,#1b2452,#3b46f2)",
         caption: {
           ar: "الحالة الثانية: مراجعة سريعة لخوارزميات الـ Graph Traversal قبل الكويز غداً 🧠💡",
           en: "Story 2: Quick review on Graph Traversal algorithms before tomorrow's quiz 🧠💡"
@@ -1155,7 +1155,7 @@ window.StudentHub.MockData = function createInitialData() {
         createdAt: { ar: "منذ ساعة", en: "1h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#7c3aed,#db2777)",
+        bg: "linear-gradient(135deg,#3b46f2,#2635d9)",
         caption: {
           ar: "تجربة معمل الـ Embedded Systems النهارده بالـ ESP32 شغالة 100% ⚡🔧",
           en: "Today's Embedded Systems lab demo with ESP32 is working 100% ⚡🔧"
@@ -1177,7 +1177,7 @@ window.StudentHub.MockData = function createInitialData() {
         createdAt: { ar: "منذ 3 ساعات", en: "3h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#1b2452,#d8a02a)",
+        bg: "linear-gradient(135deg,#1b2452,#3b46f2)",
         caption: {
           ar: "قهوة الصباح في المكتبة المركزية قبل محاضرة الساعة 10 ☕📖",
           en: "Morning coffee at the Central Library before the 10 AM lecture ☕📖"
@@ -1199,7 +1199,7 @@ window.StudentHub.MockData = function createInitialData() {
         createdAt: { ar: "منذ 4 ساعات", en: "4h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#1b2452,#d8a02a)",
+        bg: "linear-gradient(135deg,#1b2452,#3b46f2)",
         caption: {
           ar: "تجهيز برزنتيشن مشروع التخرج قبل مناقشة السيمنار غداً 🎓💻",
           en: "Polishing our graduation project slides before tomorrow's seminar 🎓💻"
@@ -1281,7 +1281,7 @@ window.StudentHub.MockData = function createInitialData() {
         createdAt: { ar: "منذ ساعتين", en: "2h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#1b2452,#c68f1c)",
+        bg: "linear-gradient(135deg,#111111,#2635d9)",
         caption: {
           ar: "تحديث فريق التخرج: انتهينا من تجربة واجهة UniSpace الجديدة 🚀✨",
           en: "Grad project update: just wrapped up testing the new UniSpace UI 🚀✨"
@@ -3062,6 +3062,16 @@ window.StudentHub.UI = (() => {
     return dict[key] ?? key;
   };
 
+  /* A file name may wrap, but never between its last dot and the extension:
+     "DSA_Trees_Midterm_Summary_2026." / "pdf" reads as two strings. The base
+     stays breakable, the extension is one unbreakable run. */
+  const fileNameHtml = (name) => {
+    const s = String(name ?? "");
+    const m = s.match(/^(.*?)(\.[A-Za-z0-9]{1,6})$/);
+    if (!m) return escapeHtml(s);
+    return `<span class="sh-fname-base">${escapeHtml(m[1])}</span><span class="sh-fname-ext">${escapeHtml(m[2])}</span>`;
+  };
+
   const loc = (val) => {
     if (val == null) return "";
     if (typeof val === "string") return val;
@@ -3389,6 +3399,7 @@ window.StudentHub.UI = (() => {
   return {
     t,
     loc,
+    fileNameHtml,
     escapeHtml,
     sanitizeText,
     sanitizeUrl,
@@ -6489,6 +6500,101 @@ window.StudentHub.Modules.Stories = (() => {
 })();
 
 
+/* ==== assets/js/modules/picker.js ==== */
+/* =========================================================
+   In-app picker sheet
+   ---------------------------------------------------------
+   One component for the choices that used to open a native <select>:
+   the composer's post type and visibility, and the full reaction list.
+   A native select on Android draws its own Material dialog in system
+   colours (#232A30 surface, #78CEFD radio), which no CSS of ours can
+   reach and which is not the product palette. This sheet is ours.
+   ========================================================= */
+
+window.StudentHub = window.StudentHub || {};
+window.StudentHub.Modules = window.StudentHub.Modules || {};
+
+window.StudentHub.Modules.Picker = (() => {
+  "use strict";
+
+  const esc = (v) =>
+    String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  let root = null;
+  let titleEl = null;
+  let listEl = null;
+  let onPick = null;
+  let lastFocus = null;
+
+  function ensure() {
+    if (root) return;
+    root = document.createElement("div");
+    root.className = "sh-picker";
+    root.innerHTML = `
+      <div class="sh-picker__backdrop" data-picker-close="1"></div>
+      <div class="sh-picker__panel" role="dialog" aria-modal="true">
+        <div class="sh-picker__grabber"></div>
+        <div class="sh-picker__title"></div>
+        <div class="sh-picker__list"></div>
+      </div>`;
+    document.body.appendChild(root);
+    titleEl = root.querySelector(".sh-picker__title");
+    listEl = root.querySelector(".sh-picker__list");
+    root.addEventListener("click", (e) => {
+      if (e.target.closest("[data-picker-close]")) {
+        close();
+        return;
+      }
+      const item = e.target.closest("[data-picker-value]");
+      if (!item) return;
+      const cb = onPick;
+      const value = item.dataset.pickerValue;
+      close();
+      if (cb) cb(value);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
+  }
+
+  function close() {
+    if (!root) return;
+    root.classList.remove("is-open");
+    document.body.classList.remove("sh-picker-open");
+    onPick = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function open({ title = "", items = [], grid = false, onPick: cb = null } = {}) {
+    ensure();
+    lastFocus = document.activeElement;
+    onPick = cb;
+    titleEl.textContent = title;
+    titleEl.classList.toggle("d-none", !title);
+    listEl.className = "sh-picker__list" + (grid ? " sh-picker__list--grid" : "");
+    listEl.innerHTML = items
+      .map((it) =>
+        grid
+          ? `<button type="button" class="sh-picker__cell${it.selected ? " is-selected" : ""}" data-picker-value="${esc(
+              it.value
+            )}" title="${esc(it.label)}" aria-label="${esc(it.label)}"><span class="sh-picker__emoji">${
+              it.emoji
+            }</span></button>`
+          : `<button type="button" class="sh-picker__row${it.selected ? " is-selected" : ""}" data-picker-value="${esc(
+              it.value
+            )}"><span class="sh-picker__label">${esc(it.label)}</span>${
+              it.selected ? '<i class="bi bi-check2 sh-picker__check"></i>' : ""
+            }</button>`
+      )
+      .join("");
+    root.classList.add("is-open");
+    document.body.classList.add("sh-picker-open");
+  }
+
+  return { open, close };
+})();
+
+
 /* ==== assets/js/modules/feed.js ==== */
 /* =========================================================
    News Feed, Sidebars, Post Cards & Share Modal Module
@@ -6501,7 +6607,8 @@ window.StudentHub.Modules.Feed = (() => {
   "use strict";
 
   const { REACTION_MAP } = window.StudentHub.Config;
-  const { t, loc, escapeHtml, sanitizeUrl, sanitizeColor, getPostAvatarHtml, renderEmptyState } =
+  const { t, loc, fileNameHtml,
+    escapeHtml, sanitizeUrl, sanitizeColor, getPostAvatarHtml, renderEmptyState } =
     window.StudentHub.UI;
   const store = () => window.StudentHub.Store.state;
 
@@ -6610,7 +6717,7 @@ window.StudentHub.Modules.Feed = (() => {
            <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
              <i class="bi bi-file-earmark-pdf-fill text-primary fs-4 flex-shrink-0"></i>
              <div class="min-w-0 flex-grow-1">
-               <div class="small fw-semibold sh-break-filename">${escapeHtml(post.attachment.name)}</div>
+               <div class="small fw-semibold sh-break-filename" dir="auto">${fileNameHtml(post.attachment.name)}</div>
                <div class="x-small text-body-secondary"><span class="sh-file-size">${escapeHtml(post.attachment.size)}</span></div>
              </div>
            </div>
@@ -6791,6 +6898,11 @@ window.StudentHub.Modules.Feed = (() => {
                     </button>`
                     )
                     .join("")}
+                  <button type="button" class="sh-reaction-emoji-btn sh-reaction-plus" data-open-reaction-sheet="${
+                    post.post_id
+                  }" title="المزيد من التفاعلات" aria-label="المزيد من التفاعلات">
+                    <i class="bi bi-plus-lg"></i>
+                  </button>
                 </div>
                 <button type="button" class="btn sh-post-action-btn w-100 ${
                   reactMeta ? reactMeta.cls : ""
@@ -7369,7 +7481,7 @@ window.StudentHub.Modules.Feed = (() => {
         <div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1">
           ${previewInner}
           <div class="min-w-0 flex-grow-1">
-            <div class="small fw-semibold sh-break-filename">${escapeHtml(att.name)}</div>
+            <div class="small fw-semibold sh-break-filename" dir="auto">${fileNameHtml(att.name)}</div>
             <div class="x-small text-body-secondary"><span class="sh-file-size">${escapeHtml(att.size)}</span></div>
           </div>
         </div>
@@ -7450,7 +7562,8 @@ window.StudentHub.Modules = window.StudentHub.Modules || {};
 window.StudentHub.Modules.Groups = (() => {
   "use strict";
 
-  const { t, loc, escapeHtml, renderEmptyState } = window.StudentHub.UI;
+  const { t, loc, fileNameHtml,
+    escapeHtml, renderEmptyState } = window.StudentHub.UI;
   const store = () => window.StudentHub.Store.state;
 
   function renderGroupDetail(groupId) {
@@ -7594,7 +7707,7 @@ window.StudentHub.Modules.Groups = (() => {
                               <i class="bi bi-file-earmark-pdf-fill fs-4"></i>
                             </span>
                             <div class="min-w-0 flex-grow-1">
-                              <div class="fw-bold small sh-break-filename">${escapeHtml(pdf.title)}</div>
+                              <div class="fw-bold small sh-break-filename" dir="auto">${fileNameHtml(pdf.title)}</div>
                               <div class="x-small text-body-secondary">
                                 ${escapeHtml(pdf.size)} • ${escapeHtml(t("pdfUploadedBy"))} ${escapeHtml(
                                   loc(pdf.uploader)
@@ -7851,7 +7964,8 @@ window.StudentHub.Modules.Courses = (() => {
   "use strict";
 
   const { Store, UI, Modules } = window.StudentHub;
-  const { t, loc, escapeHtml, renderEmptyState, showToast } = UI;
+  const { t, loc, fileNameHtml,
+    escapeHtml, renderEmptyState, showToast } = UI;
 
   function renderCourseDetail(courseId) {
     const s = Store.state;
@@ -7893,7 +8007,7 @@ window.StudentHub.Modules.Courses = (() => {
                     <div class="d-flex align-items-center gap-2 min-w-0">
                       <i class="bi bi-file-earmark-pdf-fill text-primary fs-5 flex-shrink-0"></i>
                       <div class="min-w-0">
-                        <div class="small fw-bold sh-break-filename">${escapeHtml(r.title)}</div>
+                        <div class="small fw-bold sh-break-filename" dir="auto">${fileNameHtml(r.title)}</div>
                         <div class="x-small text-body-secondary">${escapeHtml(r.size)}</div>
                       </div>
                     </div>
@@ -9566,7 +9680,8 @@ window.StudentHub.Modules = window.StudentHub.Modules || {};
 window.StudentHub.Modules.Messenger = (() => {
   "use strict";
 
-  const { t, loc, escapeHtml, sanitizeUrl, sanitizeColor, getUnreadCountForPeer, getLastMsgPreview } =
+  const { t, loc, fileNameHtml,
+    escapeHtml, sanitizeUrl, sanitizeColor, getUnreadCountForPeer, getLastMsgPreview } =
     window.StudentHub.UI;
   const store = () => window.StudentHub.Store.state;
   const persist = () => window.StudentHub.Store.saveState?.();
@@ -9635,7 +9750,7 @@ window.StudentHub.Modules.Messenger = (() => {
             <div class="d-flex align-items-center gap-2 p-2 rounded-3 bg-body-tertiary border sh-attach-card">
               <i class="bi ${icon} flex-shrink-0"></i>
               <div class="overflow-hidden flex-grow-1 min-w-0">
-                <div class="x-small fw-semibold sh-break-filename" dir="auto">${escapeHtml(att.name)}</div>
+                <div class="x-small fw-semibold sh-break-filename" dir="auto">${fileNameHtml(att.name)}</div>
                 <div class="x-small text-body-secondary" dir="ltr">${escapeHtml(att.size || "")}</div>
               </div>
             </div>`;
@@ -9689,7 +9804,7 @@ window.StudentHub.Modules.Messenger = (() => {
               bodyHtml += `
                 <div class="p-2 rounded bg-dark bg-opacity-10 border border-white border-opacity-25 mb-1 d-flex flex-wrap align-items-center gap-2 x-small sh-attach-card">
                   <i class="bi bi-camera-video-fill fs-6 flex-shrink-0"></i>
-                  <span class="fw-semibold sh-break-filename min-w-0" dir="auto" style="flex:1 1 130px">${escapeHtml(att.name)}</span>
+                  <span class="fw-semibold sh-break-filename min-w-0" dir="auto" style="flex:1 1 130px">${fileNameHtml(att.name)}</span>
                   <span class="opacity-75 flex-shrink-0 sh-file-size" dir="ltr">(${escapeHtml(att.size)})</span>
                 </div>`;
             }
@@ -9699,7 +9814,7 @@ window.StudentHub.Modules.Messenger = (() => {
             bodyHtml += `
               <div class="p-2 rounded bg-dark bg-opacity-10 border border-white border-opacity-25 mb-1 d-flex flex-wrap align-items-center gap-2 x-small sh-attach-card">
                 <i class="bi bi-paperclip fs-6 flex-shrink-0"></i>
-                <span class="fw-semibold sh-break-filename min-w-0" dir="auto" style="flex:1 1 130px">${escapeHtml(att.name)}</span>
+                <span class="fw-semibold sh-break-filename min-w-0" dir="auto" style="flex:1 1 130px">${fileNameHtml(att.name)}</span>
                 <span class="opacity-75 flex-shrink-0 sh-file-size" dir="ltr">(${escapeHtml(att.size)})</span>
               </div>`;
           }
@@ -13103,6 +13218,21 @@ window.StudentHub.Modules.FeedEvents = (() => {
     clearFieldValidation
   } = UI;
 
+  /* The composer's two chips are ours now: a native <select> opens the
+     Android system dialog, which draws itself in Material colours that are
+     not the product palette and cannot be styled from here. */
+  const POST_TYPE_ITEMS = [
+    { value: "question", key: "typeQuestion" },
+    { value: "summary", key: "typeSummary" },
+    { value: "academic", key: "typeAcademic" },
+    { value: "social", key: "typeSocial" }
+  ];
+  const VISIBILITY_ITEMS = [
+    { value: "public", key: "visPublic" },
+    { value: "friends", key: "visFriends" },
+    { value: "group", key: "visGroup" }
+  ];
+
   function resetFeedFilters(renderAll) {
     const s = Store.state;
     const searchInput = document.getElementById("global-search-input");
@@ -13130,6 +13260,38 @@ window.StudentHub.Modules.FeedEvents = (() => {
      registers). It closes itself, on the next tap outside, or when a
      reaction is picked. */
   let trayTimer = 0;
+
+  /* One control, two gestures: a tap likes the post straight away, a hold
+     opens the reaction row so a different emoji can be picked. The click that
+     follows a hold is swallowed, so a long press never likes as well. */
+  let pressTimer = 0;
+  let suppressLikeClick = false;
+  let pressStart = null;
+
+  document.addEventListener("pointerdown", (e) => {
+    const btn = e.target.closest("[data-toggle-like]");
+    if (!btn) return;
+    suppressLikeClick = false;
+    pressStart = { x: e.clientX, y: e.clientY };
+    window.clearTimeout(pressTimer);
+    pressTimer = window.setTimeout(() => {
+      suppressLikeClick = true;
+      openReactionTray(Number(btn.dataset.toggleLike));
+    }, 420);
+  });
+
+  function endLikePress(e) {
+    if (pressStart && (Math.abs(e.clientX - pressStart.x) > 12 || Math.abs(e.clientY - pressStart.y) > 12)) {
+      suppressLikeClick = false;
+    }
+    window.clearTimeout(pressTimer);
+    pressStart = null;
+  }
+  document.addEventListener("pointerup", endLikePress);
+  document.addEventListener("pointercancel", endLikePress);
+  document.addEventListener("contextmenu", (e) => {
+    if (e.target.closest("[data-toggle-like]")) e.preventDefault();
+  });
 
   function closeReactionTrays(except) {
     document.querySelectorAll(".sh-reaction-wrap.tray-open").forEach((w) => {
@@ -13536,11 +13698,61 @@ window.StudentHub.Modules.FeedEvents = (() => {
 
       const likeBtn = e.target.closest("[data-toggle-like]");
       if (likeBtn) {
+        if (suppressLikeClick) {
+          suppressLikeClick = false;
+          return;
+        }
         const pid = Number(likeBtn.dataset.toggleLike);
         await Services.Feed.reactToPost(pid, "like");
         renderAll();
         animatePop(document.querySelector(`[data-toggle-like="${pid}"]`));
-        openReactionTray(pid);
+        return;
+      }
+
+      const reactionSheetBtn = e.target.closest("[data-open-reaction-sheet]");
+      if (reactionSheetBtn) {
+        const pid = Number(reactionSheetBtn.dataset.openReactionSheet);
+        const post = s.data.posts.find((p) => p.post_id === pid);
+        const current = post?.myReaction || (post?.likedByMe ? "like" : null);
+        window.clearTimeout(trayTimer);
+        closeReactionTrays();
+        Modules.Picker.open({
+          grid: true,
+          items: Object.entries(window.StudentHub.Config.REACTION_MAP).map(([k, r]) => ({
+            value: k,
+            label: t(r.labelKey),
+            emoji: r.emoji,
+            selected: current === k
+          })),
+          onPick: async (key) => {
+            await Services.Feed.reactToPost(pid, key);
+            renderAll();
+            animatePop(document.querySelector(`[data-toggle-like="${pid}"]`));
+          }
+        });
+        return;
+      }
+
+      const pickerSelectBtn = e.target.closest("[data-picker-select]");
+      if (pickerSelectBtn) {
+        const id = pickerSelectBtn.dataset.pickerSelect;
+        const hidden = document.getElementById(id);
+        const items = id === "new-post-type" ? POST_TYPE_ITEMS : VISIBILITY_ITEMS;
+        Modules.Picker.open({
+          title: pickerSelectBtn.getAttribute("aria-label") || "",
+          items: items.map((it) => ({ value: it.value, label: t(it.key), selected: hidden?.value === it.value })),
+          onPick: (value) => {
+            const chosen = items.find((x) => x.value === value);
+            if (!chosen || !hidden) return;
+            hidden.value = value;
+            const label = document.querySelector(`[data-picker-label="${id}"]`);
+            if (label) {
+              label.textContent = t(chosen.key);
+              label.setAttribute("data-i18n", chosen.key);
+            }
+            hidden.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
         return;
       }
 

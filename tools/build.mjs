@@ -49,6 +49,7 @@ const JS_ORDER = [
   "assets/js/modules/layout.js",
   "assets/js/modules/navbar.js",
   "assets/js/modules/stories.js",
+  "assets/js/modules/picker.js",
   "assets/js/modules/feed.js",
   "assets/js/modules/groups.js",
   "assets/js/modules/courses.js",

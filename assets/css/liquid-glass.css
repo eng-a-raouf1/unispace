@@ -1417,3 +1417,221 @@ html[data-bs-theme] .sh-file-size {
   }
 }
 
+/* =========================================================
+   n.25 in-app picker sheet, and the composer chips as buttons
+   ---------------------------------------------------------
+   A native <select> opens the Android system dialog, drawn in Material
+   colours (#232A30 surface, #78CEFD radio) that are outside the palette and
+   cannot be styled from the page. These two chips and the full reaction list
+   use one sheet of ours instead.
+   ========================================================= */
+
+.sh-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 1085;
+  display: none;
+}
+
+.sh-picker.is-open {
+  display: block;
+}
+
+.sh-picker__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 14, 34, 0.52);
+}
+
+.sh-picker__panel {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  margin: 0 auto;
+  max-width: 560px;
+  max-height: 78dvh;
+  overflow: auto;
+  padding: 10px 14px 20px;
+  border-radius: 22px 22px 0 0;
+  background: #1b2452;
+  color: #f7f8fc;
+  box-shadow: 0 -18px 40px -24px rgba(6, 10, 30, 0.8);
+  animation: sh-picker-in 0.2s ease-out;
+}
+
+html[data-bs-theme="light"] .sh-picker__panel {
+  background: #f7f8fc;
+  color: #1b2452;
+  border: 1px solid rgba(27, 36, 82, 0.12);
+}
+
+.sh-picker__grabber {
+  width: 42px;
+  height: 4px;
+  margin: 4px auto 10px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+.sh-picker__title {
+  padding: 2px 8px 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0.82;
+}
+
+.sh-picker__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.95rem;
+  text-align: start;
+}
+
+.sh-picker__row + .sh-picker__row {
+  margin-top: 2px;
+}
+
+.sh-picker__row.is-selected {
+  background: rgba(59, 70, 242, 0.2);
+  color: #8e96fa;
+  font-weight: 700;
+}
+
+html[data-bs-theme="light"] .sh-picker__row.is-selected {
+  background: #dde0fe;
+  color: #2635d9;
+}
+
+.sh-picker__list--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+  gap: 8px;
+  padding: 6px 4px 4px;
+}
+
+.sh-picker__cell {
+  padding: 12px 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+html[data-bs-theme="light"] .sh-picker__cell {
+  border-color: rgba(27, 36, 82, 0.12);
+  background: #ffffff;
+}
+
+.sh-picker__cell.is-selected {
+  border-color: #3b46f2;
+  background: rgba(59, 70, 242, 0.16);
+}
+
+body.sh-picker-open {
+  overflow: hidden;
+}
+
+@keyframes sh-picker-in {
+  from {
+    transform: translateY(14px);
+    opacity: 0.6;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+html[data-bs-theme] .sh-reaction-plus {
+  color: #8e96fa;
+}
+
+/* The two chips were selects; they are buttons now, so they need the pill
+   surface the select used to get from Bootstrap. */
+html[data-bs-theme] .sh-composer-select--btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 32px;
+  padding-inline: 0.6rem !important;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+html[data-bs-theme="light"] .sh-composer-select--btn {
+  border-color: rgba(27, 36, 82, 0.14);
+  background: #ffffff;
+  color: #1b2452;
+}
+
+/* n.26 a file name may wrap, but the extension stays attached to the dot:
+   "DSA_Trees_Midterm_Summary_2026." / "pdf" reads as two strings. The base
+   can break anywhere, the ".pdf" run cannot break at all, so the wrap lands
+   before it. */
+html[data-bs-theme] .sh-fname-ext {
+  white-space: nowrap;
+}
+
+/* n.27 a file name is one line. Wrapping it put the extension on a line of
+   its own ("…_2026" then ".pdf"), which reads as two strings. It ellipsizes
+   instead, and the extension stays attached to the dot when the browser has
+   room to keep it. */
+html[data-bs-theme] .sh-break-filename {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* n.28 the base of a file name ellipsizes, the extension never does: the
+   reader always sees "DSA_Trees_Midterm_Summ….pdf" rather than losing the
+   ".pdf" off the end or orphaning it on a second line. */
+html[data-bs-theme] .sh-break-filename {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+html[data-bs-theme] .sh-fname-base {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-bs-theme] .sh-fname-ext {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* The ellipsis Chrome draws for the truncated base carries its own trailing
+   advance, so the dot read as if a space sat in front of it. Pulling the
+   extension back by that advance closes the gap: "….pdf" is one token. */
+html[data-bs-theme] .sh-fname-ext {
+  margin-inline-start: -0.18em;
+}
+
+/* n.29 avatar initials on a filled circle. `html[data-bs-theme] .sh-avatar`
+   sets the ink to the pale tint, which outranked the text-white the markup
+   carries, so a blue circle drew its initials in near-black at about 2:1.
+   Any avatar with a fill of its own keeps white initials. */
+html[data-bs-theme] .sh-avatar.text-white,
+html[data-bs-theme] .sh-avatar.text-white .sh-avatar-initials {
+  color: #ffffff !important;
+}

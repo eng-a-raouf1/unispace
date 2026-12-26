@@ -1100,7 +1100,7 @@ window.StudentHub.MockData = function createInitialData() {
         createdAt: { ar: "منذ 12 دقيقة", en: "12m ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#1b2452,#d8a02a)",
+        bg: "linear-gradient(135deg,#1b2452,#3b46f2)",
         caption: {
           ar: "الحالة الثانية: مراجعة سريعة لخوارزميات الـ Graph Traversal قبل الكويز غداً 🧠💡",
           en: "Story 2: Quick review on Graph Traversal algorithms before tomorrow's quiz 🧠💡"
@@ -1152,7 +1152,7 @@ window.StudentHub.MockData = function createInitialData() {
         createdAt: { ar: "منذ ساعة", en: "1h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#7c3aed,#db2777)",
+        bg: "linear-gradient(135deg,#3b46f2,#2635d9)",
         caption: {
           ar: "تجربة معمل الـ Embedded Systems النهارده بالـ ESP32 شغالة 100% ⚡🔧",
           en: "Today's Embedded Systems lab demo with ESP32 is working 100% ⚡🔧"
@@ -1174,7 +1174,7 @@ window.StudentHub.MockData = function createInitialData() {
         createdAt: { ar: "منذ 3 ساعات", en: "3h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#1b2452,#d8a02a)",
+        bg: "linear-gradient(135deg,#1b2452,#3b46f2)",
         caption: {
           ar: "قهوة الصباح في المكتبة المركزية قبل محاضرة الساعة 10 ☕📖",
           en: "Morning coffee at the Central Library before the 10 AM lecture ☕📖"
@@ -1196,7 +1196,7 @@ window.StudentHub.MockData = function createInitialData() {
         createdAt: { ar: "منذ 4 ساعات", en: "4h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#1b2452,#d8a02a)",
+        bg: "linear-gradient(135deg,#1b2452,#3b46f2)",
         caption: {
           ar: "تجهيز برزنتيشن مشروع التخرج قبل مناقشة السيمنار غداً 🎓💻",
           en: "Polishing our graduation project slides before tomorrow's seminar 🎓💻"
@@ -1278,7 +1278,7 @@ window.StudentHub.MockData = function createInitialData() {
         createdAt: { ar: "منذ ساعتين", en: "2h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#1b2452,#c68f1c)",
+        bg: "linear-gradient(135deg,#111111,#2635d9)",
         caption: {
           ar: "تحديث فريق التخرج: انتهينا من تجربة واجهة UniSpace الجديدة 🚀✨",
           en: "Grad project update: just wrapped up testing the new UniSpace UI 🚀✨"

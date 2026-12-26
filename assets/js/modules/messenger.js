@@ -9,7 +9,8 @@ window.StudentHub.Modules = window.StudentHub.Modules || {};
 window.StudentHub.Modules.Messenger = (() => {
   "use strict";
 
-  const { t, loc, escapeHtml, sanitizeUrl, sanitizeColor, getUnreadCountForPeer, getLastMsgPreview } =
+  const { t, loc, fileNameHtml,
+    escapeHtml, sanitizeUrl, sanitizeColor, getUnreadCountForPeer, getLastMsgPreview } =
     window.StudentHub.UI;
   const store = () => window.StudentHub.Store.state;
   const persist = () => window.StudentHub.Store.saveState?.();
@@ -78,7 +79,7 @@ window.StudentHub.Modules.Messenger = (() => {
             <div class="d-flex align-items-center gap-2 p-2 rounded-3 bg-body-tertiary border sh-attach-card">
               <i class="bi ${icon} flex-shrink-0"></i>
               <div class="overflow-hidden flex-grow-1 min-w-0">
-                <div class="x-small fw-semibold sh-break-filename" dir="auto">${escapeHtml(att.name)}</div>
+                <div class="x-small fw-semibold sh-break-filename" dir="auto">${fileNameHtml(att.name)}</div>
                 <div class="x-small text-body-secondary" dir="ltr">${escapeHtml(att.size || "")}</div>
               </div>
             </div>`;
@@ -132,7 +133,7 @@ window.StudentHub.Modules.Messenger = (() => {
               bodyHtml += `
                 <div class="p-2 rounded bg-dark bg-opacity-10 border border-white border-opacity-25 mb-1 d-flex flex-wrap align-items-center gap-2 x-small sh-attach-card">
                   <i class="bi bi-camera-video-fill fs-6 flex-shrink-0"></i>
-                  <span class="fw-semibold sh-break-filename min-w-0" dir="auto" style="flex:1 1 130px">${escapeHtml(att.name)}</span>
+                  <span class="fw-semibold sh-break-filename min-w-0" dir="auto" style="flex:1 1 130px">${fileNameHtml(att.name)}</span>
                   <span class="opacity-75 flex-shrink-0 sh-file-size" dir="ltr">(${escapeHtml(att.size)})</span>
                 </div>`;
             }
@@ -142,7 +143,7 @@ window.StudentHub.Modules.Messenger = (() => {
             bodyHtml += `
               <div class="p-2 rounded bg-dark bg-opacity-10 border border-white border-opacity-25 mb-1 d-flex flex-wrap align-items-center gap-2 x-small sh-attach-card">
                 <i class="bi bi-paperclip fs-6 flex-shrink-0"></i>
-                <span class="fw-semibold sh-break-filename min-w-0" dir="auto" style="flex:1 1 130px">${escapeHtml(att.name)}</span>
+                <span class="fw-semibold sh-break-filename min-w-0" dir="auto" style="flex:1 1 130px">${fileNameHtml(att.name)}</span>
                 <span class="opacity-75 flex-shrink-0 sh-file-size" dir="ltr">(${escapeHtml(att.size)})</span>
               </div>`;
           }

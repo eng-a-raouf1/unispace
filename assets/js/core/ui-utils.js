@@ -15,6 +15,16 @@ window.StudentHub.UI = (() => {
     return dict[key] ?? key;
   };
 
+  /* A file name may wrap, but never between its last dot and the extension:
+     "DSA_Trees_Midterm_Summary_2026." / "pdf" reads as two strings. The base
+     stays breakable, the extension is one unbreakable run. */
+  const fileNameHtml = (name) => {
+    const s = String(name ?? "");
+    const m = s.match(/^(.*?)(\.[A-Za-z0-9]{1,6})$/);
+    if (!m) return escapeHtml(s);
+    return `<span class="sh-fname-base">${escapeHtml(m[1])}</span><span class="sh-fname-ext">${escapeHtml(m[2])}</span>`;
+  };
+
   const loc = (val) => {
     if (val == null) return "";
     if (typeof val === "string") return val;
@@ -342,6 +352,7 @@ window.StudentHub.UI = (() => {
   return {
     t,
     loc,
+    fileNameHtml,
     escapeHtml,
     sanitizeText,
     sanitizeUrl,

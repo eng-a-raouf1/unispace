@@ -266,17 +266,14 @@
                   </div>
 
                   <div class="d-flex align-items-center gap-1 gap-sm-2 justify-content-end min-w-0">
-                    <select id="new-post-type" class="form-select form-select-sm sh-composer-select" aria-label="Post Type">
-                      <option value="question" data-i18n="typeQuestion">سؤال أكاديمي</option>
-                      <option value="summary" data-i18n="typeSummary">ملخص محاضرة</option>
-                      <option value="academic" data-i18n="typeAcademic">نقاش دراسي</option>
-                      <option value="social" data-i18n="typeSocial">نشاط طلابي</option>
-                    </select>
-                    <select id="new-post-visibility" class="form-select form-select-sm sh-composer-select" aria-label="Visibility">
-                      <option value="public" data-i18n="visPublic">عام (الجامعة)</option>
-                      <option value="friends" data-i18n="visFriends">الأصدقاء فقط</option>
-                      <option value="group" data-i18n="visGroup">مجموعة محددة</option>
-                    </select>
+                    <button type="button" class="btn btn-sm sh-composer-select sh-composer-select--btn" data-picker-select="new-post-type" aria-label="Post Type" aria-haspopup="dialog">
+                      <span data-picker-label="new-post-type" data-i18n="typeQuestion">سؤال أكاديمي</span>
+                    </button>
+                    <input type="hidden" id="new-post-type" value="question" />
+                    <button type="button" class="btn btn-sm sh-composer-select sh-composer-select--btn" data-picker-select="new-post-visibility" aria-label="Visibility" aria-haspopup="dialog">
+                      <span data-picker-label="new-post-visibility" data-i18n="visPublic">عام (الجامعة)</span>
+                    </button>
+                    <input type="hidden" id="new-post-visibility" value="public" />
                   </div>
                 </div>
 
