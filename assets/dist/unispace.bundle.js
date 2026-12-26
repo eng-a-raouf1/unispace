@@ -6899,46 +6899,6 @@ window.StudentHub.Modules.Feed = (() => {
           ${mediaHtml}
           ${attachHtml}
 
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 x-small text-body-secondary pb-2 mb-2 border-bottom">
-            <div class="d-flex align-items-center gap-1 flex-wrap">
-              ${
-                canViewPostStats(post)
-                  ? `<span class="sh-reaction-stack-badge d-inline-flex align-items-center gap-1">
-                       ${renderPostReactionStackHtml(post)}
-                       <span class="fw-semibold">${Number(post.likesCount || 0)}</span>
-                     </span>
-                     ${
-                       post.user_id === s.data.currentUser.user_id &&
-                       s.data.currentUser.preferences?.privacyShowPostStats === false
-                         ? `<span class="badge text-bg-secondary bg-opacity-25 text-body-secondary border ms-1 x-small">
-                              <i class="bi bi-lock-fill me-1"></i>${escapeHtml(t("statsOnlyYouBadge"))}
-                            </span>`
-                         : ""
-                     }`
-                  : renderPostReactionStackHtml(post)
-              }
-            </div>
-            <div class="d-flex align-items-center gap-3 flex-wrap">
-              <button type="button" class="btn btn-link p-0 x-small text-body-secondary text-decoration-none" data-toggle-comments="${
-                post.post_id
-              }">
-                ${post.comments.length} ${escapeHtml(t("commentsLabel"))}
-              </button>
-              ${
-                canViewPostStats(post)
-                  ? `<span class="d-inline-flex align-items-center gap-1">
-                       <i class="bi bi-share"></i>
-                       <span>${Number(post.sharesCount || 0)} ${escapeHtml(t("sharesWord"))}</span>
-                     </span>
-                     <span class="d-inline-flex align-items-center gap-1">
-                       <i class="bi bi-bookmark"></i>
-                       <span>${Number(post.savesCount || 0)} ${escapeHtml(t("savesWord"))}</span>
-                     </span>`
-                  : ""
-              }
-            </div>
-          </div>
-
           <div class="sh-post-actions">
             <div class="sh-reaction-wrap">
               <div class="sh-reaction-tray">

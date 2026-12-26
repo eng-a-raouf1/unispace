@@ -7119,7 +7119,7 @@ html[data-bs-theme] .sh-post-action-btn {
 html[data-bs-theme] .sh-pill:active,
 html[data-bs-theme] .sh-icon-btn:active,
 html[data-bs-theme] .sh-bottom-nav-item:active {
-  transform: scale(0.96);
+  transform: none;
 }
 
 /* 2.5 Toasts come in from the edge. */
@@ -7789,17 +7789,17 @@ html[data-bs-theme="light"] .btn-primary:hover {
 
 /* n.5 air: the reference breathes. Desktop only, light only. */
 @media (min-width: 1200px) {
-  html[data-bs-theme="light"] .container-xxl {
+  html[data-bs-theme] .container-xxl {
     padding-top: 2.6rem !important;
     padding-bottom: 2.6rem !important;
   }
-  html[data-bs-theme="light"] .sh-card > .card-body {
+  html[data-bs-theme] .sh-card > .card-body {
     padding: 1.5rem 1.6rem !important;
   }
-  html[data-bs-theme="light"] #student-subview-feed > .row > [class*="col-"] {
+  html[data-bs-theme] #student-subview-feed > .row > [class*="col-"] {
     padding-inline: 1.15rem !important;
   }
-  html[data-bs-theme="light"] .sh-card {
+  html[data-bs-theme] .sh-card {
     margin-bottom: 1.25rem !important;
   }
 }
@@ -8862,5 +8862,45 @@ html[data-bs-theme] .sh-attach-card .sh-file-size {
 
 html[data-bs-theme] .sh-attach-card .sh-file-size {
   flex: 0 0 auto;
+}
+
+/* n.33 the login page carried min-vh-100 on main underneath a 61px sticky
+   navbar, so the document was always exactly one navbar taller than the
+   viewport and the page scrolled on every desktop height. Main now fills
+   only what is left below the bar. */
+main.min-vh-100 {
+  min-height: calc(100vh - 61px) !important;
+}
+
+@media (max-width: 991.98px) {
+  main.min-vh-100 {
+    min-height: calc(100vh - 58px) !important;
+  }
+}
+
+/* n.34 the create-account button is a filled gradient, but it kept a 1px
+   border in a darker blue that drew a line along its bottom edge - read as
+   an underline under the link. The fill is the shape; the border goes. */
+html[data-bs-theme] #nav-register-btn {
+  border-color: transparent !important;
+}
+
+/* n.35 the top search was a pill inside a pill: the input kept its own
+   border, radius and fill inside the group that already draws one. The
+   group is the single bar; the input and its icon are transparent. */
+html[data-bs-theme] #sh-global-search-form .input-group > .form-control,
+html[data-bs-theme] #sh-global-search-form .input-group > .input-group-text {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-bs-theme] #sh-global-search-form .input-group > .form-control {
+  padding-inline: 0.35rem !important;
+}
+
+html[data-bs-theme] #sh-global-search-form .input-group > .input-group-text {
+  padding-inline-end: 0.15rem;
 }
 
