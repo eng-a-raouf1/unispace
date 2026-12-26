@@ -178,7 +178,7 @@ window.StudentHub.Store = (() => {
       profileAvatarDraft: "",
       profileCoverDraft: "",
       searchQuery: "",
-      openCommentPostIds: new Set([1001]),
+      openCommentPostIds: new Set(),
       data
     };
   };

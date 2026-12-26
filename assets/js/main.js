@@ -70,6 +70,12 @@
 
   function renderAll() {
     const page = getCurrentPageName();
+    /* Every re-render replaces the feed's DOM wholesale, which drops the
+       document's scroll position: liking a post, opening comments or sending a
+       comment threw the reader away from where they were. Remember the
+       position and put them back, as long as the render did not switch page or
+       tab. */
+    const scrollBefore = { page, tab: Store.state.studentTab, y: window.scrollY };
     Modules.Navbar?.renderNavbarUser();
     Modules.Navbar?.renderNotifications();
     Modules.Navbar?.renderMessagesDropdown();
@@ -98,6 +104,14 @@
     }
 
     Modules.Messenger?.renderFloatingChatDock();
+
+    if (
+      getCurrentPageName() === scrollBefore.page &&
+      Store.state.studentTab === scrollBefore.tab &&
+      window.scrollY !== scrollBefore.y
+    ) {
+      window.scrollTo(0, scrollBefore.y);
+    }
   }
 
   const router = {

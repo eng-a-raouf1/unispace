@@ -2981,7 +2981,7 @@ window.StudentHub.Store = (() => {
       profileAvatarDraft: "",
       profileCoverDraft: "",
       searchQuery: "",
-      openCommentPostIds: new Set([1001]),
+      openCommentPostIds: new Set(),
       data
     };
   };
@@ -9635,7 +9635,7 @@ window.StudentHub.Modules.Messenger = (() => {
             <div class="d-flex align-items-center gap-2 p-2 rounded-3 bg-body-tertiary border sh-attach-card">
               <i class="bi ${icon} flex-shrink-0"></i>
               <div class="overflow-hidden flex-grow-1 min-w-0">
-                <div class="x-small fw-semibold sh-break-filename">${escapeHtml(att.name)}</div>
+                <div class="x-small fw-semibold sh-break-filename" dir="auto">${escapeHtml(att.name)}</div>
                 <div class="x-small text-body-secondary" dir="ltr">${escapeHtml(att.size || "")}</div>
               </div>
             </div>`;
@@ -9689,8 +9689,8 @@ window.StudentHub.Modules.Messenger = (() => {
               bodyHtml += `
                 <div class="p-2 rounded bg-dark bg-opacity-10 border border-white border-opacity-25 mb-1 d-flex flex-wrap align-items-center gap-2 x-small sh-attach-card">
                   <i class="bi bi-camera-video-fill fs-6 flex-shrink-0"></i>
-                  <span class="fw-semibold sh-break-filename min-w-0" style="flex:1 1 130px">${escapeHtml(att.name)}</span>
-                  <span class="opacity-75 flex-shrink-0">(<span class="sh-file-size">${escapeHtml(att.size)}</span>)</span>
+                  <span class="fw-semibold sh-break-filename min-w-0" dir="auto" style="flex:1 1 130px">${escapeHtml(att.name)}</span>
+                  <span class="opacity-75 flex-shrink-0 sh-file-size" dir="ltr">(${escapeHtml(att.size)})</span>
                 </div>`;
             }
           } else if (att.type === "image" && sanitizeUrl(att.url)) {
@@ -9699,8 +9699,8 @@ window.StudentHub.Modules.Messenger = (() => {
             bodyHtml += `
               <div class="p-2 rounded bg-dark bg-opacity-10 border border-white border-opacity-25 mb-1 d-flex flex-wrap align-items-center gap-2 x-small sh-attach-card">
                 <i class="bi bi-paperclip fs-6 flex-shrink-0"></i>
-                <span class="fw-semibold sh-break-filename min-w-0" style="flex:1 1 130px">${escapeHtml(att.name)}</span>
-                <span class="opacity-75 flex-shrink-0">(<span class="sh-file-size">${escapeHtml(att.size)}</span>)</span>
+                <span class="fw-semibold sh-break-filename min-w-0" dir="auto" style="flex:1 1 130px">${escapeHtml(att.name)}</span>
+                <span class="opacity-75 flex-shrink-0 sh-file-size" dir="ltr">(${escapeHtml(att.size)})</span>
               </div>`;
           }
         }
@@ -9761,8 +9761,8 @@ window.StudentHub.Modules.Messenger = (() => {
             ${peerTinyAvatar}
             <div class="sh-chat-msg ${isMe ? "me" : "peer"} ${m.attachment && m.attachment.type === "voice" ? "sh-voice-msg" : ""} ${m.reaction ? "mb-2" : ""}">
               ${bodyHtml}
-              <div class="x-small opacity-75 mt-1 d-flex align-items-center justify-content-end gap-1">
-                <span>${escapeHtml(loc(m.time))}</span>
+              <div class="x-small opacity-75 mt-1 d-flex align-items-center justify-content-end gap-1 sh-msg-meta">
+                <span class="sh-msg-time" dir="ltr">${escapeHtml(loc(m.time))}</span>
                 ${readReceiptHtml}
               </div>
               ${reactPill}
@@ -10352,7 +10352,7 @@ window.StudentHub.Modules.Messenger = (() => {
               <div class="flex-grow-1 overflow-hidden">
                 <div class="d-flex justify-content-between align-items-center">
                   <span class="fw-bold small text-body text-truncate">${escapeHtml(loc(f.name))}</span>
-                  <span class="x-small text-body-secondary" data-chat-time="${f.user_id}">${
+                  <span class="x-small text-body-secondary sh-msg-time" dir="ltr" data-chat-time="${f.user_id}">${
                     last ? escapeHtml(loc(last.time)) : ""
                   }</span>
                 </div>
@@ -13643,6 +13643,18 @@ window.StudentHub.Modules.FeedEvents = (() => {
         });
         s.openCommentPostIds.add(pid);
         renderAll();
+        /* The re-render restores the scroll position, but the new comment can
+           sit below the fold. Move by the smallest amount that brings that one
+           comment into view, so the post stays where the reader left it. */
+        requestAnimationFrame(() => {
+          const bubbles = document.getElementById(`comments-box-${pid}`)?.querySelectorAll(".sh-comment-bubble");
+          const lastComment = bubbles && bubbles[bubbles.length - 1];
+          if (!lastComment) return;
+          const r = lastComment.getBoundingClientRect();
+          const vh = window.innerHeight;
+          if (r.bottom > vh - 12) window.scrollBy(0, r.bottom - vh + 12);
+          else if (r.top < 12) window.scrollBy(0, r.top - 12);
+        });
         showToast(t("toastCommentAdded"), "success");
         return;
       }
@@ -15599,6 +15611,12 @@ window.StudentHub.Modules.DemoTools = (() => {
 
   function renderAll() {
     const page = getCurrentPageName();
+    /* Every re-render replaces the feed's DOM wholesale, which drops the
+       document's scroll position: liking a post, opening comments or sending a
+       comment threw the reader away from where they were. Remember the
+       position and put them back, as long as the render did not switch page or
+       tab. */
+    const scrollBefore = { page, tab: Store.state.studentTab, y: window.scrollY };
     Modules.Navbar?.renderNavbarUser();
     Modules.Navbar?.renderNotifications();
     Modules.Navbar?.renderMessagesDropdown();
@@ -15627,6 +15645,14 @@ window.StudentHub.Modules.DemoTools = (() => {
     }
 
     Modules.Messenger?.renderFloatingChatDock();
+
+    if (
+      getCurrentPageName() === scrollBefore.page &&
+      Store.state.studentTab === scrollBefore.tab &&
+      window.scrollY !== scrollBefore.y
+    ) {
+      window.scrollTo(0, scrollBefore.y);
+    }
   }
 
   const router = {

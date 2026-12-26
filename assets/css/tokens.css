@@ -259,7 +259,12 @@ html[data-theme="light"] {
 }
 
 :root {
-  --us-emoji-font: "UniSpace Color Emoji", sans-serif;
+  /* No generic family after the emoji face. With `sans-serif` here the
+     composed stack read "UniSpace Color Emoji", sans-serif, "Cairo", ... and
+     every non-emoji character was claimed by the device default before Cairo
+     was ever asked - which is why Arabic-Indic digits came out spaced on a
+     phone. The generic family is still the last entry of --us-font. */
+  --us-emoji-font: "UniSpace Color Emoji";
 }
 
 /* Type: Cairo for Arabic, Inter for English (both already loaded) */

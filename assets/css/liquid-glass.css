@@ -1374,3 +1374,46 @@ html[data-bs-theme="light"] #view-forgot-password .sh-avatar.sh-avatar--icon .bi
 html[data-bs-theme="dark"] #view-forgot-password .sh-avatar.sh-avatar--icon .bi {
   color: #8e96fa !important;
 }
+
+/* =========================================================
+   n.23 RTL pass on the chat surface and the composer footer
+   ---------------------------------------------------------
+   Four defects, all of them bidi or font selection rather than colour:
+
+   1. The font stack resolved to the device default before Cairo (see
+      tokens.css, --us-emoji-font), so Arabic-Indic digits came from whatever
+      font the phone supplied and read spaced out.
+   2. A timestamp is one run of digits. Left in the paragraph's bidi context it
+      is reordered against the tick beside it, so it is isolated now.
+   3. A file size in brackets next to Arabic text had its two brackets resolved
+      on opposite sides of the number, and the size's own isolation left a gap
+      inside them. The whole "(1.1 MB)" is one isolated LTR run.
+   4. The outgoing bubble is a blue fill, but the shared `.x-small` rule painted
+      its meta row in the dark theme's near-black.
+   ========================================================= */
+
+html[data-bs-theme] .sh-msg-time {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[data-bs-theme] .sh-chat-msg.me .sh-msg-meta,
+html[data-bs-theme] .sh-chat-msg.me .sh-msg-meta .x-small {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-bs-theme] .sh-file-size {
+  white-space: nowrap;
+}
+
+/* n.24 the composer footer wrapped at every width. Below 576px post-card.css
+   asks for one row: 32px tools on one side, the two chips sharing the rest.
+   The desktop wrap (n.8) overrode that, so the chips dropped onto a second
+   line and were pushed to the far edge, leaving an empty band above them. */
+@media (max-width: 575.98px) {
+  html[data-bs-theme] .sh-composer-footer {
+    flex-wrap: nowrap !important;
+    row-gap: 0 !important;
+  }
+}
+

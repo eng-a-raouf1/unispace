@@ -564,6 +564,18 @@ window.StudentHub.Modules.FeedEvents = (() => {
         });
         s.openCommentPostIds.add(pid);
         renderAll();
+        /* The re-render restores the scroll position, but the new comment can
+           sit below the fold. Move by the smallest amount that brings that one
+           comment into view, so the post stays where the reader left it. */
+        requestAnimationFrame(() => {
+          const bubbles = document.getElementById(`comments-box-${pid}`)?.querySelectorAll(".sh-comment-bubble");
+          const lastComment = bubbles && bubbles[bubbles.length - 1];
+          if (!lastComment) return;
+          const r = lastComment.getBoundingClientRect();
+          const vh = window.innerHeight;
+          if (r.bottom > vh - 12) window.scrollBy(0, r.bottom - vh + 12);
+          else if (r.top < 12) window.scrollBy(0, r.top - 12);
+        });
         showToast(t("toastCommentAdded"), "success");
         return;
       }
