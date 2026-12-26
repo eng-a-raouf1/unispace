@@ -26,7 +26,7 @@
 
 .sh-fb-composer-input:focus {
   border-color: var(--mint-400);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.22);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.22);
 }
 
 .sh-composer-send-btn {
@@ -41,9 +41,9 @@
   justify-content: center;
   font-size: 0.98rem;
   background: var(--sh-gradient);
-  border: 1px solid rgba(127, 227, 210, 0.45);
+  border: 1px solid rgba(142, 150, 250, 0.45);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(11, 59, 61, 0.22);
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.22);
 }
 
 .sh-composer-send-btn:hover {
@@ -55,7 +55,7 @@
 html[data-bs-theme="dark"] .sh-composer-send-btn {
   background: var(--sh-gold-gradient);
   border-color: rgba(255, 255, 255, 0.42);
-  color: #04191a;
+  color: #111111;
 }
 
 .sh-composer-select {
@@ -109,7 +109,7 @@ html[data-bs-theme="dark"] .sh-composer-input {
 }
 
 html[data-bs-theme="dark"] .sh-composer-tool:hover {
-  background-color: rgba(24, 185, 166, 0.16);
+  background-color: rgba(59, 70, 242, 0.16);
 }
 
 .sh-filter-pills {
@@ -201,7 +201,7 @@ html[data-bs-theme="dark"] .sh-pill.active {
 }
 
 html[data-bs-theme="dark"] .sh-post-action-btn:hover {
-  background-color: rgba(24, 185, 166, 0.18);
+  background-color: rgba(59, 70, 242, 0.18);
   color: var(--sh-primary-light-accent);
 }
 
@@ -212,7 +212,7 @@ html[data-bs-theme="dark"] .sh-post-action-btn:hover {
 
 html[data-bs-theme="dark"] .sh-post-action-btn.liked {
   color: var(--sh-primary-light-accent);
-  background-color: rgba(24, 185, 166, 0.22);
+  background-color: rgba(59, 70, 242, 0.22);
 }
 
 .sh-post-action-btn.reaction-love {
@@ -221,13 +221,13 @@ html[data-bs-theme="dark"] .sh-post-action-btn.liked {
 }
 
 .sh-post-action-btn.reaction-haha {
-  color: #0f9c8c;
+  color: #2635d9;
   background-color: rgba(217, 119, 6, 0.12);
 }
 
 html[data-bs-theme="dark"] .sh-post-action-btn.reaction-haha {
-  color: #2fd0bc;
-  background-color: rgba(47, 208, 188, 0.18);
+  color: #5560f5;
+  background-color: rgba(59, 70, 242, 0.18);
 }
 
 .sh-reaction-emoji-stack {
@@ -258,9 +258,9 @@ html[data-bs-theme="dark"] .sh-post-action-btn.reaction-haha {
 }
 
 html[data-bs-theme="light"] .sh-reaction-emoji-chip {
-  color: #08282a;
+  color: #141414;
   background: #ffffff;
-  border-color: rgba(11, 59, 61, 0.16);
+  border-color: rgba(17, 17, 17, 0.16);
 }
 
 .sh-reaction-emoji-chip:first-child {
@@ -275,7 +275,7 @@ html[data-bs-theme="light"] .sh-reaction-emoji-chip {
 html[data-bs-theme="dark"] .sh-post-action-btn.reaction-insightful,
 html[data-bs-theme="dark"] .sh-post-action-btn.saved {
   color: var(--sh-accent-bright);
-  background-color: rgba(24, 185, 166, 0.18);
+  background-color: rgba(59, 70, 242, 0.18);
 }
 
 .sh-post-action-btn.reaction-fire {
@@ -309,7 +309,7 @@ html[data-bs-theme="dark"] .sh-post-action-btn.saved {
     opacity 0.16s ease,
     transform 0.2s var(--sh-ease-spring),
     visibility 0.16s;
-  box-shadow: 0 10px 26px rgba(7, 42, 43, 0.26);
+  box-shadow: 0 10px 26px rgba(22, 22, 22, 0.26);
 }
 
 /* The bar is a surface, not a tint: an emoji has to read against it in
@@ -320,20 +320,20 @@ html[data-bs-theme="dark"] .sh-post-action-btn.saved {
    font (when the device has one) sits on a neutral ground instead of
    being washed into the page. */
 html[data-bs-theme="light"] .sh-reaction-tray {
-  background: linear-gradient(180deg, #ffffff 0%, #f1fbf8 100%);
-  border: 1px solid rgba(11, 59, 61, 0.14);
+  background: linear-gradient(180deg, #ffffff 0%, #eef0ff 100%);
+  border: 1px solid rgba(17, 17, 17, 0.14);
   box-shadow:
-    0 14px 32px rgba(11, 59, 61, 0.18),
-    0 1px 2px rgba(11, 59, 61, 0.1),
+    0 14px 32px rgba(17, 17, 17, 0.18),
+    0 1px 2px rgba(17, 17, 17, 0.1),
     inset 0 1px 0 #ffffff;
 }
 
 html[data-bs-theme="dark"] .sh-reaction-tray {
-  background: linear-gradient(180deg, rgba(13, 50, 52, 0.99) 0%, rgba(4, 24, 26, 0.992) 100%);
+  background: linear-gradient(180deg, rgba(22, 22, 22, 0.99) 0%, rgba(17, 17, 17, 0.992) 100%);
   border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
-    0 16px 36px rgba(0, 12, 13, 0.62),
-    0 1px 2px rgba(0, 12, 13, 0.4),
+    0 16px 36px rgba(17, 17, 17, 0.62),
+    0 1px 2px rgba(17, 17, 17, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
@@ -382,7 +382,7 @@ html[data-bs-theme="dark"] .sh-reaction-tray {
 }
 
 html[data-bs-theme="light"] .sh-reaction-emoji-btn {
-  color: #08282a;
+  color: #141414;
 }
 
 /* No ring, no border, no per-glyph box: at 38px an inset hairline reads as
@@ -396,7 +396,7 @@ html[data-bs-theme="light"] .sh-reaction-emoji-btn {
 
 html[data-bs-theme="light"] .sh-reaction-emoji-btn:hover,
 html[data-bs-theme="light"] .sh-reaction-emoji-btn:focus-visible {
-  background: rgba(24, 185, 166, 0.12);
+  background: rgba(59, 70, 242, 0.12);
 }
 
 /* Phone: bigger targets, and the bar is allowed to be wider than the

@@ -177,7 +177,7 @@ window.StudentHub.Services.Profile = (() => {
       user_id: uid,
       name: { ar: `طالب #${uid}`, en: `Student #${uid}` },
       initials: { ar: "ط", en: "S" },
-      avatarColor: "#0e4f49",
+      avatarColor: "#1b2452",
       faculty: { ar: "", en: "" }
     };
   }

@@ -19,7 +19,7 @@ html {
 }
 
 html[data-bs-theme="light"] {
-  background-color: #eaf6f2;
+  background-color: #eef0ff;
 }
 
 html[data-bs-theme] body {
@@ -70,7 +70,7 @@ html[data-bs-theme="light"] body::before {
   height: 380px;
   inset-inline-start: -110px;
   top: -120px;
-  background: #cffaf2;
+  background: #dde0fe;
   opacity: 0.5;
 }
 
@@ -79,7 +79,7 @@ html[data-bs-theme="light"] body::after {
   height: 340px;
   inset-inline-end: -120px;
   top: 40vh;
-  background: #8fe0ea;
+  background: #7a83f8;
   opacity: 0.55;
 }
 
@@ -157,7 +157,7 @@ html[data-bs-theme] .text-primary {
 }
 
 html[data-bs-theme="light"] .text-primary {
-  color: #08574e !important;
+  color: #2635d9 !important;
 }
 
 /* Gold is a reward now: only the reward utilities still paint it. */
@@ -181,7 +181,7 @@ html[data-bs-theme] a:hover {
 }
 
 html[data-bs-theme="light"] a:hover {
-  color: #08574e;
+  color: #2635d9;
 }
 
 html[data-bs-theme] .x-small {
@@ -194,7 +194,7 @@ html[data-bs-theme] hr {
 }
 
 html[data-bs-theme] ::selection {
-  background: rgba(24, 185, 166, 0.32);
+  background: rgba(59, 70, 242, 0.32);
   color: var(--text);
 }
 
@@ -210,7 +210,7 @@ html[data-bs-theme] .us-num {
 html[data-bs-theme] *:focus-visible {
   outline: 2px solid var(--mint-400) !important;
   outline-offset: 2px !important;
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.28) !important;
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.28) !important;
   border-radius: 8px;
 }
 
@@ -305,7 +305,7 @@ html[data-bs-theme] .btn:active {
 
 html[data-bs-theme] .btn-primary,
 html[data-bs-theme] .btn-primary:focus {
-  background: linear-gradient(180deg, #2fd0bc, var(--mint-500) 55%, var(--mint-600)) !important;
+  background: linear-gradient(180deg, #5560f5, var(--mint-500) 55%, var(--mint-600)) !important;
   border: 1px solid rgba(255, 255, 255, 0.34) !important;
   color: var(--accent-ink) !important;
   box-shadow: var(--shadow-accent);
@@ -317,24 +317,24 @@ html[data-bs-theme] .btn-primary:focus {
   --bs-btn-active-bg: var(--mint-600);
   --bs-btn-active-border-color: transparent;
   --bs-btn-active-color: var(--accent-ink);
-  --bs-btn-disabled-bg: rgba(24, 185, 166, 0.42);
+  --bs-btn-disabled-bg: rgba(59, 70, 242, 0.42);
   --bs-btn-disabled-color: rgba(255, 255, 255, 0.72);
 }
 
 html[data-bs-theme] .btn-primary:hover {
-  background: linear-gradient(180deg, #9df0e2, var(--mint-500) 45%, var(--mint-600)) !important;
+  background: linear-gradient(180deg, #b9c0fc, var(--mint-500) 45%, var(--mint-600)) !important;
   color: var(--accent-ink) !important;
-  box-shadow: 0 14px 30px rgba(24, 185, 166, 0.4);
+  box-shadow: 0 14px 30px rgba(59, 70, 242, 0.4);
   transform: translateY(-1px);
   filter: none;
 }
 
 html[data-bs-theme] .btn-outline-primary {
   background: transparent;
-  border: 1px solid rgba(127, 227, 210, 0.5);
+  border: 1px solid rgba(142, 150, 250, 0.5);
   color: var(--mint-300);
   --bs-btn-color: var(--mint-300);
-  --bs-btn-border-color: rgba(127, 227, 210, 0.5);
+  --bs-btn-border-color: rgba(142, 150, 250, 0.5);
   --bs-btn-hover-bg: var(--mint-500);
   --bs-btn-hover-border-color: var(--mint-500);
   --bs-btn-hover-color: var(--accent-ink);
@@ -344,10 +344,10 @@ html[data-bs-theme] .btn-outline-primary {
 }
 
 html[data-bs-theme="light"] .btn-outline-primary {
-  color: #08574e;
-  --bs-btn-color: #08574e;
-  border-color: rgba(11, 111, 99, 0.4);
-  --bs-btn-border-color: rgba(11, 111, 99, 0.4);
+  color: #2635d9;
+  --bs-btn-color: #2635d9;
+  border-color: rgba(32, 32, 32, 0.4);
+  --bs-btn-border-color: rgba(32, 32, 32, 0.4);
 }
 
 html[data-bs-theme] .btn-outline-primary:hover {
@@ -370,7 +370,7 @@ html[data-bs-theme] .btn-dark {
   --bs-btn-hover-bg: rgba(255, 255, 255, 0.14);
   --bs-btn-hover-border-color: var(--mint-400);
   --bs-btn-hover-color: var(--text);
-  --bs-btn-active-bg: rgba(24, 185, 166, 0.22);
+  --bs-btn-active-bg: rgba(59, 70, 242, 0.22);
   --bs-btn-active-border-color: var(--mint-400);
   --bs-btn-active-color: var(--text);
 }
@@ -394,21 +394,21 @@ html[data-bs-theme] .btn-light:hover {
 
 html[data-bs-theme] .btn-warning,
 html[data-bs-theme] .btn-outline-warning {
-  background: rgba(207, 250, 242, 0.16);
-  border: 1px solid rgba(207, 250, 242, 0.4);
+  background: rgba(199, 203, 251, 0.16);
+  border: 1px solid rgba(199, 203, 251, 0.4);
   color: var(--gold-200);
   --bs-btn-color: var(--gold-200);
   --bs-btn-bg: transparent;
-  --bs-btn-border-color: rgba(207, 250, 242, 0.4);
-  --bs-btn-hover-bg: rgba(207, 250, 242, 0.26);
+  --bs-btn-border-color: rgba(199, 203, 251, 0.4);
+  --bs-btn-hover-bg: rgba(199, 203, 251, 0.26);
   --bs-btn-hover-border-color: var(--gold-200);
   --bs-btn-hover-color: #ffffff;
 }
 
 html[data-bs-theme="light"] .btn-warning,
 html[data-bs-theme="light"] .btn-outline-warning {
-  background: rgba(24, 185, 166, 0.12);
-  border-color: rgba(24, 185, 166, 0.45);
+  background: rgba(59, 70, 242, 0.12);
+  border-color: rgba(59, 70, 242, 0.45);
   color: var(--ink-on-light);
   --bs-btn-color: var(--ink-on-light);
 }
@@ -482,7 +482,7 @@ html[data-bs-theme] .form-select:focus {
   background: var(--input-bg);
   border-color: var(--mint-400);
   color: var(--text);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.28);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.28);
 }
 
 html[data-bs-theme] .form-control:disabled,
@@ -541,27 +541,27 @@ html[data-bs-theme="light"] .sh-card,
 html[data-bs-theme="light"] .glass {
   box-shadow:
     var(--shadow-glass),
-    0 0 0 1px rgba(11, 59, 61, 0.07);
+    0 0 0 1px rgba(17, 17, 17, 0.07);
 }
 
 html[data-bs-theme="light"] .form-control,
 html[data-bs-theme="light"] .form-select,
 html[data-bs-theme="light"] .input-group-text {
   background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(11, 59, 61, 0.16);
+  border-color: rgba(17, 17, 17, 0.16);
 }
 
 html[data-bs-theme="light"] .form-control:focus,
 html[data-bs-theme="light"] .form-select:focus {
   background: #ffffff;
   border-color: var(--mint-600);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.16);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.16);
 }
 
 html[data-bs-theme="light"] .sh-icon-btn,
 html[data-bs-theme="light"] .sh-pill,
 html[data-bs-theme="light"] .sh-setting-choice {
-  box-shadow: 0 0 0 1px rgba(11, 59, 61, 0.06);
+  box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.06);
 }
 
 html[data-bs-theme] .form-check-input {
@@ -576,7 +576,7 @@ html[data-bs-theme] .form-check-input:checked {
 
 html[data-bs-theme] .form-check-input:focus {
   border-color: var(--mint-400);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.28);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.28);
 }
 
 html[data-bs-theme] .form-check-label {
@@ -595,7 +595,7 @@ html[data-bs-theme] .form-range::-webkit-slider-thumb {
    --------------------------------------------------------- */
 html[data-bs-theme] .sh-navbar,
 html[data-bs-theme] .navbar {
-  background: rgba(4, 25, 26, 0.42) !important;
+  background: rgba(17, 17, 17, 0.42) !important;
   border-bottom: 1px solid var(--surface-hairline) !important;
   backdrop-filter: blur(26px) saturate(170%);
   -webkit-backdrop-filter: blur(26px) saturate(170%);
@@ -605,7 +605,7 @@ html[data-bs-theme] .navbar {
 html[data-bs-theme="light"] .sh-navbar,
 html[data-bs-theme="light"] .navbar {
   background: rgba(255, 255, 255, 0.72) !important;
-  box-shadow: 0 10px 30px rgba(11, 59, 61, 0.08);
+  box-shadow: 0 10px 30px rgba(17, 17, 17, 0.08);
 }
 
 html[data-bs-theme] .navbar .navbar-collapse {
@@ -733,7 +733,7 @@ html[data-bs-theme] .sh-icon-btn {
 }
 
 html[data-bs-theme] .sh-icon-btn:hover {
-  background: rgba(24, 185, 166, 0.22) !important;
+  background: rgba(59, 70, 242, 0.22) !important;
   border-color: var(--mint-400);
   color: var(--text) !important;
 }
@@ -779,21 +779,21 @@ html[data-bs-theme] .nav-pills .nav-link {
 }
 
 html[data-bs-theme] .nav-pills .nav-link:hover {
-  background: rgba(24, 185, 166, 0.16);
+  background: rgba(59, 70, 242, 0.16);
   color: var(--text);
 }
 
 /* The top tab bar is a surface with blue text and a 2px gold underline,
    not a solid gold pill. */
 html[data-bs-theme] .sh-fb-tabs .nav-link.active {
-  background: rgba(24, 185, 166, 0.18) !important;
+  background: rgba(59, 70, 242, 0.18) !important;
   color: var(--mint-300) !important;
   box-shadow: none;
 }
 
 html[data-bs-theme="light"] .sh-fb-tabs .nav-link.active {
-  background: rgba(24, 185, 166, 0.1) !important;
-  color: #08574e !important;
+  background: rgba(59, 70, 242, 0.1) !important;
+  color: #2635d9 !important;
 }
 
 html[data-bs-theme] .sh-fb-tabs .nav-link.active::after {
@@ -819,7 +819,7 @@ html[data-bs-theme] .nav-pills:not(.sh-fb-tabs) .nav-link.active {
 }
 
 html[data-bs-theme] .sh-fb-tabs .nav-link:hover:not(.active) {
-  background: rgba(24, 185, 166, 0.14);
+  background: rgba(59, 70, 242, 0.14);
   color: var(--text);
 }
 
@@ -877,7 +877,7 @@ html[data-bs-theme] .text-bg-warning {
 
 html[data-bs-theme] .badge.bg-success,
 html[data-bs-theme] .text-bg-success {
-  background-color: rgba(24, 185, 166, 0.92) !important;
+  background-color: rgba(59, 70, 242, 0.92) !important;
   color: var(--accent-ink) !important;
 }
 
@@ -888,23 +888,23 @@ html[data-bs-theme] .text-bg-secondary {
 }
 
 html[data-bs-theme] .text-bg-primary-soft {
-  background-color: rgba(24, 185, 166, 0.2) !important;
+  background-color: rgba(59, 70, 242, 0.2) !important;
   color: var(--mint-300) !important;
 }
 
 html[data-bs-theme="light"] .text-bg-primary-soft {
-  background-color: rgba(24, 185, 166, 0.1) !important;
-  color: #08574e !important;
+  background-color: rgba(59, 70, 242, 0.1) !important;
+  color: #2635d9 !important;
 }
 
 html[data-bs-theme] .text-bg-amber-soft {
-  background-color: rgba(24, 185, 166, 0.18) !important;
+  background-color: rgba(59, 70, 242, 0.18) !important;
   color: var(--mint-300) !important;
 }
 
 html[data-bs-theme="light"] .text-bg-amber-soft {
-  background-color: rgba(24, 185, 166, 0.1) !important;
-  color: #08574e !important;
+  background-color: rgba(59, 70, 242, 0.1) !important;
+  color: #2635d9 !important;
 }
 
 html[data-bs-theme] .alert {
@@ -928,37 +928,37 @@ html[data-bs-theme="light"] .alert-danger {
 }
 
 html[data-bs-theme] .alert-warning {
-  background: rgba(207, 250, 242, 0.14);
-  border-color: rgba(207, 250, 242, 0.34);
+  background: rgba(199, 203, 251, 0.14);
+  border-color: rgba(199, 203, 251, 0.34);
   color: var(--gold-200);
 }
 
 html[data-bs-theme="light"] .alert-warning {
-  background: rgba(24, 185, 166, 0.1);
-  border-color: rgba(24, 185, 166, 0.3);
+  background: rgba(59, 70, 242, 0.1);
+  border-color: rgba(59, 70, 242, 0.3);
   color: var(--ink-on-light);
 }
 
 html[data-bs-theme] .alert-success {
-  background: rgba(24, 185, 166, 0.16);
-  border-color: rgba(24, 185, 166, 0.4);
+  background: rgba(59, 70, 242, 0.16);
+  border-color: rgba(59, 70, 242, 0.4);
   color: var(--mint-200);
 }
 
 html[data-bs-theme="light"] .alert-success {
-  background: rgba(24, 185, 166, 0.1);
-  border-color: rgba(24, 185, 166, 0.28);
-  color: #08574e;
+  background: rgba(59, 70, 242, 0.1);
+  border-color: rgba(59, 70, 242, 0.28);
+  color: #2635d9;
 }
 
 html[data-bs-theme] .alert-info {
-  background: rgba(24, 185, 166, 0.16);
-  border-color: rgba(24, 185, 166, 0.36);
+  background: rgba(59, 70, 242, 0.16);
+  border-color: rgba(59, 70, 242, 0.36);
   color: var(--mint-200);
 }
 
 html[data-bs-theme] .toast {
-  background: rgba(8, 42, 43, 0.86);
+  background: rgba(17, 17, 17, 0.86);
   border: 1px solid var(--surface-border);
   border-radius: 18px;
   color: var(--text);
@@ -983,7 +983,7 @@ html[data-bs-theme] .toast-header {
 html[data-bs-theme] .dropdown-menu,
 html[data-bs-theme] .sh-dropdown-menu,
 html[data-bs-theme] .sh-search-dropdown {
-  background: rgba(8, 42, 43, 0.9);
+  background: rgba(17, 17, 17, 0.9);
   border: 1px solid var(--surface-border);
   border-radius: 20px;
   color: var(--text);
@@ -1007,7 +1007,7 @@ html[data-bs-theme] .dropdown-item {
 
 html[data-bs-theme] .dropdown-item:hover,
 html[data-bs-theme] .dropdown-item:focus {
-  background: rgba(24, 185, 166, 0.22);
+  background: rgba(59, 70, 242, 0.22);
   color: var(--text);
 }
 
@@ -1028,7 +1028,7 @@ html[data-bs-theme] .dropdown-header {
 }
 
 html[data-bs-theme] .modal-content {
-  background: rgba(8, 42, 43, 0.92) !important;
+  background: rgba(17, 17, 17, 0.92) !important;
   border: 1px solid var(--surface-border) !important;
   border-radius: var(--r-card);
   color: var(--text);
@@ -1052,7 +1052,7 @@ html[data-bs-theme] .modal-backdrop.show {
 }
 
 html[data-bs-theme] .offcanvas {
-  background: rgba(8, 42, 43, 0.94);
+  background: rgba(17, 17, 17, 0.94);
   border-color: var(--surface-border);
   color: var(--text);
   backdrop-filter: blur(30px);
@@ -1068,7 +1068,7 @@ html[data-bs-theme] .offcanvas-header {
 }
 
 html[data-bs-theme] .popover {
-  background: rgba(8, 42, 43, 0.95);
+  background: rgba(17, 17, 17, 0.95);
   border: 1px solid var(--surface-border);
   border-radius: 16px;
   color: var(--text);
@@ -1102,17 +1102,17 @@ html[data-bs-theme] .list-group-item {
 }
 
 html[data-bs-theme] .list-group-item:hover {
-  background: rgba(24, 185, 166, 0.14);
+  background: rgba(59, 70, 242, 0.14);
 }
 
 html[data-bs-theme] .sh-nav-list .list-group-item.active {
-  background: rgba(24, 185, 166, 0.22) !important;
+  background: rgba(59, 70, 242, 0.22) !important;
   color: var(--mint-300) !important;
 }
 
 html[data-bs-theme="light"] .sh-nav-list .list-group-item.active {
-  background: rgba(24, 185, 166, 0.1) !important;
-  color: #08574e !important;
+  background: rgba(59, 70, 242, 0.1) !important;
+  color: #2635d9 !important;
 }
 
 html[data-bs-theme] .table {
@@ -1131,7 +1131,7 @@ html[data-bs-theme] .table-light {
 }
 
 html[data-bs-theme="light"] .table-light {
-  --bs-table-bg: rgba(24, 185, 166, 0.08);
+  --bs-table-bg: rgba(59, 70, 242, 0.08);
   --bs-table-color: var(--ink-on-light);
   color: var(--ink-on-light);
 }
@@ -1152,7 +1152,7 @@ html[data-bs-theme] .spinner-grow {
 }
 
 html[data-bs-theme] * {
-  scrollbar-color: rgba(47, 208, 188, 0.5) transparent;
+  scrollbar-color: rgba(59, 70, 242, 0.5) transparent;
   scrollbar-width: thin;
 }
 
@@ -1162,7 +1162,7 @@ html[data-bs-theme] *::-webkit-scrollbar {
 }
 
 html[data-bs-theme] *::-webkit-scrollbar-thumb {
-  background: rgba(47, 208, 188, 0.42);
+  background: rgba(59, 70, 242, 0.42);
   border-radius: 999px;
 }
 
@@ -1174,13 +1174,13 @@ html[data-bs-theme] *::-webkit-scrollbar-track {
    12. App components: covers, avatars, auth aside, cards
    --------------------------------------------------------- */
 html[data-bs-theme] .sh-avatar {
-  background-color: rgba(24, 185, 166, 0.26);
+  background-color: rgba(59, 70, 242, 0.26);
   color: var(--mint-200);
   border: 1px solid var(--surface-border);
 }
 
 html[data-bs-theme] .bg-primary-subtle {
-  background-color: rgba(24, 185, 166, 0.2) !important;
+  background-color: rgba(59, 70, 242, 0.2) !important;
   color: var(--mint-300) !important;
 }
 
@@ -1191,7 +1191,7 @@ html[data-bs-theme] .sh-avatar.text-primary {
 
 html[data-bs-theme="light"] .sh-avatar .bi,
 html[data-bs-theme="light"] .sh-avatar.text-primary {
-  color: #08574e !important;
+  color: #2635d9 !important;
 }
 
 html[data-bs-theme] .sh-avatar.bg-primary {
@@ -1200,7 +1200,7 @@ html[data-bs-theme] .sh-avatar.bg-primary {
 }
 
 html[data-bs-theme] .sh-avatar-ring {
-  border-color: rgba(4, 25, 26, 0.65) !important;
+  border-color: rgba(17, 17, 17, 0.65) !important;
 }
 
 html[data-bs-theme="light"] .sh-avatar-ring {
@@ -1224,7 +1224,7 @@ html[data-bs-theme] .sh-profile-hero-cover {
 }
 
 html[data-bs-theme] .sh-profile-hero-avatar {
-  border-color: rgba(4, 25, 26, 0.7);
+  border-color: rgba(17, 17, 17, 0.7);
 }
 
 html[data-bs-theme="light"] .sh-profile-hero-avatar {
@@ -1234,9 +1234,9 @@ html[data-bs-theme="light"] .sh-profile-hero-avatar {
 /* Auth split panel: deep teal with mint glow instead of navy+gold */
 html[data-bs-theme] .sh-auth-aside {
   background:
-    radial-gradient(120% 90% at 12% 0%, rgba(47, 208, 188, 0.28) 0%, transparent 58%),
+    radial-gradient(120% 90% at 12% 0%, rgba(59, 70, 242, 0.28) 0%, transparent 58%),
     linear-gradient(160deg, var(--teal-600) 0%, var(--teal-700) 52%, var(--teal-900) 100%);
-  border-inline-end: 1px solid rgba(47, 208, 188, 0.4);
+  border-inline-end: 1px solid rgba(59, 70, 242, 0.4);
   color: var(--text);
   position: relative;
   overflow: hidden;
@@ -1263,31 +1263,31 @@ html[data-bs-theme] .sh-auth-aside .us-wordmark {
 }
 
 html[data-bs-theme] .sh-auth-aside .us-tagline {
-  color: #9fd8ce !important;
+  color: #7a83f8 !important;
 }
 
 html[data-bs-theme] .sh-auth-aside .opacity-75,
 html[data-bs-theme] .sh-auth-aside .opacity-90 {
-  color: #d5f2ec;
+  color: #e6f7d8;
 }
 
 html[data-bs-theme] .sh-id-card-mockup {
   background:
-    radial-gradient(110% 90% at 100% 0%, rgba(47, 208, 188, 0.42) 0%, transparent 60%),
+    radial-gradient(110% 90% at 100% 0%, rgba(59, 70, 242, 0.42) 0%, transparent 60%),
     linear-gradient(160deg, var(--teal-600) 0%, var(--teal-700) 55%, var(--teal-900) 100%);
-  border: 1px solid rgba(47, 208, 188, 0.55);
+  border: 1px solid rgba(59, 70, 242, 0.55);
   border-radius: 18px;
   box-shadow: var(--shadow-soft);
 }
 
 html[data-bs-theme] .sh-id-card-mockup::after {
-  background: rgba(47, 208, 188, 0.18);
+  background: rgba(59, 70, 242, 0.18);
 }
 
 html[data-bs-theme] .sh-empty-icon {
-  background: rgba(24, 185, 166, 0.18);
+  background: rgba(59, 70, 242, 0.18);
   color: var(--mint-300);
-  border: 1px solid rgba(24, 185, 166, 0.4);
+  border: 1px solid rgba(59, 70, 242, 0.4);
 }
 
 html[data-bs-theme] .sh-setting-choice {
@@ -1301,34 +1301,34 @@ html[data-bs-theme] .sh-setting-choice {
 
 html[data-bs-theme] .sh-setting-choice:hover {
   border-color: var(--mint-400);
-  background: rgba(24, 185, 166, 0.12);
+  background: rgba(59, 70, 242, 0.12);
 }
 
 /* Selected = blue hairline + a check, never a cream block. */
 html[data-bs-theme] .sh-setting-choice.active {
   border: 1px solid var(--mint-400);
-  background: rgba(24, 185, 166, 0.1);
-  box-shadow: 0 0 0 2px rgba(24, 185, 166, 0.22);
+  background: rgba(59, 70, 242, 0.1);
+  box-shadow: 0 0 0 2px rgba(59, 70, 242, 0.22);
 }
 
 html[data-bs-theme="light"] .sh-setting-choice.active {
   border-color: var(--mint-600);
-  background: rgba(24, 185, 166, 0.06);
-  box-shadow: 0 0 0 2px rgba(24, 185, 166, 0.14);
+  background: rgba(59, 70, 242, 0.06);
+  box-shadow: 0 0 0 2px rgba(59, 70, 242, 0.14);
 }
 
 html[data-bs-theme] .sh-upload-preview {
-  border: 1px dashed rgba(47, 208, 188, 0.55);
+  border: 1px dashed rgba(59, 70, 242, 0.55);
   background: rgba(255, 255, 255, 0.05);
   border-radius: 18px;
 }
 
 html[data-bs-theme] .sh-notif-item.unread {
-  background: rgba(24, 185, 166, 0.16);
+  background: rgba(59, 70, 242, 0.16);
 }
 
 html[data-bs-theme] .sh-group-item:hover {
-  background: rgba(24, 185, 166, 0.12);
+  background: rgba(59, 70, 242, 0.12);
 }
 
 html[data-bs-theme] .sh-comment-bubble {
@@ -1345,7 +1345,7 @@ html[data-bs-theme] .sh-fb-composer-input {
 }
 
 html[data-bs-theme] .sh-composer-tool:hover {
-  background: rgba(24, 185, 166, 0.16);
+  background: rgba(59, 70, 242, 0.16);
   color: var(--text);
 }
 
@@ -1355,7 +1355,7 @@ html[data-bs-theme] .sh-post-action-btn {
 }
 
 html[data-bs-theme] .sh-post-action-btn:hover {
-  background: rgba(24, 185, 166, 0.16);
+  background: rgba(59, 70, 242, 0.16);
   color: var(--text);
 }
 
@@ -1366,7 +1366,7 @@ html[data-bs-theme] .sh-post-action-btn.reaction-haha,
 html[data-bs-theme] .sh-post-action-btn.reaction-insightful,
 html[data-bs-theme] .sh-post-action-btn.reaction-fire {
   color: var(--mint-300) !important;
-  background: rgba(24, 185, 166, 0.2) !important;
+  background: rgba(59, 70, 242, 0.2) !important;
 }
 
 html[data-bs-theme="light"] .sh-post-action-btn.liked,
@@ -1375,8 +1375,8 @@ html[data-bs-theme="light"] .sh-post-action-btn.reaction-love,
 html[data-bs-theme="light"] .sh-post-action-btn.reaction-haha,
 html[data-bs-theme="light"] .sh-post-action-btn.reaction-insightful,
 html[data-bs-theme="light"] .sh-post-action-btn.reaction-fire {
-  color: #08574e !important;
-  background: rgba(24, 185, 166, 0.1) !important;
+  color: #2635d9 !important;
+  background: rgba(59, 70, 242, 0.1) !important;
 }
 
 /* The bar's surface is owned by post-card.css, which needs a different
@@ -1398,7 +1398,7 @@ html[data-bs-theme] .sh-story-ring.viewed {
 
 html[data-bs-theme] .sh-story-ring.sh-story-ring-add {
   background: transparent;
-  border: 2px dashed rgba(47, 208, 188, 0.8);
+  border: 2px dashed rgba(59, 70, 242, 0.8);
 }
 
 html[data-bs-theme] .sh-story-viewer-modal {
@@ -1412,27 +1412,50 @@ html[data-bs-theme] .sh-story-progress-fill {
 
 /* Messenger */
 html[data-bs-theme] .sh-chat-msg.me {
-  background: linear-gradient(160deg, #2fd0bc, var(--mint-500) 65%, var(--mint-600));
+  background-color: var(--mint-500);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 30%),
+    linear-gradient(160deg, #5560f5, var(--mint-500) 65%, var(--mint-600));
   color: var(--accent-ink);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 18px;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    0 6px 16px rgba(38, 53, 217, 0.22);
 }
 
 html[data-bs-theme] .sh-chat-msg.me .text-body-secondary,
 html[data-bs-theme] .sh-chat-msg.me .x-small,
 html[data-bs-theme] .sh-chat-msg.me small {
-  color: rgba(255, 255, 255, 0.82) !important;
+  color: rgba(17, 17, 17, 0.92) !important;
 }
 
 html[data-bs-theme] .sh-chat-msg.peer {
-  background: rgba(255, 255, 255, 0.12);
+  background-color: rgba(59, 70, 242, 0.1);
+  background-image:
+    radial-gradient(18px 14px at 5% 7%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 74%),
+    radial-gradient(16px 13px at 95% 93%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 74%),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 40%);
   color: var(--text);
-  border: 1px solid var(--surface-border);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
+    0 10px 22px rgba(0, 0, 0, 0.3);
 }
 
 html[data-bs-theme="light"] .sh-chat-msg.peer {
-  background: rgba(255, 255, 255, 0.72);
+  background-color: rgba(238, 240, 255, 0.22);
+  background-image:
+    radial-gradient(18px 14px at 5% 7%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 74%),
+    radial-gradient(16px 13px at 95% 93%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 74%),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.1) 28%, rgba(255, 255, 255, 0) 46%);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 8px 18px rgba(17, 17, 17, 0.14);
 }
 
 html[data-bs-theme] .sh-chat-composer-bar {
@@ -1445,18 +1468,252 @@ html[data-bs-theme] .sh-chat-composer-bar {
 
 html[data-bs-theme] .sh-chat-thread-item.active,
 html[data-bs-theme] .sh-chat-thread-item:hover {
-  background: rgba(24, 185, 166, 0.18);
+  background: rgba(59, 70, 242, 0.18);
 }
 
 html[data-bs-theme] .sh-chat-send-btn {
-  background: linear-gradient(180deg, #2fd0bc, var(--mint-500) 60%, var(--mint-600));
+  background: linear-gradient(180deg, #5560f5, var(--mint-500) 60%, var(--mint-600));
   color: var(--accent-ink);
   box-shadow: var(--shadow-accent);
 }
 
+/* The thread used to sit on the shared .sh-card glass, so the page gradient
+   and the rows behind it came through the messages. The surface is solid now
+   and the bubbles are the only thing left with any transparency. */
+/* Opaque, but not flat: a soft green wash and a quiet dot grid give the glass
+   bubbles something to sit on. Nothing from the app behind shows through. */
+html[data-bs-theme="light"] .sh-card.sh-split-chat-card,
+html[data-bs-theme="light"] .card.sh-mini-chat-win,
+html[data-bs-theme="light"] .sh-floating-chat-dock .card {
+  background:
+    radial-gradient(96% 78% at 12% 4%, rgba(38, 53, 217, 0.34) 0%, rgba(38, 53, 217, 0.14) 44%, rgba(38, 53, 217, 0) 84%),
+    radial-gradient(88% 70% at 90% 16%, rgba(59, 70, 242, 0.28) 0%, rgba(59, 70, 242, 0.11) 46%, rgba(59, 70, 242, 0) 86%),
+    radial-gradient(100% 82% at 60% 92%, rgba(59, 70, 242, 0.2) 0%, rgba(59, 70, 242, 0.07) 48%, rgba(59, 70, 242, 0) 88%),
+    radial-gradient(78% 64% at 0% 56%, rgba(142, 150, 250, 0.4) 0%, rgba(142, 150, 250, 0.14) 46%, rgba(142, 150, 250, 0) 84%),
+    #f7f8fc !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-bs-theme="dark"] .sh-card.sh-split-chat-card,
+html[data-bs-theme="dark"] .card.sh-mini-chat-win,
+html[data-bs-theme="dark"] .sh-floating-chat-dock .card {
+  background:
+    radial-gradient(96% 78% at 12% 4%, rgba(59, 70, 242, 0.34) 0%, rgba(59, 70, 242, 0.14) 44%, rgba(59, 70, 242, 0) 84%),
+    radial-gradient(88% 70% at 90% 18%, rgba(59, 70, 242, 0.26) 0%, rgba(59, 70, 242, 0.1) 46%, rgba(59, 70, 242, 0) 86%),
+    radial-gradient(100% 82% at 60% 94%, rgba(38, 53, 217, 0.34) 0%, rgba(38, 53, 217, 0.12) 48%, rgba(38, 53, 217, 0) 88%),
+    radial-gradient(76% 60% at 0% 54%, rgba(142, 150, 250, 0.16) 0%, rgba(142, 150, 250, 0.06) 46%, rgba(142, 150, 250, 0) 84%),
+    #191919 !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+
+
+html[data-bs-theme="light"] .sh-chat-composer-bar {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-bs-theme="dark"] .sh-chat-composer-bar {
+  background: #222222;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* WhatsApp puts the time and ticks on the bubble's own baseline, not in a
+   full-height row under the text. 17.6px of line-height for 12px of type was
+   adding a band of empty space to every bubble. */
+html[data-bs-theme] .sh-chat-msg > .x-small {
+  font-size: 0.66rem;
+  line-height: 1.1;
+}
+
+html[data-bs-theme] .sh-chat-msg > .x-small .bi {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+/* Read and sent are told apart by ink strength, not by hue: the palette has no
+   second colour, and a green tick on the green bubble is invisible. */
+html[data-bs-theme] .sh-chat-msg.me .sh-tick-read {
+  color: var(--accent-ink);
+  opacity: 1;
+}
+
+html[data-bs-theme] .sh-chat-msg.me .sh-tick-sent {
+  color: var(--accent-ink);
+  opacity: 0.62;
+}
+
+/* The reaction row was a flex sibling of the bubble, so it pushed the bubble
+   around and sat on top of the message text. It floats above the bubble now,
+   like the mini chat window already did. */
+html[data-bs-theme] .sh-chat-msg-row .sh-msg-hover-actions {
+  position: absolute;
+  inset-block-start: -24px;
+  inset-inline-end: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  padding: 0.1rem 0.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  z-index: 5;
+}
+
+html[data-bs-theme="light"] .sh-chat-msg-row .sh-msg-hover-actions {
+  background-color: #ffffff;
+}
+
+html[data-bs-theme="dark"] .sh-chat-msg-row .sh-msg-hover-actions {
+  background-color: #222222;
+}
+
+/* The peer avatar sat at 21px, which is smaller than the initials it carries
+   can render cleanly. Scoped to the chat row so comment and story avatars keep
+   the size they have. */
+html[data-bs-theme] .sh-chat-msg.me {
+  border-end-end-radius: 5px;
+}
+
+html[data-bs-theme] .sh-chat-msg.peer {
+  border-end-start-radius: 5px;
+}
+
+html[data-bs-theme] .sh-chat-msg-row > .sh-avatar.sh-avatar-xs {
+  width: 26px;
+  height: 26px;
+  font-size: 0.62rem;
+}
+
+/* Voice notes carry the sender on the bubble itself, with a mic badge, the way
+   the reference does. The avatar that used to sit beside the bubble is skipped
+   for voice rows in the markup, so nothing doubles up. */
+html[data-bs-theme] .sh-voice-avatar {
+  position: relative;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  margin-inline-start: -0.3rem;
+}
+
+html[data-bs-theme] .sh-voice-mic {
+  position: absolute;
+  inset-block-end: -2px;
+  inset-inline-start: -2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--mint-500);
+  color: var(--accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5rem;
+  line-height: 1;
+}
+
+html[data-bs-theme="light"] .sh-voice-mic {
+  border: 1.5px solid #f7f8fc;
+}
+
+html[data-bs-theme="dark"] .sh-voice-mic {
+  border: 1.5px solid #1c1c1c;
+}
+
+html[data-bs-theme] .sh-chat-msg .sh-voice-player {
+  gap: 0.45rem;
+  padding: 0.3rem 0.55rem 0.3rem 0.4rem;
+}
+
+html[data-bs-theme] .sh-chat-msg .sh-voice-timer {
+  min-width: 2.2em;
+  text-align: center;
+}
+
+/* The rim is what says glass: a one-pixel ring lit at the top-left and the
+   bottom-right, drawn as a masked gradient border so it follows the radius. */
+html[data-bs-theme] .sh-chat-msg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.24) 16%, rgba(255, 255, 255, 0.05) 44%, rgba(255, 255, 255, 0.12) 66%, rgba(255, 255, 255, 0.78) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+html[data-bs-theme="dark"] .sh-chat-msg::before {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 16%, rgba(255, 255, 255, 0.02) 44%, rgba(255, 255, 255, 0.07) 66%, rgba(255, 255, 255, 0.44) 100%);
+}
+
+/* A voice note is the bubble itself, not a pill inside a bubble: avatar with
+   the mic badge at the start, waveform, play control and duration all on the
+   one surface, with the time and ticks along its bottom edge. */
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg {
+  min-width: 236px;
+  padding: 0.45rem 0.7rem 0.28rem;
+}
+
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg .sh-voice-player {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg .sh-voice-avatar {
+  width: 34px;
+  height: 34px;
+  margin-inline-start: 0;
+  font-size: 0.66rem;
+}
+
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg .sh-voice-mic {
+  width: 16px;
+  height: 16px;
+  font-size: 0.52rem;
+}
+
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg .sh-voice-play-btn {
+  width: 32px;
+  height: 32px;
+}
+
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg .sh-voice-wave-bars {
+  height: 24px;
+}
+
+html[data-bs-theme] .sh-chat-msg.peer.sh-voice-msg .sh-voice-wave-bars span {
+  background: var(--mint-600);
+}
+
+html[data-bs-theme="dark"] .sh-chat-msg.peer.sh-voice-msg .sh-voice-wave-bars span {
+  background: var(--mint-400);
+}
+
+html[data-bs-theme] .sh-chat-msg.me.sh-voice-msg .sh-voice-wave-bars span {
+  background: var(--accent-ink);
+}
+
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg > .x-small {
+  margin-top: 0.1rem;
+}
+
 html[data-bs-theme] .sh-mini-chat-win,
 html[data-bs-theme] .sh-floating-chat-dock .card {
-  background: rgba(8, 42, 43, 0.92) !important;
+  background: rgba(17, 17, 17, 0.92) !important;
   border: 1px solid var(--surface-border);
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
@@ -1472,7 +1729,7 @@ html[data-bs-theme] .sh-mini-chat-header {
 }
 
 html[data-bs-theme] .sh-wa-emoji-popover {
-  background: rgba(8, 42, 43, 0.95);
+  background: rgba(17, 17, 17, 0.95);
   border: 1px solid var(--surface-border);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -1493,7 +1750,7 @@ html[data-bs-theme] .sh-active-now-pill {
 
 /* Mobile bottom nav */
 html[data-bs-theme] .sh-bottom-nav {
-  background: rgba(4, 25, 26, 0.82);
+  background: rgba(17, 17, 17, 0.82);
   border-top: 1px solid var(--surface-hairline);
   backdrop-filter: blur(26px);
   -webkit-backdrop-filter: blur(26px);
@@ -1508,7 +1765,7 @@ html[data-bs-theme] .sh-bottom-nav-item.active {
 }
 
 html[data-bs-theme="light"] .sh-bottom-nav-item.active {
-  color: #08574e;
+  color: #2635d9;
 }
 
 /* Selects keep a readable dropdown list */
@@ -1528,7 +1785,7 @@ html[data-bs-theme] .bg-primary {
 }
 
 html[data-bs-theme] .border-primary-subtle {
-  border-color: rgba(24, 185, 166, 0.34) !important;
+  border-color: rgba(59, 70, 242, 0.34) !important;
 }
 
 html[data-bs-theme] .text-white {
@@ -1544,6 +1801,58 @@ html[data-bs-theme] .shadow-sm {
 }
 
 /* Auth screens: content width per the brief */
+html[data-bs-theme="light"] .sh-auth-page .card.sh-card {
+  background:
+    radial-gradient(90% 70% at 10% 0%, rgba(38, 53, 217, 0.22) 0%, rgba(38, 53, 217, 0.09) 44%, rgba(38, 53, 217, 0) 82%),
+    radial-gradient(80% 64% at 92% 12%, rgba(59, 70, 242, 0.2) 0%, rgba(59, 70, 242, 0.08) 46%, rgba(59, 70, 242, 0) 84%),
+    radial-gradient(96% 78% at 70% 100%, rgba(59, 70, 242, 0.16) 0%, rgba(59, 70, 242, 0.06) 48%, rgba(59, 70, 242, 0) 86%),
+    radial-gradient(70% 60% at 0% 70%, rgba(142, 150, 250, 0.3) 0%, rgba(142, 150, 250, 0.1) 46%, rgba(142, 150, 250, 0) 82%),
+    #f7f8fc !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-bs-theme="dark"] .sh-auth-page .card.sh-card {
+  background:
+    radial-gradient(90% 70% at 10% 0%, rgba(59, 70, 242, 0.26) 0%, rgba(59, 70, 242, 0.1) 44%, rgba(59, 70, 242, 0) 82%),
+    radial-gradient(80% 64% at 92% 14%, rgba(59, 70, 242, 0.2) 0%, rgba(59, 70, 242, 0.08) 46%, rgba(59, 70, 242, 0) 84%),
+    radial-gradient(96% 78% at 70% 100%, rgba(38, 53, 217, 0.26) 0%, rgba(38, 53, 217, 0.1) 48%, rgba(38, 53, 217, 0) 86%),
+    radial-gradient(70% 60% at 0% 70%, rgba(142, 150, 250, 0.1) 0%, rgba(142, 150, 250, 0.04) 46%, rgba(142, 150, 250, 0) 82%),
+    #16161a !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-bs-theme] body.sh-auth-page {
+  background-color: #f7f8fc;
+  background-image:
+    radial-gradient(90% 70% at 10% 0%, rgba(38, 53, 217, 0.26) 0%, rgba(38, 53, 217, 0.1) 44%, rgba(38, 53, 217, 0) 82%),
+    radial-gradient(80% 64% at 92% 12%, rgba(59, 70, 242, 0.24) 0%, rgba(59, 70, 242, 0.09) 46%, rgba(59, 70, 242, 0) 84%),
+    radial-gradient(96% 78% at 70% 100%, rgba(59, 70, 242, 0.18) 0%, rgba(59, 70, 242, 0.07) 48%, rgba(59, 70, 242, 0) 86%),
+    radial-gradient(70% 60% at 0% 70%, rgba(142, 150, 250, 0.34) 0%, rgba(142, 150, 250, 0.12) 46%, rgba(142, 150, 250, 0) 82%);
+}
+
+html[data-bs-theme="dark"] body.sh-auth-page {
+  background-color: #111111;
+  background-image:
+    radial-gradient(90% 70% at 10% 0%, rgba(59, 70, 242, 0.3) 0%, rgba(59, 70, 242, 0.12) 44%, rgba(59, 70, 242, 0) 82%),
+    radial-gradient(80% 64% at 92% 14%, rgba(59, 70, 242, 0.22) 0%, rgba(59, 70, 242, 0.09) 46%, rgba(59, 70, 242, 0) 84%),
+    radial-gradient(96% 78% at 70% 100%, rgba(38, 53, 217, 0.3) 0%, rgba(38, 53, 217, 0.11) 48%, rgba(38, 53, 217, 0) 86%),
+    radial-gradient(70% 60% at 0% 70%, rgba(142, 150, 250, 0.12) 0%, rgba(142, 150, 250, 0.04) 46%, rgba(142, 150, 250, 0) 82%);
+}
+
+html[data-bs-theme] .sh-chat-composer-wrap {
+  border-end-start-radius: 26px;
+  border-end-end-radius: 26px;
+  overflow: hidden;
+}
+
+html[data-bs-theme] .sh-chat-main {
+  border-end-start-radius: 26px;
+  border-end-end-radius: 26px;
+  overflow: hidden;
+}
+
 html[data-bs-theme] .sh-auth-page main.container-xxl {
   max-width: 1080px;
 }
@@ -1569,6 +1878,13 @@ html[data-bs-theme] .sh-auth-page main.container-xxl {
     white-space: nowrap;
     padding: 0.45rem 0.4rem;
   }
+  /* Admin cells carry sentences - a rejection reason, a university name - and
+     nowrap made them run past the card and widen the page. They wrap, and a
+     long unbroken token breaks rather than pushing the table out. */
+  html[data-bs-theme] .table-responsive .sh-admin-table > :not(caption) > * > * {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   html[data-bs-theme] .table-responsive {
     border-radius: 18px;
   }
@@ -1581,13 +1897,13 @@ html[data-bs-theme] .sh-auth-page main.container-xxl {
    markers and the approve action were still Bootstrap green.
    --------------------------------------------------------- */
 html[data-bs-theme="light"] .alert-info {
-  background: rgba(24, 185, 166, 0.1);
-  border-color: rgba(24, 185, 166, 0.28);
-  color: #08574e;
+  background: rgba(59, 70, 242, 0.1);
+  border-color: rgba(59, 70, 242, 0.28);
+  color: #2635d9;
 }
 
 html[data-bs-theme] .text-success {
-  color: #7fe3d2 !important;
+  color: #8e96fa !important;
 }
 
 html[data-bs-theme="light"] .text-success {
@@ -1597,22 +1913,22 @@ html[data-bs-theme="light"] .text-success {
 html[data-bs-theme] .btn-success {
   --bs-btn-color: var(--accent-ink);
   --bs-btn-bg: var(--mint-500);
-  --bs-btn-border-color: rgba(24, 185, 166, 0.55);
+  --bs-btn-border-color: rgba(59, 70, 242, 0.55);
   --bs-btn-hover-bg: var(--mint-600);
   --bs-btn-hover-border-color: var(--mint-600);
   --bs-btn-hover-color: var(--accent-ink);
   --bs-btn-active-bg: var(--mint-600);
   --bs-btn-active-border-color: var(--mint-600);
   --bs-btn-active-color: var(--accent-ink);
-  background: linear-gradient(180deg, #2fd0bc, var(--mint-500) 45%, var(--mint-600));
-  border-color: rgba(24, 185, 166, 0.55);
+  background: linear-gradient(180deg, #5560f5, var(--mint-500) 45%, var(--mint-600));
+  border-color: rgba(59, 70, 242, 0.55);
   color: var(--accent-ink) !important;
   font-weight: 700;
 }
 
 html[data-bs-theme] .btn-success:hover,
 html[data-bs-theme] .btn-success:focus {
-  background: linear-gradient(180deg, #9df0e2, var(--mint-500) 45%, var(--mint-600));
+  background: linear-gradient(180deg, #b9c0fc, var(--mint-500) 45%, var(--mint-600));
   color: var(--accent-ink) !important;
 }
 
@@ -1629,6 +1945,18 @@ html[data-bs-theme] .btn-success:focus {
 html[data-bs-theme] .us-lockup,
 html[data-bs-theme] .navbar-brand {
   color: var(--text) !important;
+}
+
+/* The brand is a link to the home page, not a text link. The global
+   `a:hover { text-decoration: underline }` drew a line under the whole
+   lockup when it was hovered or tapped. The browser's focus ring stays, so
+   keyboard users still see where they are. */
+html[data-bs-theme] a.navbar-brand,
+html[data-bs-theme] a.navbar-brand:hover,
+html[data-bs-theme] a.navbar-brand:focus,
+html[data-bs-theme] a.navbar-brand:focus-visible,
+html[data-bs-theme] a.us-lockup:hover {
+  text-decoration: none;
 }
 
 html[data-bs-theme] .us-lockup .us-wordmark,
@@ -1653,6 +1981,55 @@ html[data-bs-theme] .text-danger {
   color: #ffb3bf !important;
 }
 
+/* The PDF glyph is a file-type marker, not a danger state: it goes mint
+   wherever it appears (composer, attachment rows, search results, course
+   files). The red is reserved for real danger. */
+html[data-bs-theme] .bi.bi-file-earmark-pdf-fill {
+  color: var(--mint-500) !important;
+}
+
+/* On a light card the mint above is only 2.5:1 against white, which is under
+   the 3:1 an icon needs to read as a shape. The deep teal is 5.4:1. */
+html[data-bs-theme="light"] .bi.bi-file-earmark-pdf-fill {
+  color: #2635d9 !important;
+}
+
+/* Signing out is destructive, so it keeps the danger red - but as an outline,
+   not a filled salmon block competing with the form it sits under. */
+html[data-bs-theme] #banner-logout-btn {
+  background: transparent;
+}
+
+/* The mobile search sheet was painting Bootstrap's default body background,
+   a blue-white (#f7f8fc). It takes the app's surface instead. */
+html[data-bs-theme="light"] .sh-search-sheet {
+  background: #eef0ff;
+}
+
+html[data-bs-theme="dark"] .sh-search-sheet {
+  background: rgba(17, 17, 17, 0.97);
+}
+
+/* Rows that are meant to scroll sideways keep scrolling, without the thin bar
+   Chrome and Safari paint under them. scrollbar-width alone does not reach
+   Chrome, so both spellings are needed. The search chips are NOT here: they
+   wrap. */
+html[data-bs-theme] .sh-filter-pills,
+html[data-bs-theme] #adminTabs,
+html[data-bs-theme] .sh-active-now-scroll,
+html[data-bs-theme] .sh-stories-scroll,
+html[data-bs-theme] .sh-pymk-scroll {
+  scrollbar-width: none;
+}
+
+html[data-bs-theme] .sh-filter-pills::-webkit-scrollbar,
+html[data-bs-theme] #adminTabs::-webkit-scrollbar,
+html[data-bs-theme] .sh-active-now-scroll::-webkit-scrollbar,
+html[data-bs-theme] .sh-stories-scroll::-webkit-scrollbar,
+html[data-bs-theme] .sh-pymk-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 html[data-bs-theme="light"] .text-danger {
   color: #b02a3c !important;
 }
@@ -1667,7 +2044,7 @@ html[data-bs-theme] .sh-verified-badge {
 html[data-bs-theme="light"] .bi-patch-check-fill,
 html[data-bs-theme="light"] .bi-patch-check-fill.text-primary,
 html[data-bs-theme="light"] .sh-verified-badge {
-  color: #0f9c8c !important;
+  color: #2635d9 !important;
 }
 
 /* --- 14.3 the one gold action per screen ----------------- */
@@ -1679,7 +2056,7 @@ html[data-bs-theme] #admin-inline-announcement-form button[type="submit"] {
   background: linear-gradient(180deg, var(--gold-300), var(--gold-500) 45%, var(--gold-600)) !important;
   border: 1px solid rgba(255, 255, 255, 0.4) !important;
   color: var(--reward-ink) !important;
-  box-shadow: 0 10px 24px rgba(24, 185, 166, 0.28) !important;
+  box-shadow: 0 10px 24px rgba(59, 70, 242, 0.28) !important;
 }
 
 html[data-bs-theme] #publish-post-btn:hover,
@@ -1687,7 +2064,7 @@ html[data-bs-theme] #student-login-form button[type="submit"]:hover,
 html[data-bs-theme] #student-register-form button[type="submit"]:hover,
 html[data-bs-theme] #admin-announcement-form button[type="submit"]:hover,
 html[data-bs-theme] #admin-inline-announcement-form button[type="submit"]:hover {
-  background: linear-gradient(180deg, #fbe7ae, var(--gold-400) 45%, var(--gold-500)) !important;
+  background: linear-gradient(180deg, #dde0fe, var(--gold-400) 45%, var(--gold-500)) !important;
   color: var(--reward-ink) !important;
 }
 
@@ -1706,7 +2083,7 @@ html[data-bs-theme] .sh-group-cover .opacity-75 {
 
 html[data-bs-theme] .sh-group-cover {
   background-image:
-    radial-gradient(120% 120% at 88% 0%, rgba(47, 208, 188, 0.42) 0%, transparent 62%),
+    radial-gradient(120% 120% at 88% 0%, rgba(59, 70, 242, 0.42) 0%, transparent 62%),
     linear-gradient(160deg, var(--teal-600) 0%, var(--teal-700) 55%, var(--teal-900) 100%);
 }
 
@@ -1720,10 +2097,10 @@ html[data-bs-theme] .sh-profile-hero-cover,
 html[data-bs-theme] .sh-profile-cover {
   background-color: var(--teal-700);
   background-image:
-    radial-gradient(110% 150% at 88% -10%, rgba(47, 208, 188, 0.5) 0%, transparent 58%),
-    radial-gradient(90% 130% at 8% 110%, rgba(24, 185, 166, 0.55) 0%, transparent 62%),
+    radial-gradient(110% 150% at 88% -10%, rgba(59, 70, 242, 0.5) 0%, transparent 58%),
+    radial-gradient(90% 130% at 8% 110%, rgba(59, 70, 242, 0.55) 0%, transparent 62%),
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 11px),
-    linear-gradient(160deg, #0e4f49 0%, #0b3b3d 55%, #072a2b 100%);
+    linear-gradient(160deg, #1b2452 0%, #1b2452 55%, #16161a 100%);
   background-size: cover;
   background-position: center;
 }
@@ -1758,8 +2135,8 @@ html[data-bs-theme] .sh-kpi-unit {
 }
 
 html[data-bs-theme] .sh-kpi-card.sh-kpi-card--hero {
-  border-color: rgba(24, 185, 166, 0.5) !important;
-  background-image: linear-gradient(160deg, rgba(24, 185, 166, 0.22), rgba(24, 185, 166, 0.05)) !important;
+  border-color: rgba(59, 70, 242, 0.5) !important;
+  background-image: linear-gradient(160deg, rgba(59, 70, 242, 0.22), rgba(59, 70, 242, 0.05)) !important;
 }
 
 html[data-bs-theme] .sh-kpi-card--hero .sh-kpi-value {
@@ -1768,7 +2145,7 @@ html[data-bs-theme] .sh-kpi-card--hero .sh-kpi-value {
 }
 
 html[data-bs-theme="light"] .sh-kpi-card--hero .sh-kpi-value {
-  color: #08574e;
+  color: #2635d9;
 }
 
 /* --- 14.7 Arabic-ordered date field --------------------- */
@@ -1803,7 +2180,7 @@ html[data-bs-theme] .sh-date-hint {
 /* Avatar rings read as a cut-out edge in both themes. */
 html[data-bs-theme] .sh-profile-hero-avatar,
 html[data-bs-theme] .sh-avatar-ring {
-  border-color: rgba(4, 25, 26, 0.85) !important;
+  border-color: rgba(17, 17, 17, 0.85) !important;
 }
 
 html[data-bs-theme="light"] .sh-profile-hero-avatar,
@@ -1814,14 +2191,14 @@ html[data-bs-theme="light"] .sh-avatar-ring {
 /* Pending/status chips read as neutral, not as gold. */
 html[data-bs-theme] .badge.bg-warning,
 html[data-bs-theme] .text-bg-warning {
-  background-color: rgba(139, 181, 175, 0.3) !important;
+  background-color: rgba(59, 70, 242, 0.3) !important;
   color: var(--text) !important;
 }
 
 html[data-bs-theme="light"] .badge.bg-warning,
 html[data-bs-theme="light"] .text-bg-warning {
   background-color: rgba(95, 132, 126, 0.16) !important;
-  color: #2c4a46 !important;
+  color: #1b2452 !important;
 }
 
 /* The stories strip fades out where it is cut, so the edge reads
@@ -1873,12 +2250,12 @@ html[data-bs-theme] .sh-auth-page .input-group {
 
 html[data-bs-theme="light"] .sh-auth-page .input-group {
   background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(11, 59, 61, 0.22);
+  border-color: rgba(17, 17, 17, 0.22);
 }
 
 html[data-bs-theme] .sh-auth-page .input-group:focus-within {
   border-color: var(--mint-400);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.22);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.22);
 }
 
 html[data-bs-theme] .sh-auth-page .input-group > .form-control,
@@ -1906,11 +2283,11 @@ html[data-bs-theme] .sh-auth-page .input-group > .btn {
 html[data-bs-theme] .sh-auth-page .input-group > .btn:hover,
 html[data-bs-theme] .sh-auth-page .input-group > .btn:focus-visible {
   color: var(--mint-500);
-  background: rgba(24, 185, 166, 0.08);
+  background: rgba(59, 70, 242, 0.08);
 }
 
 html[data-bs-theme="light"] .sh-auth-page .input-group > .btn {
-  border-inline-start-color: rgba(11, 59, 61, 0.16);
+  border-inline-start-color: rgba(17, 17, 17, 0.16);
 }
 
 /* 15.2 One clear button per search field, and it never wraps. */
@@ -1975,7 +2352,7 @@ html[data-bs-theme] .sh-demo-states {
 
 html[data-bs-theme="light"] .sh-demo-states {
   background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(11, 59, 61, 0.16);
+  border-color: rgba(17, 17, 17, 0.16);
 }
 
 html[data-bs-theme] .sh-demo-states__label {
@@ -2013,13 +2390,13 @@ html[data-bs-theme] .sh-demo-states__btn {
 
 html[data-bs-theme] .sh-demo-states__btn:hover {
   color: var(--mint-300);
-  background: rgba(24, 185, 166, 0.12);
+  background: rgba(59, 70, 242, 0.12);
 }
 
 html[data-bs-theme] .sh-demo-states__btn.is-active {
   color: var(--accent-ink);
   background: var(--mint-500);
-  border-color: rgba(24, 185, 166, 0.6);
+  border-color: rgba(59, 70, 242, 0.6);
 }
 
 @media (max-width: 991.98px) {
@@ -2098,7 +2475,7 @@ html[data-bs-theme="dark"] .sh-demo-states__btn:focus-visible {
 /* 16.2 a count badge sitting on the active (mint) tab */
 html[data-bs-theme="dark"] .nav-pills .nav-link.active .badge,
 html[data-bs-theme="light"] .nav-pills .nav-link.active .badge {
-  background: rgba(4, 25, 26, 0.45) !important;
+  background: rgba(17, 17, 17, 0.45) !important;
   border-color: transparent !important;
   color: #ffffff !important;
 }
@@ -2149,25 +2526,25 @@ html[data-bs-theme="light"] .btn-outline-danger {
 html[data-bs-theme] .sh-avatar:not(.sh-avatar--icon),
 html[data-bs-theme] .sh-story-circle-avatar,
 html[data-bs-theme] .sh-profile-hero-avatar {
-  background: linear-gradient(160deg, #0f7f70 0%, #07564c 100%) !important;
+  background: linear-gradient(160deg, #2635d9 0%, #2635d9 100%) !important;
   color: #ffffff !important;
 }
 
 /* Icon circles. The gradient above carries white letters, so it stays on
    letter avatars, story circles and the profile hero. An icon cannot ride
-   it: the `.sh-avatar .bi` rules set the glyph to #08574e in light theme,
+   it: the `.sh-avatar .bi` rules set the glyph to #2635d9 in light theme,
    which is a dark teal icon on a dark teal fill - 1.1:1, invisible.
    An icon circle instead gets a tinted fill with a same-hue ink, so the
    pair is chosen rather than inherited: every pair below is 6.7:1 or
    better, and the colour still says what it said (danger for PDFs,
    primary for collections, success for groups). */
 html[data-bs-theme] .sh-avatar.sh-avatar--icon {
-  background: #0d3a36 !important;
-  color: #7fe9d8 !important;
+  background: #16161a !important;
+  color: #8e96fa !important;
 }
 
 html[data-bs-theme] .sh-avatar.sh-avatar--icon .bi {
-  color: #7fe9d8 !important;
+  color: #8e96fa !important;
 }
 
 html[data-bs-theme] .sh-avatar.sh-avatar--icon.text-danger {
@@ -2180,22 +2557,22 @@ html[data-bs-theme] .sh-avatar.sh-avatar--icon.text-danger .bi {
 }
 
 html[data-bs-theme] .sh-avatar.sh-avatar--icon.text-success {
-  background: #0d3527 !important;
-  color: #7ee0a8 !important;
+  background: #16161a !important;
+  color: #7a83f8 !important;
 }
 
 html[data-bs-theme] .sh-avatar.sh-avatar--icon.text-success .bi {
-  color: #7ee0a8 !important;
+  color: #7a83f8 !important;
 }
 
 html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon {
-  background: #d3f0ea !important;
-  color: #0a4f47 !important;
-  border-color: #a9dcd1 !important;
+  background: #c7cbfb !important;
+  color: #242424 !important;
+  border-color: #7a83f8 !important;
 }
 
 html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon .bi {
-  color: #0a4f47 !important;
+  color: #242424 !important;
 }
 
 html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-danger {
@@ -2209,13 +2586,13 @@ html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-danger .bi {
 }
 
 html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-success {
-  background: #d9f0e3 !important;
-  color: #0e5c3a !important;
-  border-color: #b2ddc6 !important;
+  background: #c7cbfb !important;
+  color: #2635d9 !important;
+  border-color: #7a83f8 !important;
 }
 
 html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-success .bi {
-  color: #0e5c3a !important;
+  color: #2635d9 !important;
 }
 
 /* File sizes read "2.4 MB". The number and the unit are two Latin runs, and
@@ -2251,12 +2628,24 @@ html[data-bs-theme] .sh-composer-select {
   min-height: 40px;
 }
 
+/* Below the sm breakpoint search has two entry points that already work: the
+   navbar icon opens the bottom sheet. The desktop form inside the collapsed
+   menu measured 639px wide at a 390 viewport and put 259px of its results
+   panel off-screen, so it is hidden there. It cannot be hidden with a d-none
+   class: syncAuthUI() toggles d-none on every .sh-verified-only element and
+   strips it again for an approved student. */
+@media (max-width: 575.98px) {
+  #sh-global-search-form {
+    display: none;
+  }
+}
+
 /* 2. Buttons: the mint fill carries the deep teal ink, not white. */
 html[data-bs-theme] .btn-primary,
 html[data-bs-theme] .btn-primary:focus,
 html[data-bs-theme] .btn-primary:active,
 html[data-bs-theme] .btn-check:checked + .btn-primary {
-  color: #04191a !important;
+  color: #111111 !important;
 }
 
 /* The fill is a gradient (see the dump), so the ink has to be the one the
@@ -2265,25 +2654,25 @@ html[data-bs-theme] .btn-check:checked + .btn-primary {
 html[data-bs-theme="light"] .btn-primary,
 html[data-bs-theme="light"] .btn-primary:focus,
 html[data-bs-theme="light"] .btn-primary:active {
-  color: #04241f !important;
-  background-color: #18b9a6 !important;
-  border-color: #0f9c8c !important;
+  color: #111111 !important;
+  background-color: #3b46f2 !important;
+  border-color: #2635d9 !important;
 }
 
 html[data-bs-theme] .btn-outline-primary {
-  color: #cffaf2 !important;
-  border-color: rgba(127, 227, 210, 0.55) !important;
+  color: #dde0fe !important;
+  border-color: rgba(142, 150, 250, 0.55) !important;
 }
 
 html[data-bs-theme="light"] .btn-outline-primary {
-  color: #07564c !important;
-  border-color: rgba(7, 86, 76, 0.45) !important;
+  color: #2635d9 !important;
+  border-color: rgba(32, 32, 32, 0.45) !important;
 }
 
 /* 4. The name chip in the story viewer header: its own selector. */
 html[data-bs-theme] .sh-story-viewer-header .x-small.fw-semibold,
 html[data-bs-theme] .sh-story-viewers-drawer .x-small.fw-semibold {
-  background: #08574e !important;
+  background: #2635d9 !important;
   color: #ffffff !important;
   border-radius: 999px;
   padding: 2px 8px;
@@ -2301,24 +2690,24 @@ html[data-bs-theme] .sh-search-dropdown .opacity-75 {
    destructive variant keeps red but takes a red deep enough to carry
    white. */
 html[data-bs-theme] .text-bg-success {
-  background-color: #0f9c8c !important;
-  color: #04191a !important;
+  background-color: #2635d9 !important;
+  color: #111111 !important;
 }
 
 html[data-bs-theme] .text-bg-primary {
-  background-color: #18b9a6 !important;
-  color: #04191a !important;
+  background-color: #3b46f2 !important;
+  color: #111111 !important;
 }
 
 html[data-bs-theme] .text-bg-warning,
 html[data-bs-theme] .text-bg-amber-soft {
-  background-color: #2fd0bc !important;
-  color: #04241f !important;
+  background-color: #5560f5 !important;
+  color: #111111 !important;
 }
 
 html[data-bs-theme="light"] .text-bg-warning,
 html[data-bs-theme="light"] .text-bg-amber-soft {
-  background-color: #08574e !important;
+  background-color: #2635d9 !important;
   color: #ffffff !important;
 }
 
@@ -2335,11 +2724,11 @@ html[data-bs-theme="light"] .text-bg-danger {
 /* The tinted-text family: one step brighter in dark, so it clears 4.5
    on the lightest glass without touching the sheen or the grain. */
 html[data-bs-theme] .text-primary {
-  color: #cffaf2 !important;
+  color: #dde0fe !important;
 }
 
 html[data-bs-theme="light"] .text-primary {
-  color: #07564c !important;
+  color: #2635d9 !important;
 }
 
 /* :where() keeps this at zero specificity so it can lift meta text without
@@ -2361,7 +2750,7 @@ html[data-bs-theme] .opacity-75 {
 html[data-bs-theme] .sh-post-chip.text-bg-danger,
 html[data-bs-theme] .sh-official-badge,
 html[data-bs-theme] .badge.text-bg-danger:not(.rounded-pill):not(.sh-badge-pulse) {
-  background: #0a1719 !important;
+  background: #111111 !important;
   color: #ffffff !important;
   border: 1px solid rgba(255, 255, 255, 0.16);
   letter-spacing: 0;
@@ -2374,9 +2763,9 @@ html[data-bs-theme] .badge.text-bg-danger:not(.rounded-pill):not(.sh-badge-pulse
 html[data-bs-theme="light"] .sh-post-chip.text-bg-danger,
 html[data-bs-theme="light"] .sh-official-badge,
 html[data-bs-theme="light"] .badge.text-bg-danger:not(.rounded-pill):not(.sh-badge-pulse) {
-  background: #0d1f21 !important;
+  background: #111111 !important;
   color: #ffffff !important;
-  border-color: rgba(13, 31, 33, 0.5);
+  border-color: rgba(17, 17, 17, 0.5);
 }
 
 
@@ -2417,25 +2806,25 @@ html[data-bs-theme] .sh-search-dropdown .text-body-secondary {
    bar's own glass through - the result titles sat on (116,137,138) and read
    at 3.49. A floating menu needs its own ground. */
 html[data-bs-theme="dark"] .sh-search-dropdown {
-  background: rgba(6, 38, 40, 0.95) !important;
+  background: rgba(17, 17, 17, 0.95) !important;
 }
 
 html[data-bs-theme="light"] .sh-search-dropdown {
-  background: rgba(242, 253, 249, 0.97) !important;
+  background: rgba(238, 240, 255, 0.97) !important;
 }
 
 /* Filter chips: the inactive ones were a translucent white on that ground
    with white ink at 3.69. Solid green steps, ink set with them. */
 html[data-bs-theme="dark"] .sh-search-dropdown .sh-search-cat-btn:not(.active) {
-  background: #0a4b45 !important;
+  background: #16161a !important;
   color: #ffffff !important;
-  border-color: rgba(127, 227, 210, 0.35) !important;
+  border-color: rgba(142, 150, 250, 0.35) !important;
 }
 
 html[data-bs-theme="light"] .sh-search-dropdown .sh-search-cat-btn:not(.active) {
-  background: #dff6ef !important;
-  color: #07564c !important;
-  border-color: rgba(7, 86, 76, 0.2) !important;
+  background: #eef0ff !important;
+  color: #2635d9 !important;
+  border-color: rgba(32, 32, 32, 0.2) !important;
 }
 
 /* =========================================================
@@ -2486,20 +2875,20 @@ html[data-bs-theme] .sh-dropdown-scroll {
    goes to ~0.97-0.98 and keeps its border, blur and shadow. */
 html[data-bs-theme="dark"] .dropdown-menu,
 html[data-bs-theme="dark"] .sh-dropdown-menu {
-  background: rgba(8, 42, 43, 0.98) !important;
+  background: rgba(17, 17, 17, 0.98) !important;
 }
 
 html[data-bs-theme="light"] .dropdown-menu,
 html[data-bs-theme="light"] .sh-dropdown-menu {
-  background: rgba(252, 255, 254, 0.98) !important;
+  background: rgba(238, 240, 255, 0.98) !important;
 }
 
 html[data-bs-theme="dark"] .sh-wa-emoji-popover {
-  background: rgba(8, 42, 43, 0.98) !important;
+  background: rgba(17, 17, 17, 0.98) !important;
 }
 
 html[data-bs-theme="light"] .sh-wa-emoji-popover {
-  background: rgba(252, 255, 254, 0.98) !important;
+  background: rgba(238, 240, 255, 0.98) !important;
 }
 
 /* --- 15.3 Chat "online now" strip -------------------------
@@ -2511,12 +2900,12 @@ html[data-bs-theme] .sh-active-now-pill {
 
 html[data-bs-theme] .sh-active-now-pill:hover,
 html[data-bs-theme] .sh-active-now-pill:focus-visible {
-  background: rgba(24, 185, 166, 0.12);
+  background: rgba(59, 70, 242, 0.12);
 }
 
 html[data-bs-theme="dark"] .sh-active-now-pill:hover,
 html[data-bs-theme="dark"] .sh-active-now-pill:focus-visible {
-  background: rgba(127, 227, 210, 0.14);
+  background: rgba(142, 150, 250, 0.14);
 }
 
 /* --- 15.4 Admin console on a phone -----------------------

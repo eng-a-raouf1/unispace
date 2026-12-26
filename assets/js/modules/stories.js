@@ -294,7 +294,7 @@ window.StudentHub.Modules.Stories = (() => {
 
     const addAvatarStyle = mySafeAvatar
       ? `background-image:url('${escapeHtml(mySafeAvatar)}');background-size:cover;background-position:center`
-      : `background:${sanitizeColor(u.avatarColor, "#0e4f49")}`;
+      : `background:${sanitizeColor(u.avatarColor, "#1b2452")}`;
 
     const addCard = `
       <div class="sh-story-circle-item sh-story-circle-add" data-bs-toggle="modal" data-bs-target="#addStoryModal" role="button" tabindex="0" title="${escapeHtml(t("createStoryText"))}">
@@ -328,7 +328,7 @@ window.StudentHub.Modules.Stories = (() => {
         const color = sanitizeColor(
           isMe
             ? u.avatarColor
-            : s.avatarColor || (peer ? peer.avatarColor : dirEntry ? dirEntry.avatarColor : "#0e4f49")
+            : s.avatarColor || (peer ? peer.avatarColor : dirEntry ? dirEntry.avatarColor : "#1b2452")
         );
         const avatarUrl = getUserAvatarUrl(group.userId, u, sState);
         const displayName = isMe ? t("yourStoryShortLabel") : name.split(" ").slice(0, 2).join(" ");
@@ -372,7 +372,7 @@ window.StudentHub.Modules.Stories = (() => {
     const name = isMe ? loc(u.full_name) : loc(s.author) || (peer ? loc(peer.name) : "Student");
     const initials = isMe ? loc(u.initials) : loc(s.initials) || (peer ? loc(peer.initials) : "S");
     const color = sanitizeColor(
-      isMe ? u.avatarColor : s.avatarColor || (peer ? peer.avatarColor : "#0e4f49")
+      isMe ? u.avatarColor : s.avatarColor || (peer ? peer.avatarColor : "#1b2452")
     );
     const avatarUrl = isMe ? sanitizeUrl(u.profile_picture) : "";
     const captionTxt = loc(s.videoCaption) || loc(s.caption) || "";
@@ -402,7 +402,7 @@ window.StudentHub.Modules.Stories = (() => {
         ? `<video id="story-active-video" src="${escapeHtml(safeMediaUrl)}" class="w-100 sh-story-viewer-stage bg-black" controls autoplay muted playsinline></video>`
         : `<img src="${escapeHtml(safeMediaUrl)}" class="w-100 sh-story-viewer-stage bg-black" loading="lazy" decoding="async" alt="story" />`
       : `<div class="sh-story-viewer-stage d-flex align-items-center justify-content-center p-4 px-5 text-white fs-5 fw-bold text-center" style="background:${escapeHtml(
-          sanitizeColor(s.bg, "linear-gradient(135deg,#0b3b3d,#0e4f49,#c68f1c)")
+          sanitizeColor(s.bg, "linear-gradient(135deg,#1b2452,#1b2452,#c68f1c)")
         )}">
            ${escapeHtml(captionTxt)}
          </div>`;
@@ -550,7 +550,7 @@ window.StudentHub.Modules.Stories = (() => {
         ? viewersList
             .map((v) => {
               const vAvatarUrl = getUserAvatarUrl(v.user_id, u, sState);
-              const vColor = sanitizeColor(v.avatarColor, "#0e4f49");
+              const vColor = sanitizeColor(v.avatarColor, "#1b2452");
               return `
               <div class="p-2 px-3 rounded-3 border bg-body-tertiary mb-2 d-flex align-items-center justify-content-between gap-2 sh-clickable-author" data-view-peer-profile="${
                 v.user_id

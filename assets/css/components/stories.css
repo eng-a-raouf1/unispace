@@ -62,8 +62,8 @@ html[dir="ltr"] .sh-stories-scroll {
 }
 
 .sh-story-ring.unviewed {
-  background: linear-gradient(135deg, #d0a24b 0%, #7fe3d2 42%, #072a2b 100%);
-  box-shadow: 0 4px 12px rgba(24, 185, 166, 0.28);
+  background: linear-gradient(135deg, #3b46f2 0%, #8e96fa 42%, #16161a 100%);
+  box-shadow: 0 4px 12px rgba(59, 70, 242, 0.28);
 }
 
 .sh-story-ring.viewed {
@@ -72,7 +72,7 @@ html[dir="ltr"] .sh-stories-scroll {
 
 .sh-story-ring.sh-story-ring-add {
   background: transparent;
-  border: 2px dashed rgba(24, 185, 166, 0.72);
+  border: 2px dashed rgba(59, 70, 242, 0.72);
   padding: 3px;
 }
 
@@ -198,7 +198,7 @@ html[data-bs-theme="dark"] .sh-story-viewer-footer {
 
 .sh-story-stage-wrap {
   position: relative;
-  background-color: #0b141b;
+  background-color: #111111;
   overflow: hidden;
   user-select: none;
 }
@@ -243,7 +243,7 @@ html[data-bs-theme="dark"] .sh-story-viewer-footer {
   height: 38px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(4, 25, 26, 0.78);
+  background: rgba(17, 17, 17, 0.78);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -306,7 +306,7 @@ html[data-bs-theme="dark"] .sh-story-viewer-footer {
   max-width: 92%;
   padding: 0.32rem 0.65rem;
   border-radius: 0.85rem;
-  background: rgba(12, 20, 28, 0.78);
+  background: rgba(17, 17, 17, 0.78);
   backdrop-filter: blur(8px);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -335,7 +335,7 @@ html[data-bs-theme="dark"] .sh-story-viewer-footer {
   background: transparent;
 }
 .sh-story-card-owner .sh-story-ring {
-  box-shadow: 0 4px 12px rgba(24, 185, 166, 0.28);
+  box-shadow: 0 4px 12px rgba(59, 70, 242, 0.28);
 }
 
 .sh-story-all-comments-panel {
@@ -349,24 +349,24 @@ html[data-bs-theme="dark"] .sh-story-viewer-footer {
 }
 
 html[data-bs-theme="light"] .sh-story-all-comments-panel {
-  background: rgba(248, 250, 252, 0.96);
-  color: #0b3b3d;
+  background: rgba(238, 240, 255, 0.96);
+  color: #1b2452;
 }
 
 html[data-bs-theme="dark"] .sh-story-all-comments-panel {
-  background: rgba(4, 25, 26, 0.96);
-  color: #e8f6f2;
+  background: rgba(17, 17, 17, 0.96);
+  color: #eef0ff;
 }
 
 .sh-story-video-caption-bar {
   position: relative;
   z-index: 8;
-  background: rgba(12, 20, 27, 0.9);
-  color: #f8fafc;
+  background: rgba(17, 17, 17, 0.9);
+  color: #eef0ff;
   padding: 0.5rem 0.9rem;
   font-size: 0.86rem;
   text-align: center;
-  border-top: 1px solid rgba(24, 185, 166, 0.4);
+  border-top: 1px solid rgba(59, 70, 242, 0.4);
 }
 
 .sh-story-owner-insights {
@@ -382,12 +382,12 @@ html[data-bs-theme="dark"] .sh-story-all-comments-panel {
 }
 
 html[data-bs-theme="light"] .sh-story-owner-insights {
-  background-color: rgba(11, 59, 61, 0.08);
+  background-color: rgba(17, 17, 17, 0.08);
   color: var(--sh-ink-light);
 }
 
 html[data-bs-theme="dark"] .sh-story-owner-insights {
-  background-color: rgba(47, 208, 188, 0.14);
+  background-color: rgba(59, 70, 242, 0.14);
   color: var(--sh-ink-dark);
 }
 
@@ -401,7 +401,7 @@ html[data-bs-theme="dark"] .sh-story-owner-insights {
   height: 4px;
   flex: 1;
   border-radius: 999px;
-  background: rgba(11, 59, 61, 0.25);
+  background: rgba(17, 17, 17, 0.25);
   overflow: hidden;
   position: relative;
 }

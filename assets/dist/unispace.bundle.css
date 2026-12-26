@@ -7,7 +7,7 @@
    Dark is the default mode; light is opt-in via data-bs-theme="light"
    (and data-theme="light" for parity with the design brief).
    ---------------------------------------------------------
-   Accent = mint (#18b9a6). Gold is the reward: it paints the crest,
+   Accent = mint (#3b46f2). Gold is the reward: it paints the crest,
    the verified badge and the one action that finishes a screen, and
    nothing else. Red is destructive only.
    Legacy --sh-* names are kept as aliases so every existing
@@ -16,55 +16,55 @@
 
 :root {
   /* ---------- brand ---------- */
-  --teal-900: #04191a;
-  --teal-800: #072a2b;
-  --teal-700: #0b3b3d;
-  --teal-600: #0e4f49;
-  --teal-500: #17786a;
-  --mint-700: #08574e;
-  --mint-600: #0f9c8c;
-  --mint-500: #18b9a6;
-  --mint-400: #2fd0bc;
-  --mint-300: #7fe3d2;
-  --mint-200: #cffaf2;
+  --teal-900: #111111;
+  --teal-800: #16161a;
+  --teal-700: #1b2452;
+  --teal-600: #1b2452;
+  --teal-500: #232c5e;
+  --mint-700: #2635d9;
+  --mint-600: #2635d9;
+  --mint-500: #3b46f2;
+  --mint-400: #5560f5;
+  --mint-300: #8e96fa;
+  --mint-200: #dde0fe;
   /* legacy names, green values: nothing gold survives in the palette */
-  --gold-600: #0f9c8c;
-  --gold-500: #18b9a6;
-  --gold-400: #2fd0bc;
-  --gold-300: #7fe3d2;
-  --gold-200: #cffaf2;
+  --gold-600: #2635d9;
+  --gold-500: #3b46f2;
+  --gold-400: #5560f5;
+  --gold-300: #8e96fa;
+  --gold-200: #dde0fe;
   /* ---------- mint scale: the accent ---------- */
-  --page: #e4f6f0;
+  --page: #f7f8fc;
   --danger-500: #ff5d72;
-  --danger-ink: #2a0710;
-  --menu-bg: #0a2f30;
-  --overlay: #02100f;
-  --ink-on-light: #08574e;
+  --danger-ink: #0b1030;
+  --menu-bg: #141a3a;
+  --overlay: #111111;
+  --ink-on-light: #2635d9;
 
   /* ---------- semantic (dark, default) ---------- */
   /* The canvas is what the glass has to show through: a smooth one-tone
      gradient gives the blur nothing to work with, so the panels read as
      flat fills. Four light pools sit under the content instead. */
   --bg:
-    radial-gradient(58% 44% at 16% 0%, rgba(78, 220, 196, 0.09) 0%, rgba(78, 220, 196, 0) 68%),
-    radial-gradient(50% 40% at 86% 10%, rgba(50, 186, 210, 0.08) 0%, rgba(50, 186, 210, 0) 70%),
-    radial-gradient(58% 42% at 44% 54%, rgba(34, 202, 180, 0.1) 0%, rgba(34, 202, 180, 0) 74%),
-    radial-gradient(72% 48% at 52% 104%, rgba(24, 160, 148, 0.1) 0%, rgba(24, 160, 148, 0) 72%),
-    linear-gradient(180deg, #0c4644 0%, #0a3c3e 40%, #072e32 72%, #051f24 100%);
+    radial-gradient(58% 44% at 16% 0%, rgba(59, 70, 242, 0.09) 0%, rgba(59, 70, 242, 0) 68%),
+    radial-gradient(50% 40% at 86% 10%, rgba(59, 70, 242, 0.08) 0%, rgba(59, 70, 242, 0) 70%),
+    radial-gradient(58% 42% at 44% 54%, rgba(59, 70, 242, 0.1) 0%, rgba(59, 70, 242, 0) 74%),
+    radial-gradient(72% 48% at 52% 104%, rgba(38, 53, 217, 0.1) 0%, rgba(38, 53, 217, 0) 72%),
+    linear-gradient(180deg, #111111 0%, #111111 60%, #111111 100%);
   --surface: rgba(255, 255, 255, 0.06);
   --surface-strong: rgba(255, 255, 255, 0.1);
   --surface-border: rgba(255, 255, 255, 0.3);
   --surface-hairline: rgba(255, 255, 255, 0.16);
   --input-bg: rgba(255, 255, 255, 0.08);
-  --text: #f0fbf9;
-  --text-muted: #e9f7f3;
-  --text-faint: #e2f3ef;
+  --text: #f7f9f5;
+  --text-muted: #eef5ea;
+  --text-faint: #e4efe0;
   --accent: var(--mint-500);
-  --accent-ink: var(--teal-900);
-  --link: #b6f2e6;
+  --accent-ink: #ffffff;
+  --link: #b9c0fc;
   /* ---------- reward: a brighter green step, never a second hue ---------- */
   --reward: var(--mint-400);
-  --reward-ink: var(--teal-900);
+  --reward-ink: #ffffff;
   --reward-text: var(--mint-200);
   --reward-graphic: var(--mint-400);
 
@@ -77,7 +77,7 @@
   --shadow-glass:
     0 30px 70px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.5) inset,
     0 -20px 44px rgba(0, 0, 0, 0.22) inset, 0 0 0 1px rgba(255, 255, 255, 0.03);
-  --shadow-accent: 0 10px 24px rgba(24, 185, 166, 0.35);
+  --shadow-accent: 0 10px 24px rgba(59, 70, 242, 0.35);
   --shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.28);
 
   /* ---------- motion ---------- */
@@ -90,21 +90,21 @@
   --sh-primary-hover: var(--mint-600);
   --sh-primary-bright: var(--mint-400);
   --sh-primary-light-accent: var(--mint-300);
-  --sh-primary-soft: rgba(24, 185, 166, 0.14);
+  --sh-primary-soft: rgba(59, 70, 242, 0.14);
 
   --sh-accent: var(--mint-500);
   --sh-accent-hover: var(--mint-600);
   --sh-accent-bright: var(--mint-300);
-  --sh-accent-soft: rgba(24, 185, 166, 0.16);
+  --sh-accent-soft: rgba(59, 70, 242, 0.16);
 
-  --sh-gradient: linear-gradient(160deg, #0e4f49 0%, #0b3b3d 55%, #072a2b 100%);
-  --sh-crest-gradient: radial-gradient(120% 120% at 20% 0%, #17786a 0%, #0b3b3d 55%, #04191a 100%);
-  --sh-gold-gradient: linear-gradient(180deg, var(--gold-300) 0%, var(--gold-500) 45%, #0f9c8c 100%);
+  --sh-gradient: linear-gradient(160deg, #1b2452 0%, #1b2452 55%, #16161a 100%);
+  --sh-crest-gradient: radial-gradient(120% 120% at 20% 0%, #232c5e 0%, #1b2452 55%, #111111 100%);
+  --sh-gold-gradient: linear-gradient(180deg, var(--gold-300) 0%, var(--gold-500) 45%, #2635d9 100%);
 
   --sh-bg-light: var(--page);
   --sh-surface-light: rgba(255, 255, 255, 0.52);
   --sh-surface-elevated-light: rgba(255, 255, 255, 0.68);
-  --sh-border-light: rgba(11, 59, 61, 0.12);
+  --sh-border-light: rgba(17, 17, 17, 0.12);
   --sh-ink-light: var(--teal-700);
 
   --sh-bg-dark: var(--teal-900);
@@ -119,7 +119,7 @@
   /* ---------- bootstrap bridge (dark) ---------- */
   --bs-body-bg: transparent;
   --bs-body-color: var(--text);
-  --bs-emphasis-color: #f2fffb;
+  --bs-emphasis-color: #eef0ff;
   --bs-secondary-color: var(--text-muted);
   --bs-tertiary-color: var(--text-faint);
   --bs-border-color: var(--surface-border);
@@ -127,29 +127,36 @@
   --bs-secondary-bg: rgba(255, 255, 255, 0.08);
   --bs-tertiary-bg: rgba(255, 255, 255, 0.07);
   --bs-primary: var(--mint-500);
-  --bs-primary-rgb: 24, 185, 166;
+  --bs-primary-rgb: 59, 70, 242;
   --bs-link-color: var(--mint-300);
   --bs-link-hover-color: var(--mint-200);
-  --bs-link-color-rgb: 127, 227, 210;
+  --bs-link-color-rgb: 59, 70, 242;
   --bs-warning: var(--gold-300);
   --bs-warning-rgb: 246, 211, 120;
+  /* Bootstrap ships a cyan --bs-info and nothing here overrode it, so every
+     info badge (post-type tags, exam quiz badges) stayed blue. This is the
+     mint the rest of the app already uses, at the cyan's lightness, so the
+     black ink on it keeps the contrast it had. */
+  --bs-info: #5560f5;
+  --bs-info-rgb: 59, 70, 242;
+  --bs-code-color: #8e96fa;
   --bs-card-bg: transparent;
   --bs-card-border-color: var(--surface-border);
   --bs-card-color: var(--text);
-  --bs-dropdown-bg: #0c3a3b;
+  --bs-dropdown-bg: #171e44;
   --bs-dropdown-link-color: var(--text);
-  --bs-dropdown-link-hover-bg: rgba(24, 185, 166, 0.16);
+  --bs-dropdown-link-hover-bg: rgba(59, 70, 242, 0.16);
   --bs-dropdown-link-hover-color: #ffffff;
   --bs-dropdown-border-color: var(--surface-border);
-  --bs-modal-bg: #0a2f30;
-  --bs-offcanvas-bg: #0a2f30;
+  --bs-modal-bg: #141a3a;
+  --bs-offcanvas-bg: #141a3a;
   --bs-nav-link-color: var(--text-muted);
   --bs-nav-pills-link-active-bg: var(--mint-500);
-  --bs-nav-pills-link-active-color: var(--teal-900);
+  --bs-nav-pills-link-active-color: #ffffff;
   --bs-table-bg: transparent;
   --bs-table-color: var(--text);
   --bs-table-border-color: var(--surface-hairline);
-  --bs-focus-ring-color: rgba(24, 185, 166, 0.3);
+  --bs-focus-ring-color: rgba(59, 70, 242, 0.3);
 }
 
 html[data-bs-theme="light"],
@@ -157,32 +164,31 @@ html[data-theme="light"] {
   /* Light glass only reads if there is colour under it: the pools below
      give the blur something to pull through. */
   --bg:
-    radial-gradient(54% 42% at 16% 2%, #79d8c2 0%, rgba(121, 216, 194, 0) 70%),
-    radial-gradient(50% 40% at 88% 10%, #86d2ee 0%, rgba(134, 210, 238, 0) 70%),
-    radial-gradient(58% 44% at 44% 56%, #9fe3cd 0%, rgba(159, 227, 205, 0) 72%),
-    radial-gradient(56% 42% at 10% 98%, #b3e0f7 0%, rgba(179, 224, 247, 0) 72%),
-    linear-gradient(180deg, #b3ded3 0%, #c4e7de 46%, #dcf1eb 100%);
-  --surface: rgba(223, 248, 241, 0.42);
-  --surface-strong: rgba(214, 245, 236, 0.6);
-  --surface-border: rgba(11, 59, 61, 0.14);
-  --surface-hairline: rgba(11, 59, 61, 0.1);
-  --input-bg: rgba(236, 253, 248, 0.72);
-  --text: #0b3b3d;
-  --text-muted: #2f5651;
-  --text-faint: #4a6a65;
+    radial-gradient(54% 42% at 16% 2%, rgba(59, 70, 242, 0.1) 0%, rgba(59, 70, 242, 0) 70%),
+    radial-gradient(50% 40% at 88% 10%, rgba(59, 70, 242, 0.08) 0%, rgba(59, 70, 242, 0) 70%),
+    radial-gradient(58% 44% at 44% 56%, rgba(38, 53, 217, 0.05) 0%, rgba(38, 53, 217, 0) 72%),
+    linear-gradient(180deg, #f7f8fc 0%, #f7f8fc 100%);
+  --surface: rgba(248, 248, 248, 0.42);
+  --surface-strong: rgba(238, 240, 255, 0.6);
+  --surface-border: rgba(17, 17, 17, 0.14);
+  --surface-hairline: rgba(17, 17, 17, 0.1);
+  --input-bg: rgba(248, 248, 248, 0.72);
+  --text: #1b2452;
+  --text-muted: #2635d9;
+  --text-faint: #5c5c5c;
   --accent: var(--mint-500);
-  --accent-ink: var(--teal-900);
-  --link: #08574e;
-  --reward-text: #0a6558;
-  --reward-graphic: #0f9c8c;
+  --accent-ink: #ffffff;
+  --link: #2635d9;
+  --reward-text: #2635d9;
+  --reward-graphic: #2635d9;
   --shadow-glass:
-    0 26px 56px rgba(11, 59, 61, 0.18), 0 2px 8px rgba(11, 59, 61, 0.06),
+    0 26px 56px rgba(17, 17, 17, 0.18), 0 2px 8px rgba(17, 17, 17, 0.06),
     0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 -18px 40px rgba(24, 185, 166, 0.1) inset;
-  --shadow-soft: 0 12px 30px rgba(11, 59, 61, 0.1);
+    0 -18px 40px rgba(59, 70, 242, 0.1) inset;
+  --shadow-soft: 0 12px 30px rgba(17, 17, 17, 0.1);
 
-  --sh-primary-soft: rgba(24, 185, 166, 0.08);
-  --sh-accent-soft: rgba(24, 185, 166, 0.08);
+  --sh-primary-soft: rgba(59, 70, 242, 0.08);
+  --sh-accent-soft: rgba(59, 70, 242, 0.08);
   --sh-surface-light: var(--surface);
   --sh-surface-elevated-light: var(--surface-strong);
   --sh-border-light: var(--surface-hairline);
@@ -190,30 +196,33 @@ html[data-theme="light"] {
 
   --bs-body-bg: transparent;
   --bs-body-color: var(--text);
-  --bs-emphasis-color: #062b2c;
+  --bs-emphasis-color: #111111;
   --bs-secondary-color: var(--text-muted);
   --bs-tertiary-color: var(--text-faint);
   --bs-border-color: var(--surface-hairline);
-  --bs-border-color-translucent: rgba(11, 59, 61, 0.1);
-  --bs-secondary-bg: rgba(214, 243, 235, 0.72);
-  --bs-tertiary-bg: rgba(204, 239, 229, 0.66);
-  --bs-primary: var(--mint-600);
-  --bs-primary-rgb: 15, 156, 140;
+  --bs-border-color-translucent: rgba(17, 17, 17, 0.1);
+  --bs-secondary-bg: rgba(199, 203, 251, 0.72);
+  --bs-tertiary-bg: rgba(199, 203, 251, 0.66);
+  --bs-primary: var(--mint-700);
+  --bs-primary-rgb: 38, 53, 217;
+  --bs-info: #5560f5;
+  --bs-info-rgb: 59, 70, 242;
+  --bs-code-color: #2635d9;
   --bs-link-color: var(--link);
-  --bs-link-hover-color: #0b6f63;
-  --bs-link-color-rgb: 15, 140, 124;
+  --bs-link-hover-color: #2635d9;
+  --bs-link-color-rgb: 38, 53, 217;
   --bs-card-bg: transparent;
   --bs-card-border-color: var(--surface-border);
   --bs-card-color: var(--text);
-  --bs-dropdown-bg: #f2fdf9;
+  --bs-dropdown-bg: #f4f6ff;
   --bs-dropdown-link-color: var(--text);
-  --bs-dropdown-link-hover-bg: rgba(24, 185, 166, 0.08);
+  --bs-dropdown-link-hover-bg: rgba(59, 70, 242, 0.08);
   --bs-dropdown-link-hover-color: var(--teal-700);
   --bs-dropdown-border-color: var(--surface-hairline);
-  --bs-modal-bg: #eefcf7;
-  --bs-offcanvas-bg: #eefcf7;
-  --menu-bg: #f2fdf9;
-  --ink-on-light: #08574e;
+  --bs-modal-bg: #f4f6ff;
+  --bs-offcanvas-bg: #f4f6ff;
+  --menu-bg: #f4f6ff;
+  --ink-on-light: #2635d9;
   --bs-nav-link-color: var(--text-muted);
   --bs-table-color: var(--text);
   --bs-table-border-color: var(--surface-hairline);
@@ -291,7 +300,7 @@ html.us-splash-lock body {
   z-index: 99990;
   display: block;
   overflow: hidden;
-  background: radial-gradient(130% 75% at 50% 6%, #12665e 0%, var(--teal-700) 40%, var(--teal-900) 100%);
+  background: radial-gradient(130% 75% at 50% 6%, #1b2452 0%, var(--teal-700) 40%, var(--teal-900) 100%);
   color: var(--text);
   opacity: 1;
   transition: opacity 320ms var(--ease-out, cubic-bezier(0.16, 0.84, 0.44, 1));
@@ -300,7 +309,7 @@ html.us-splash-lock body {
 }
 
 html[data-bs-theme="light"] .us-splash {
-  background: radial-gradient(130% 75% at 50% 4%, #e2f2ee 0%, #f5faf9 42%, #ffffff 100%);
+  background: radial-gradient(130% 75% at 50% 4%, #eef0ff 0%, #f7fbf5 42%, #ffffff 100%);
   color: var(--teal-700);
 }
 
@@ -350,15 +359,15 @@ html[data-bs-theme="light"] .us-splash {
 }
 
 html[data-bs-theme="light"] .us-splash__wrap > .us-orb--a {
-  background: #cffaf2;
+  background: #dde0fe;
   opacity: 0.5;
 }
 html[data-bs-theme="light"] .us-splash__wrap > .us-orb--b {
-  background: #a8e8dc;
+  background: #c7cbfb;
   opacity: 0.4;
 }
 html[data-bs-theme="light"] .us-splash__wrap > .us-orb--c {
-  background: #f5faf9;
+  background: #f7fbf5;
   opacity: 0.45;
 }
 
@@ -389,15 +398,15 @@ html[data-bs-theme="light"] .us-splash__wrap > .us-orb--c {
   height: 320px;
   margin: -160px 0 0 -160px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(24, 185, 166, 0.55), rgba(24, 185, 166, 0.3) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(59, 70, 242, 0.55), rgba(59, 70, 242, 0.3) 45%, transparent 70%);
   opacity: 0;
 }
 
 html[data-bs-theme="light"] .us-splash__glow {
   background: radial-gradient(
     circle,
-    rgba(24, 185, 166, 0.46),
-    rgba(24, 185, 166, 0.36) 45%,
+    rgba(59, 70, 242, 0.46),
+    rgba(59, 70, 242, 0.36) 45%,
     transparent 70%
   );
 }
@@ -432,9 +441,9 @@ html[data-bs-theme="light"] .us-splash__ring {
   background: conic-gradient(
     from 0deg,
     transparent 0 56%,
-    rgba(11, 59, 61, 0.55) 70%,
-    #0f9c8c 80%,
-    rgba(11, 59, 61, 0.28) 86%,
+    rgba(17, 17, 17, 0.55) 70%,
+    #2635d9 80%,
+    rgba(17, 17, 17, 0.28) 86%,
     transparent 94%
   );
 }
@@ -470,11 +479,11 @@ html[data-bs-theme="light"] .us-splash__ring {
   overflow: visible;
   position: relative;
   z-index: 2;
-  filter: drop-shadow(0 16px 30px rgba(2, 18, 18, 0.55));
+  filter: drop-shadow(0 16px 30px rgba(17, 17, 17, 0.55));
 }
 
 html[data-bs-theme="light"] .us-splash__logo {
-  filter: drop-shadow(0 6px 14px rgba(11, 59, 61, 0.22));
+  filter: drop-shadow(0 6px 14px rgba(17, 17, 17, 0.22));
 }
 
 /* Tassel in the splash is driven by splash.js so it starts at 880ms */
@@ -527,9 +536,9 @@ html[data-bs-theme="light"] .us-splash__word .us-g {
   background-image: linear-gradient(
     100deg,
     var(--teal-700) 0%,
-    #0f9c8c 26%,
+    #2635d9 26%,
     var(--gold-500) 48%,
-    #0f9c8c 70%,
+    #2635d9 70%,
     var(--teal-700) 100%
   );
 }
@@ -544,7 +553,7 @@ html[data-bs-theme="light"] .us-splash__word .us-g {
 }
 
 html[data-bs-theme="light"] .us-splash__tag {
-  color: #4e7a74;
+  color: #2635d9;
 }
 
 .us-splash__rule {
@@ -653,13 +662,13 @@ html[data-bs-theme="light"] .us-splash__foot {
 /* Live Classmate Online Ripple */
 @keyframes shOnlineRipple {
   0% {
-    box-shadow: 0 0 0 0 rgba(46, 160, 120, 0.52);
+    box-shadow: 0 0 0 0 rgba(38, 53, 217, 0.52);
   }
   70% {
-    box-shadow: 0 0 0 6px rgba(46, 160, 120, 0);
+    box-shadow: 0 0 0 6px rgba(38, 53, 217, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(46, 160, 120, 0);
+    box-shadow: 0 0 0 0 rgba(38, 53, 217, 0);
   }
 }
 
@@ -725,13 +734,13 @@ html[data-bs-theme="light"] .us-splash__foot {
 /* Active Study Call Avatar Ring */
 @keyframes shCallPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(24, 185, 166, 0.6);
+    box-shadow: 0 0 0 0 rgba(59, 70, 242, 0.6);
   }
   70% {
-    box-shadow: 0 0 0 18px rgba(24, 185, 166, 0);
+    box-shadow: 0 0 0 18px rgba(59, 70, 242, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(24, 185, 166, 0);
+    box-shadow: 0 0 0 0 rgba(59, 70, 242, 0);
   }
 }
 
@@ -798,9 +807,9 @@ html[data-bs-theme="light"] .us-splash__foot {
   border-radius: 0.55rem;
   background: linear-gradient(
     90deg,
-    rgba(11, 59, 61, 0.09) 25%,
-    rgba(24, 185, 166, 0.14) 50%,
-    rgba(11, 59, 61, 0.09) 75%
+    rgba(17, 17, 17, 0.09) 25%,
+    rgba(59, 70, 242, 0.14) 50%,
+    rgba(17, 17, 17, 0.09) 75%
   );
   background-size: 200% 100%;
   animation: shSkeletonShimmer 1.3s ease-in-out infinite;
@@ -810,9 +819,9 @@ html[data-bs-theme="dark"] .sh-skeleton-line,
 html[data-bs-theme="dark"] .sh-skeleton-avatar {
   background: linear-gradient(
     90deg,
-    rgba(47, 208, 188, 0.08) 25%,
-    rgba(24, 185, 166, 0.16) 50%,
-    rgba(47, 208, 188, 0.08) 75%
+    rgba(59, 70, 242, 0.08) 25%,
+    rgba(59, 70, 242, 0.16) 50%,
+    rgba(59, 70, 242, 0.08) 75%
   );
   background-size: 200% 100%;
 }
@@ -865,13 +874,13 @@ body {
 
 /* A10: Global Accessible Focus Visible Ring */
 *:focus-visible {
-  outline: 2px solid var(--sh-accent, #d0a24b) !important;
+  outline: 2px solid var(--sh-accent, #3b46f2) !important;
   outline-offset: 2px !important;
   border-radius: 4px;
 }
 
 html[data-bs-theme="dark"] *:focus-visible {
-  outline-color: var(--sh-accent-bright, #7fe3d2) !important;
+  outline-color: var(--sh-accent-bright, #8e96fa) !important;
 }
 
 html[dir="rtl"] body {
@@ -926,12 +935,12 @@ html[data-bs-theme="dark"] .text-sh-gold {
   filter: brightness(1.08);
   transform: translateY(-1px);
   box-shadow:
-    0 4px 14px rgba(11, 59, 61, 0.34),
+    0 4px 14px rgba(17, 17, 17, 0.34),
     0 0 0 1px rgba(208, 162, 75, 0.35);
 }
 
 html[data-bs-theme="dark"] .btn-primary {
-  background: linear-gradient(135deg, #0e4f49 0%, #0b3b3d 55%, #17786a 100%);
+  background: linear-gradient(135deg, #1b2452 0%, #1b2452 55%, #232c5e 100%);
   border-color: rgba(240, 206, 131, 0.45);
   color: #ffffff;
 }
@@ -946,9 +955,9 @@ html[data-bs-theme="dark"] .btn-primary {
 
 html[data-bs-theme="dark"] .btn-outline-primary {
   --bs-btn-color: var(--sh-primary-light-accent);
-  --bs-btn-border-color: rgba(47, 208, 188, 0.55);
-  --bs-btn-hover-bg: #072a2b;
-  --bs-btn-hover-border-color: #2fd0bc;
+  --bs-btn-border-color: rgba(59, 70, 242, 0.55);
+  --bs-btn-hover-bg: #16161a;
+  --bs-btn-hover-border-color: #5560f5;
   --bs-btn-hover-color: #ffffff;
 }
 
@@ -958,7 +967,7 @@ html[data-bs-theme="dark"] .btn-outline-primary {
 .badge.text-bg-warning {
   background-color: var(--sh-accent) !important;
   border-color: var(--sh-accent) !important;
-  color: #04191a !important;
+  color: #111111 !important;
   font-weight: 700 !important;
 }
 
@@ -968,38 +977,38 @@ html[data-bs-theme="dark"] .badge.bg-warning,
 html[data-bs-theme="dark"] .badge.text-bg-warning {
   background-color: var(--sh-accent-bright) !important;
   border-color: var(--sh-accent-bright) !important;
-  color: #04191a !important;
+  color: #111111 !important;
   font-weight: 700 !important;
 }
 
 html[data-bs-theme="dark"] .btn-outline-secondary {
-  --bs-btn-color: #a8e8dc;
-  --bs-btn-border-color: #0e4f49;
-  --bs-btn-hover-bg: #072a2b;
-  --bs-btn-hover-border-color: #17786a;
+  --bs-btn-color: #c7cbfb;
+  --bs-btn-border-color: #1b2452;
+  --bs-btn-hover-bg: #16161a;
+  --bs-btn-hover-border-color: #232c5e;
   --bs-btn-hover-color: #ffffff;
 }
 
 html[data-bs-theme="dark"] .btn-outline-dark {
-  --bs-btn-color: #dbe7ef;
-  --bs-btn-border-color: #0e4f49;
-  --bs-btn-hover-bg: #0a2f30;
-  --bs-btn-hover-border-color: #7fe3d2;
+  --bs-btn-color: #c7cbfb;
+  --bs-btn-border-color: #1b2452;
+  --bs-btn-hover-bg: #141a3a;
+  --bs-btn-hover-border-color: #8e96fa;
   --bs-btn-hover-color: #ffffff;
 }
 
 html[data-bs-theme="dark"] .btn-light {
-  --bs-btn-bg: #0a2f30;
-  --bs-btn-border-color: #0e4f49;
-  --bs-btn-color: #e8f6f2;
-  --bs-btn-hover-bg: #0e4f49;
+  --bs-btn-bg: #141a3a;
+  --bs-btn-border-color: #1b2452;
+  --bs-btn-color: #eef0ff;
+  --bs-btn-hover-bg: #1b2452;
   --bs-btn-hover-color: #ffffff;
 }
 
 .form-control:focus,
 .form-select:focus {
   border-color: var(--sh-primary-bright);
-  box-shadow: 0 0 0 0.2rem rgba(11, 59, 61, 0.18);
+  box-shadow: 0 0 0 0.2rem rgba(17, 17, 17, 0.18);
 }
 
 html[data-bs-theme="dark"] .form-control:focus,
@@ -1030,11 +1039,11 @@ html[data-bs-theme="dark"] .btn-link {
 }
 
 .border-primary-subtle {
-  border-color: rgba(11, 59, 61, 0.22) !important;
+  border-color: rgba(17, 17, 17, 0.22) !important;
 }
 
 html[data-bs-theme="dark"] .border-primary-subtle {
-  border-color: rgba(47, 208, 188, 0.28) !important;
+  border-color: rgba(59, 70, 242, 0.28) !important;
 }
 
 /* Modals (Always 100% opaque with fast crisp transition) */
@@ -1107,17 +1116,17 @@ html[data-bs-theme="dark"] .modal-content {
 }
 
 html[data-bs-theme="dark"] .text-bg-primary-soft {
-  background-color: rgba(24, 185, 166, 0.18);
-  color: #2fd0bc;
+  background-color: rgba(59, 70, 242, 0.18);
+  color: #5560f5;
 }
 
 .text-bg-amber-soft {
   background-color: var(--sh-accent-soft);
-  color: #0f9c8c;
+  color: #2635d9;
 }
 
 html[data-bs-theme="dark"] .text-bg-amber-soft {
-  background-color: rgba(24, 185, 166, 0.2);
+  background-color: rgba(59, 70, 242, 0.2);
   color: #f3c96b;
 }
 
@@ -1141,12 +1150,12 @@ html[data-bs-theme="dark"] .text-bg-amber-soft {
 .sh-setting-choice.active {
   border-color: var(--sh-accent);
   background-color: var(--sh-primary-soft);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.18);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.18);
 }
 
 html[data-bs-theme="dark"] .sh-setting-choice.active {
   border-color: var(--sh-accent-bright);
-  background-color: rgba(24, 185, 166, 0.16);
+  background-color: rgba(59, 70, 242, 0.16);
 }
 
 /* Cards & Sticky Sidebars */
@@ -1160,7 +1169,7 @@ html[data-bs-theme="dark"] .sh-setting-choice.active {
 html[data-bs-theme="light"] .sh-card {
   background-color: var(--sh-surface-light);
   border: 1px solid var(--sh-border-light);
-  box-shadow: 0 2px 6px rgba(11, 59, 61, 0.06);
+  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.06);
 }
 
 html[data-bs-theme="dark"] .sh-card {
@@ -1186,13 +1195,13 @@ html[data-bs-theme="dark"] .sh-card {
   font-size: 1.65rem;
   background-color: var(--sh-primary-soft);
   color: var(--sh-primary);
-  border: 1px solid rgba(24, 185, 166, 0.35);
+  border: 1px solid rgba(59, 70, 242, 0.35);
 }
 
 html[data-bs-theme="dark"] .sh-empty-icon {
-  background-color: rgba(24, 185, 166, 0.15);
+  background-color: rgba(59, 70, 242, 0.15);
   color: var(--sh-accent-bright);
-  border-color: rgba(24, 185, 166, 0.35);
+  border-color: rgba(59, 70, 242, 0.35);
 }
 
 @media (min-width: 768px) {
@@ -1287,7 +1296,7 @@ html[data-bs-theme="dark"] .sh-empty-icon {
 }
 
 html[data-bs-theme="dark"] .sh-nav-list .list-group-item.active {
-  background-color: rgba(24, 185, 166, 0.2);
+  background-color: rgba(59, 70, 242, 0.2);
   color: var(--sh-accent-bright);
 }
 
@@ -1312,7 +1321,7 @@ html[data-bs-theme="dark"] .sh-navbar-toggler {
 }
 
 .sh-navbar-toggler:focus {
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.28);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.28);
 }
 
 @media (max-width: 991.98px) {
@@ -1433,7 +1442,7 @@ html.sh-guard-pending body {
   padding: 1.25rem;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 10px 25px rgba(11, 59, 61, 0.28);
+  box-shadow: 0 10px 25px rgba(17, 17, 17, 0.28);
 }
 
 .sh-id-card-mockup::after {
@@ -1444,7 +1453,7 @@ html.sh-guard-pending body {
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  background: rgba(24, 185, 166, 0.14);
+  background: rgba(59, 70, 242, 0.14);
 }
 
 .x-small {
@@ -1461,8 +1470,8 @@ html.sh-guard-pending body {
 }
 
 html[data-bs-theme="dark"] .table-light {
-  --bs-table-bg: #0a2f30;
-  --bs-table-color: #e8f6f2;
+  --bs-table-bg: #141a3a;
+  --bs-table-color: #eef0ff;
   --bs-table-border-color: var(--sh-border-dark);
 }
 
@@ -1491,7 +1500,7 @@ html[data-bs-theme="dark"] .table-light {
 .sh-profile-hero-cover {
   height: 190px;
   background: var(--sh-crest-gradient);
-  border-bottom: 2px solid rgba(24, 185, 166, 0.65);
+  border-bottom: 2px solid rgba(59, 70, 242, 0.65);
   background-size: cover;
   background-position: center;
   position: relative;
@@ -1555,11 +1564,11 @@ html[data-bs-theme="dark"] .table-light {
   height: 22px;
   margin-inline: 0.15rem;
   flex-shrink: 0;
-  background-color: rgba(11, 59, 61, 0.24);
+  background-color: rgba(17, 17, 17, 0.24);
 }
 
 html[data-bs-theme="dark"] .sh-nav-divider {
-  background-color: rgba(234, 240, 245, 0.22);
+  background-color: rgba(238, 240, 255, 0.22);
 }
 
 @media (max-width: 575.98px) {
@@ -1577,11 +1586,11 @@ html[data-bs-theme="dark"] .sh-nav-divider {
 html[data-bs-theme="light"] .sh-navbar {
   background-color: rgba(255, 255, 255, 0.96);
   border-color: var(--sh-border-light) !important;
-  box-shadow: 0 1px 4px rgba(11, 59, 61, 0.07);
+  box-shadow: 0 1px 4px rgba(17, 17, 17, 0.07);
 }
 
 html[data-bs-theme="dark"] .sh-navbar {
-  background-color: rgba(21, 35, 46, 0.96);
+  background-color: rgba(22, 22, 22, 0.96);
   border-color: var(--sh-border-dark) !important;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
@@ -1590,10 +1599,10 @@ html[data-bs-theme="dark"] .sh-navbar {
   width: 40px;
   height: 40px;
   background: var(--sh-crest-gradient);
-  border: 1.5px solid rgba(24, 185, 166, 0.72);
+  border: 1.5px solid rgba(59, 70, 242, 0.72);
   color: #fff;
   font-size: 1.25rem;
-  box-shadow: 0 4px 14px rgba(11, 59, 61, 0.32);
+  box-shadow: 0 4px 14px rgba(17, 17, 17, 0.32);
 }
 
 .sh-brand-sub {
@@ -1615,7 +1624,7 @@ html[data-bs-theme="dark"] .sh-navbar {
 
 .sh-search-form .input-group:focus-within {
   border-color: var(--sh-accent);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.16);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.16);
 }
 
 html[data-bs-theme="light"] .sh-search-form .input-group {
@@ -1650,18 +1659,18 @@ html[data-bs-theme="light"] .sh-icon-btn {
 }
 
 html[data-bs-theme="light"] .sh-icon-btn:hover {
-  background-color: #d5f2ec;
+  background-color: #e6f7d8;
   transform: translateY(-1px);
 }
 
 html[data-bs-theme="dark"] .sh-icon-btn {
   background-color: var(--sh-surface-elevated-dark);
-  color: #cff2ea;
-  border-color: rgba(47, 208, 188, 0.14);
+  color: #c7cbfb;
+  border-color: rgba(59, 70, 242, 0.14);
 }
 
 html[data-bs-theme="dark"] .sh-icon-btn:hover {
-  background-color: #0a3436;
+  background-color: #16161a;
   color: var(--sh-accent-bright);
   transform: translateY(-1px);
 }
@@ -1675,17 +1684,17 @@ html[data-bs-theme="dark"] .sh-icon-btn:hover {
 html[data-bs-theme="dark"] .sh-badge-dot.bg-danger,
 html[data-bs-theme="dark"] .badge.bg-danger {
   background-color: #ef4444 !important;
-  color: #04191a !important;
+  color: #111111 !important;
   font-weight: 700;
-  box-shadow: 0 0 0 1.5px #04191a;
+  box-shadow: 0 0 0 1.5px #111111;
 }
 
 html[data-bs-theme="dark"] .sh-badge-dot.bg-primary,
 html[data-bs-theme="dark"] .badge.bg-primary {
-  background-color: #18b9a6 !important;
-  color: #04191a !important;
+  background-color: #3b46f2 !important;
+  color: #111111 !important;
   font-weight: 700;
-  box-shadow: 0 0 0 1.5px #04191a;
+  box-shadow: 0 0 0 1.5px #111111;
 }
 
 .sh-profile-pill {
@@ -1723,7 +1732,7 @@ html[data-bs-theme="dark"] .badge.bg-primary {
 }
 
 html[data-bs-theme="dark"] .sh-fb-tabs .nav-link:hover:not(.active) {
-  background-color: rgba(24, 185, 166, 0.14);
+  background-color: rgba(59, 70, 242, 0.14);
   color: var(--sh-primary-light-accent);
 }
 
@@ -1733,7 +1742,7 @@ html[data-bs-theme="dark"] .sh-fb-tabs .nav-link:hover:not(.active) {
 }
 
 html[data-bs-theme="dark"] .sh-fb-tabs .nav-link.active {
-  background-color: rgba(24, 185, 166, 0.2);
+  background-color: rgba(59, 70, 242, 0.2);
   color: var(--sh-accent-bright);
 }
 
@@ -1771,12 +1780,12 @@ html[data-bs-theme="light"] .sh-fb-tabs .nav-link.active::after {
 
 html[data-bs-theme="light"] .sh-bottom-nav {
   background: rgba(255, 255, 255, 0.96);
-  border-top-color: rgba(11, 59, 61, 0.14);
+  border-top-color: rgba(17, 17, 17, 0.14);
 }
 
 html[data-bs-theme="dark"] .sh-bottom-nav {
-  background: rgba(7, 42, 43, 0.96);
-  border-top-color: rgba(47, 208, 188, 0.18);
+  background: rgba(22, 22, 22, 0.96);
+  border-top-color: rgba(59, 70, 242, 0.18);
 }
 
 .sh-bottom-nav-item {
@@ -1897,7 +1906,7 @@ html[data-bs-theme="dark"] .sh-bottom-nav-item.active::after {
 }
 
 html[data-bs-theme="dark"] .sh-search-dropdown {
-  background-color: var(--sh-surface-dark, #182732);
+  background-color: var(--sh-surface-dark, #16161a);
   border-color: rgba(255, 255, 255, 0.16) !important;
 }
 
@@ -1919,7 +1928,7 @@ html[data-bs-theme="dark"] .sh-search-dropdown {
 
 .sh-search-item:hover,
 .sh-search-item:focus-visible {
-  background-color: var(--sh-primary-soft, rgba(11, 59, 61, 0.1));
+  background-color: var(--sh-primary-soft, rgba(17, 17, 17, 0.1));
 }
 
 /* =========================================================
@@ -2050,7 +2059,7 @@ html[data-bs-theme="dark"] .sh-search-dropdown {
 
 .sh-fb-composer-input:focus {
   border-color: var(--mint-400);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.22);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.22);
 }
 
 .sh-composer-send-btn {
@@ -2065,9 +2074,9 @@ html[data-bs-theme="dark"] .sh-search-dropdown {
   justify-content: center;
   font-size: 0.98rem;
   background: var(--sh-gradient);
-  border: 1px solid rgba(127, 227, 210, 0.45);
+  border: 1px solid rgba(142, 150, 250, 0.45);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(11, 59, 61, 0.22);
+  box-shadow: 0 4px 12px rgba(17, 17, 17, 0.22);
 }
 
 .sh-composer-send-btn:hover {
@@ -2079,7 +2088,7 @@ html[data-bs-theme="dark"] .sh-search-dropdown {
 html[data-bs-theme="dark"] .sh-composer-send-btn {
   background: var(--sh-gold-gradient);
   border-color: rgba(255, 255, 255, 0.42);
-  color: #04191a;
+  color: #111111;
 }
 
 .sh-composer-select {
@@ -2133,7 +2142,7 @@ html[data-bs-theme="dark"] .sh-composer-input {
 }
 
 html[data-bs-theme="dark"] .sh-composer-tool:hover {
-  background-color: rgba(24, 185, 166, 0.16);
+  background-color: rgba(59, 70, 242, 0.16);
 }
 
 .sh-filter-pills {
@@ -2225,7 +2234,7 @@ html[data-bs-theme="dark"] .sh-pill.active {
 }
 
 html[data-bs-theme="dark"] .sh-post-action-btn:hover {
-  background-color: rgba(24, 185, 166, 0.18);
+  background-color: rgba(59, 70, 242, 0.18);
   color: var(--sh-primary-light-accent);
 }
 
@@ -2236,7 +2245,7 @@ html[data-bs-theme="dark"] .sh-post-action-btn:hover {
 
 html[data-bs-theme="dark"] .sh-post-action-btn.liked {
   color: var(--sh-primary-light-accent);
-  background-color: rgba(24, 185, 166, 0.22);
+  background-color: rgba(59, 70, 242, 0.22);
 }
 
 .sh-post-action-btn.reaction-love {
@@ -2245,13 +2254,13 @@ html[data-bs-theme="dark"] .sh-post-action-btn.liked {
 }
 
 .sh-post-action-btn.reaction-haha {
-  color: #0f9c8c;
+  color: #2635d9;
   background-color: rgba(217, 119, 6, 0.12);
 }
 
 html[data-bs-theme="dark"] .sh-post-action-btn.reaction-haha {
-  color: #2fd0bc;
-  background-color: rgba(47, 208, 188, 0.18);
+  color: #5560f5;
+  background-color: rgba(59, 70, 242, 0.18);
 }
 
 .sh-reaction-emoji-stack {
@@ -2282,9 +2291,9 @@ html[data-bs-theme="dark"] .sh-post-action-btn.reaction-haha {
 }
 
 html[data-bs-theme="light"] .sh-reaction-emoji-chip {
-  color: #08282a;
+  color: #141414;
   background: #ffffff;
-  border-color: rgba(11, 59, 61, 0.16);
+  border-color: rgba(17, 17, 17, 0.16);
 }
 
 .sh-reaction-emoji-chip:first-child {
@@ -2299,7 +2308,7 @@ html[data-bs-theme="light"] .sh-reaction-emoji-chip {
 html[data-bs-theme="dark"] .sh-post-action-btn.reaction-insightful,
 html[data-bs-theme="dark"] .sh-post-action-btn.saved {
   color: var(--sh-accent-bright);
-  background-color: rgba(24, 185, 166, 0.18);
+  background-color: rgba(59, 70, 242, 0.18);
 }
 
 .sh-post-action-btn.reaction-fire {
@@ -2333,7 +2342,7 @@ html[data-bs-theme="dark"] .sh-post-action-btn.saved {
     opacity 0.16s ease,
     transform 0.2s var(--sh-ease-spring),
     visibility 0.16s;
-  box-shadow: 0 10px 26px rgba(7, 42, 43, 0.26);
+  box-shadow: 0 10px 26px rgba(22, 22, 22, 0.26);
 }
 
 /* The bar is a surface, not a tint: an emoji has to read against it in
@@ -2344,20 +2353,20 @@ html[data-bs-theme="dark"] .sh-post-action-btn.saved {
    font (when the device has one) sits on a neutral ground instead of
    being washed into the page. */
 html[data-bs-theme="light"] .sh-reaction-tray {
-  background: linear-gradient(180deg, #ffffff 0%, #f1fbf8 100%);
-  border: 1px solid rgba(11, 59, 61, 0.14);
+  background: linear-gradient(180deg, #ffffff 0%, #eef0ff 100%);
+  border: 1px solid rgba(17, 17, 17, 0.14);
   box-shadow:
-    0 14px 32px rgba(11, 59, 61, 0.18),
-    0 1px 2px rgba(11, 59, 61, 0.1),
+    0 14px 32px rgba(17, 17, 17, 0.18),
+    0 1px 2px rgba(17, 17, 17, 0.1),
     inset 0 1px 0 #ffffff;
 }
 
 html[data-bs-theme="dark"] .sh-reaction-tray {
-  background: linear-gradient(180deg, rgba(13, 50, 52, 0.99) 0%, rgba(4, 24, 26, 0.992) 100%);
+  background: linear-gradient(180deg, rgba(22, 22, 22, 0.99) 0%, rgba(17, 17, 17, 0.992) 100%);
   border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
-    0 16px 36px rgba(0, 12, 13, 0.62),
-    0 1px 2px rgba(0, 12, 13, 0.4),
+    0 16px 36px rgba(17, 17, 17, 0.62),
+    0 1px 2px rgba(17, 17, 17, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
@@ -2406,7 +2415,7 @@ html[data-bs-theme="dark"] .sh-reaction-tray {
 }
 
 html[data-bs-theme="light"] .sh-reaction-emoji-btn {
-  color: #08282a;
+  color: #141414;
 }
 
 /* No ring, no border, no per-glyph box: at 38px an inset hairline reads as
@@ -2420,7 +2429,7 @@ html[data-bs-theme="light"] .sh-reaction-emoji-btn {
 
 html[data-bs-theme="light"] .sh-reaction-emoji-btn:hover,
 html[data-bs-theme="light"] .sh-reaction-emoji-btn:focus-visible {
-  background: rgba(24, 185, 166, 0.12);
+  background: rgba(59, 70, 242, 0.12);
 }
 
 /* Phone: bigger targets, and the bar is allowed to be wider than the
@@ -2585,8 +2594,8 @@ html[dir="ltr"] .sh-stories-scroll {
 }
 
 .sh-story-ring.unviewed {
-  background: linear-gradient(135deg, #d0a24b 0%, #7fe3d2 42%, #072a2b 100%);
-  box-shadow: 0 4px 12px rgba(24, 185, 166, 0.28);
+  background: linear-gradient(135deg, #3b46f2 0%, #8e96fa 42%, #16161a 100%);
+  box-shadow: 0 4px 12px rgba(59, 70, 242, 0.28);
 }
 
 .sh-story-ring.viewed {
@@ -2595,7 +2604,7 @@ html[dir="ltr"] .sh-stories-scroll {
 
 .sh-story-ring.sh-story-ring-add {
   background: transparent;
-  border: 2px dashed rgba(24, 185, 166, 0.72);
+  border: 2px dashed rgba(59, 70, 242, 0.72);
   padding: 3px;
 }
 
@@ -2721,7 +2730,7 @@ html[data-bs-theme="dark"] .sh-story-viewer-footer {
 
 .sh-story-stage-wrap {
   position: relative;
-  background-color: #0b141b;
+  background-color: #111111;
   overflow: hidden;
   user-select: none;
 }
@@ -2766,7 +2775,7 @@ html[data-bs-theme="dark"] .sh-story-viewer-footer {
   height: 38px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(4, 25, 26, 0.78);
+  background: rgba(17, 17, 17, 0.78);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -2829,7 +2838,7 @@ html[data-bs-theme="dark"] .sh-story-viewer-footer {
   max-width: 92%;
   padding: 0.32rem 0.65rem;
   border-radius: 0.85rem;
-  background: rgba(12, 20, 28, 0.78);
+  background: rgba(17, 17, 17, 0.78);
   backdrop-filter: blur(8px);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -2858,7 +2867,7 @@ html[data-bs-theme="dark"] .sh-story-viewer-footer {
   background: transparent;
 }
 .sh-story-card-owner .sh-story-ring {
-  box-shadow: 0 4px 12px rgba(24, 185, 166, 0.28);
+  box-shadow: 0 4px 12px rgba(59, 70, 242, 0.28);
 }
 
 .sh-story-all-comments-panel {
@@ -2872,24 +2881,24 @@ html[data-bs-theme="dark"] .sh-story-viewer-footer {
 }
 
 html[data-bs-theme="light"] .sh-story-all-comments-panel {
-  background: rgba(248, 250, 252, 0.96);
-  color: #0b3b3d;
+  background: rgba(238, 240, 255, 0.96);
+  color: #1b2452;
 }
 
 html[data-bs-theme="dark"] .sh-story-all-comments-panel {
-  background: rgba(4, 25, 26, 0.96);
-  color: #e8f6f2;
+  background: rgba(17, 17, 17, 0.96);
+  color: #eef0ff;
 }
 
 .sh-story-video-caption-bar {
   position: relative;
   z-index: 8;
-  background: rgba(12, 20, 27, 0.9);
-  color: #f8fafc;
+  background: rgba(17, 17, 17, 0.9);
+  color: #eef0ff;
   padding: 0.5rem 0.9rem;
   font-size: 0.86rem;
   text-align: center;
-  border-top: 1px solid rgba(24, 185, 166, 0.4);
+  border-top: 1px solid rgba(59, 70, 242, 0.4);
 }
 
 .sh-story-owner-insights {
@@ -2905,12 +2914,12 @@ html[data-bs-theme="dark"] .sh-story-all-comments-panel {
 }
 
 html[data-bs-theme="light"] .sh-story-owner-insights {
-  background-color: rgba(11, 59, 61, 0.08);
+  background-color: rgba(17, 17, 17, 0.08);
   color: var(--sh-ink-light);
 }
 
 html[data-bs-theme="dark"] .sh-story-owner-insights {
-  background-color: rgba(47, 208, 188, 0.14);
+  background-color: rgba(59, 70, 242, 0.14);
   color: var(--sh-ink-dark);
 }
 
@@ -2924,7 +2933,7 @@ html[data-bs-theme="dark"] .sh-story-owner-insights {
   height: 4px;
   flex: 1;
   border-radius: 999px;
-  background: rgba(11, 59, 61, 0.25);
+  background: rgba(17, 17, 17, 0.25);
   overflow: hidden;
   position: relative;
 }
@@ -3082,11 +3091,11 @@ html[data-bs-theme="dark"] .sh-chat-msg.peer {
 }
 
 .sh-chat-msg.peer .sh-voice-player {
-  background: rgba(11, 59, 61, 0.14);
+  background: rgba(17, 17, 17, 0.14);
 }
 
 html[data-bs-theme="dark"] .sh-chat-msg.peer .sh-voice-player {
-  background: rgba(47, 208, 188, 0.16);
+  background: rgba(59, 70, 242, 0.16);
 }
 
 .sh-voice-player.playing .sh-voice-wave-bars span {
@@ -3170,7 +3179,7 @@ html[data-bs-theme="dark"] .sh-voice-rec-banner {
 
 html[data-bs-theme="dark"] .sh-chat-msg.peer .sh-voice-play-btn {
   background: var(--sh-accent-bright);
-  color: #14222b;
+  color: #16161a;
 }
 
 .sh-voice-wave-bars {
@@ -3294,7 +3303,7 @@ html[data-bs-theme="dark"] .sh-chat-msg.peer .sh-voice-play-btn {
 }
 
 html[data-bs-theme="dark"] .sh-chat-thread-item.active {
-  background-color: rgba(24, 185, 166, 0.22);
+  background-color: rgba(59, 70, 242, 0.22);
 }
 
 /* WhatsApp-Style Floating Emoji Picker Popover */
@@ -3316,7 +3325,7 @@ html[data-bs-theme="light"] .sh-wa-emoji-popover {
 
 html[data-bs-theme="dark"] .sh-wa-emoji-popover {
   background-color: var(--sh-surface-dark);
-  border-color: rgba(24, 185, 166, 0.32);
+  border-color: rgba(59, 70, 242, 0.32);
 }
 
 .sh-wa-cat-btn {
@@ -3340,7 +3349,7 @@ html[data-bs-theme="dark"] .sh-wa-emoji-popover {
 html[data-bs-theme="dark"] .sh-wa-cat-btn.active,
 html[data-bs-theme="dark"] .sh-wa-cat-btn:hover {
   color: var(--sh-accent-bright);
-  background-color: rgba(24, 185, 166, 0.18);
+  background-color: rgba(59, 70, 242, 0.18);
 }
 
 .sh-wa-emoji-scroll {
@@ -3399,7 +3408,7 @@ html[data-bs-theme="dark"] .sh-wa-cat-btn:hover {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 12px 32px rgba(4, 25, 26, 0.34);
+  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.34);
   border: 1px solid var(--bs-border-color);
   border-bottom: 0;
 }
@@ -3410,7 +3419,7 @@ html[data-bs-theme="light"] .sh-mini-chat-win {
 
 html[data-bs-theme="dark"] .sh-mini-chat-win {
   background-color: var(--sh-surface-dark);
-  border-color: rgba(47, 208, 188, 0.22);
+  border-color: rgba(59, 70, 242, 0.22);
 }
 
 .sh-mini-chat-header {
@@ -3446,7 +3455,7 @@ html[data-bs-theme="dark"] .sh-mini-chat-win {
   height: 48px;
   border-radius: 50%;
   border: 2px solid var(--sh-accent);
-  box-shadow: 0 6px 16px rgba(4, 25, 26, 0.28);
+  box-shadow: 0 6px 16px rgba(17, 17, 17, 0.28);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3538,7 +3547,7 @@ html[data-bs-theme="dark"] .sh-mini-chat-win {
 
 /* Call Modal Surface */
 .sh-call-modal-surface {
-  background: linear-gradient(160deg, #04191a 0%, #072a2b 58%, #0b3b3d 100%);
+  background: linear-gradient(160deg, #111111 0%, #16161a 58%, #1b2452 100%);
   border: 2px solid var(--sh-accent);
 }
 
@@ -3565,7 +3574,7 @@ html {
 }
 
 html[data-bs-theme="light"] {
-  background-color: #eaf6f2;
+  background-color: #eef0ff;
 }
 
 html[data-bs-theme] body {
@@ -3616,7 +3625,7 @@ html[data-bs-theme="light"] body::before {
   height: 380px;
   inset-inline-start: -110px;
   top: -120px;
-  background: #cffaf2;
+  background: #dde0fe;
   opacity: 0.5;
 }
 
@@ -3625,7 +3634,7 @@ html[data-bs-theme="light"] body::after {
   height: 340px;
   inset-inline-end: -120px;
   top: 40vh;
-  background: #8fe0ea;
+  background: #7a83f8;
   opacity: 0.55;
 }
 
@@ -3703,7 +3712,7 @@ html[data-bs-theme] .text-primary {
 }
 
 html[data-bs-theme="light"] .text-primary {
-  color: #08574e !important;
+  color: #2635d9 !important;
 }
 
 /* Gold is a reward now: only the reward utilities still paint it. */
@@ -3727,7 +3736,7 @@ html[data-bs-theme] a:hover {
 }
 
 html[data-bs-theme="light"] a:hover {
-  color: #08574e;
+  color: #2635d9;
 }
 
 html[data-bs-theme] .x-small {
@@ -3740,7 +3749,7 @@ html[data-bs-theme] hr {
 }
 
 html[data-bs-theme] ::selection {
-  background: rgba(24, 185, 166, 0.32);
+  background: rgba(59, 70, 242, 0.32);
   color: var(--text);
 }
 
@@ -3756,7 +3765,7 @@ html[data-bs-theme] .us-num {
 html[data-bs-theme] *:focus-visible {
   outline: 2px solid var(--mint-400) !important;
   outline-offset: 2px !important;
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.28) !important;
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.28) !important;
   border-radius: 8px;
 }
 
@@ -3851,7 +3860,7 @@ html[data-bs-theme] .btn:active {
 
 html[data-bs-theme] .btn-primary,
 html[data-bs-theme] .btn-primary:focus {
-  background: linear-gradient(180deg, #2fd0bc, var(--mint-500) 55%, var(--mint-600)) !important;
+  background: linear-gradient(180deg, #5560f5, var(--mint-500) 55%, var(--mint-600)) !important;
   border: 1px solid rgba(255, 255, 255, 0.34) !important;
   color: var(--accent-ink) !important;
   box-shadow: var(--shadow-accent);
@@ -3863,24 +3872,24 @@ html[data-bs-theme] .btn-primary:focus {
   --bs-btn-active-bg: var(--mint-600);
   --bs-btn-active-border-color: transparent;
   --bs-btn-active-color: var(--accent-ink);
-  --bs-btn-disabled-bg: rgba(24, 185, 166, 0.42);
+  --bs-btn-disabled-bg: rgba(59, 70, 242, 0.42);
   --bs-btn-disabled-color: rgba(255, 255, 255, 0.72);
 }
 
 html[data-bs-theme] .btn-primary:hover {
-  background: linear-gradient(180deg, #9df0e2, var(--mint-500) 45%, var(--mint-600)) !important;
+  background: linear-gradient(180deg, #b9c0fc, var(--mint-500) 45%, var(--mint-600)) !important;
   color: var(--accent-ink) !important;
-  box-shadow: 0 14px 30px rgba(24, 185, 166, 0.4);
+  box-shadow: 0 14px 30px rgba(59, 70, 242, 0.4);
   transform: translateY(-1px);
   filter: none;
 }
 
 html[data-bs-theme] .btn-outline-primary {
   background: transparent;
-  border: 1px solid rgba(127, 227, 210, 0.5);
+  border: 1px solid rgba(142, 150, 250, 0.5);
   color: var(--mint-300);
   --bs-btn-color: var(--mint-300);
-  --bs-btn-border-color: rgba(127, 227, 210, 0.5);
+  --bs-btn-border-color: rgba(142, 150, 250, 0.5);
   --bs-btn-hover-bg: var(--mint-500);
   --bs-btn-hover-border-color: var(--mint-500);
   --bs-btn-hover-color: var(--accent-ink);
@@ -3890,10 +3899,10 @@ html[data-bs-theme] .btn-outline-primary {
 }
 
 html[data-bs-theme="light"] .btn-outline-primary {
-  color: #08574e;
-  --bs-btn-color: #08574e;
-  border-color: rgba(11, 111, 99, 0.4);
-  --bs-btn-border-color: rgba(11, 111, 99, 0.4);
+  color: #2635d9;
+  --bs-btn-color: #2635d9;
+  border-color: rgba(32, 32, 32, 0.4);
+  --bs-btn-border-color: rgba(32, 32, 32, 0.4);
 }
 
 html[data-bs-theme] .btn-outline-primary:hover {
@@ -3916,7 +3925,7 @@ html[data-bs-theme] .btn-dark {
   --bs-btn-hover-bg: rgba(255, 255, 255, 0.14);
   --bs-btn-hover-border-color: var(--mint-400);
   --bs-btn-hover-color: var(--text);
-  --bs-btn-active-bg: rgba(24, 185, 166, 0.22);
+  --bs-btn-active-bg: rgba(59, 70, 242, 0.22);
   --bs-btn-active-border-color: var(--mint-400);
   --bs-btn-active-color: var(--text);
 }
@@ -3940,21 +3949,21 @@ html[data-bs-theme] .btn-light:hover {
 
 html[data-bs-theme] .btn-warning,
 html[data-bs-theme] .btn-outline-warning {
-  background: rgba(207, 250, 242, 0.16);
-  border: 1px solid rgba(207, 250, 242, 0.4);
+  background: rgba(199, 203, 251, 0.16);
+  border: 1px solid rgba(199, 203, 251, 0.4);
   color: var(--gold-200);
   --bs-btn-color: var(--gold-200);
   --bs-btn-bg: transparent;
-  --bs-btn-border-color: rgba(207, 250, 242, 0.4);
-  --bs-btn-hover-bg: rgba(207, 250, 242, 0.26);
+  --bs-btn-border-color: rgba(199, 203, 251, 0.4);
+  --bs-btn-hover-bg: rgba(199, 203, 251, 0.26);
   --bs-btn-hover-border-color: var(--gold-200);
   --bs-btn-hover-color: #ffffff;
 }
 
 html[data-bs-theme="light"] .btn-warning,
 html[data-bs-theme="light"] .btn-outline-warning {
-  background: rgba(24, 185, 166, 0.12);
-  border-color: rgba(24, 185, 166, 0.45);
+  background: rgba(59, 70, 242, 0.12);
+  border-color: rgba(59, 70, 242, 0.45);
   color: var(--ink-on-light);
   --bs-btn-color: var(--ink-on-light);
 }
@@ -4028,7 +4037,7 @@ html[data-bs-theme] .form-select:focus {
   background: var(--input-bg);
   border-color: var(--mint-400);
   color: var(--text);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.28);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.28);
 }
 
 html[data-bs-theme] .form-control:disabled,
@@ -4087,27 +4096,27 @@ html[data-bs-theme="light"] .sh-card,
 html[data-bs-theme="light"] .glass {
   box-shadow:
     var(--shadow-glass),
-    0 0 0 1px rgba(11, 59, 61, 0.07);
+    0 0 0 1px rgba(17, 17, 17, 0.07);
 }
 
 html[data-bs-theme="light"] .form-control,
 html[data-bs-theme="light"] .form-select,
 html[data-bs-theme="light"] .input-group-text {
   background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(11, 59, 61, 0.16);
+  border-color: rgba(17, 17, 17, 0.16);
 }
 
 html[data-bs-theme="light"] .form-control:focus,
 html[data-bs-theme="light"] .form-select:focus {
   background: #ffffff;
   border-color: var(--mint-600);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.16);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.16);
 }
 
 html[data-bs-theme="light"] .sh-icon-btn,
 html[data-bs-theme="light"] .sh-pill,
 html[data-bs-theme="light"] .sh-setting-choice {
-  box-shadow: 0 0 0 1px rgba(11, 59, 61, 0.06);
+  box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.06);
 }
 
 html[data-bs-theme] .form-check-input {
@@ -4122,7 +4131,7 @@ html[data-bs-theme] .form-check-input:checked {
 
 html[data-bs-theme] .form-check-input:focus {
   border-color: var(--mint-400);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.28);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.28);
 }
 
 html[data-bs-theme] .form-check-label {
@@ -4141,7 +4150,7 @@ html[data-bs-theme] .form-range::-webkit-slider-thumb {
    --------------------------------------------------------- */
 html[data-bs-theme] .sh-navbar,
 html[data-bs-theme] .navbar {
-  background: rgba(4, 25, 26, 0.42) !important;
+  background: rgba(17, 17, 17, 0.42) !important;
   border-bottom: 1px solid var(--surface-hairline) !important;
   backdrop-filter: blur(26px) saturate(170%);
   -webkit-backdrop-filter: blur(26px) saturate(170%);
@@ -4151,7 +4160,7 @@ html[data-bs-theme] .navbar {
 html[data-bs-theme="light"] .sh-navbar,
 html[data-bs-theme="light"] .navbar {
   background: rgba(255, 255, 255, 0.72) !important;
-  box-shadow: 0 10px 30px rgba(11, 59, 61, 0.08);
+  box-shadow: 0 10px 30px rgba(17, 17, 17, 0.08);
 }
 
 html[data-bs-theme] .navbar .navbar-collapse {
@@ -4279,7 +4288,7 @@ html[data-bs-theme] .sh-icon-btn {
 }
 
 html[data-bs-theme] .sh-icon-btn:hover {
-  background: rgba(24, 185, 166, 0.22) !important;
+  background: rgba(59, 70, 242, 0.22) !important;
   border-color: var(--mint-400);
   color: var(--text) !important;
 }
@@ -4325,21 +4334,21 @@ html[data-bs-theme] .nav-pills .nav-link {
 }
 
 html[data-bs-theme] .nav-pills .nav-link:hover {
-  background: rgba(24, 185, 166, 0.16);
+  background: rgba(59, 70, 242, 0.16);
   color: var(--text);
 }
 
 /* The top tab bar is a surface with blue text and a 2px gold underline,
    not a solid gold pill. */
 html[data-bs-theme] .sh-fb-tabs .nav-link.active {
-  background: rgba(24, 185, 166, 0.18) !important;
+  background: rgba(59, 70, 242, 0.18) !important;
   color: var(--mint-300) !important;
   box-shadow: none;
 }
 
 html[data-bs-theme="light"] .sh-fb-tabs .nav-link.active {
-  background: rgba(24, 185, 166, 0.1) !important;
-  color: #08574e !important;
+  background: rgba(59, 70, 242, 0.1) !important;
+  color: #2635d9 !important;
 }
 
 html[data-bs-theme] .sh-fb-tabs .nav-link.active::after {
@@ -4365,7 +4374,7 @@ html[data-bs-theme] .nav-pills:not(.sh-fb-tabs) .nav-link.active {
 }
 
 html[data-bs-theme] .sh-fb-tabs .nav-link:hover:not(.active) {
-  background: rgba(24, 185, 166, 0.14);
+  background: rgba(59, 70, 242, 0.14);
   color: var(--text);
 }
 
@@ -4423,7 +4432,7 @@ html[data-bs-theme] .text-bg-warning {
 
 html[data-bs-theme] .badge.bg-success,
 html[data-bs-theme] .text-bg-success {
-  background-color: rgba(24, 185, 166, 0.92) !important;
+  background-color: rgba(59, 70, 242, 0.92) !important;
   color: var(--accent-ink) !important;
 }
 
@@ -4434,23 +4443,23 @@ html[data-bs-theme] .text-bg-secondary {
 }
 
 html[data-bs-theme] .text-bg-primary-soft {
-  background-color: rgba(24, 185, 166, 0.2) !important;
+  background-color: rgba(59, 70, 242, 0.2) !important;
   color: var(--mint-300) !important;
 }
 
 html[data-bs-theme="light"] .text-bg-primary-soft {
-  background-color: rgba(24, 185, 166, 0.1) !important;
-  color: #08574e !important;
+  background-color: rgba(59, 70, 242, 0.1) !important;
+  color: #2635d9 !important;
 }
 
 html[data-bs-theme] .text-bg-amber-soft {
-  background-color: rgba(24, 185, 166, 0.18) !important;
+  background-color: rgba(59, 70, 242, 0.18) !important;
   color: var(--mint-300) !important;
 }
 
 html[data-bs-theme="light"] .text-bg-amber-soft {
-  background-color: rgba(24, 185, 166, 0.1) !important;
-  color: #08574e !important;
+  background-color: rgba(59, 70, 242, 0.1) !important;
+  color: #2635d9 !important;
 }
 
 html[data-bs-theme] .alert {
@@ -4474,37 +4483,37 @@ html[data-bs-theme="light"] .alert-danger {
 }
 
 html[data-bs-theme] .alert-warning {
-  background: rgba(207, 250, 242, 0.14);
-  border-color: rgba(207, 250, 242, 0.34);
+  background: rgba(199, 203, 251, 0.14);
+  border-color: rgba(199, 203, 251, 0.34);
   color: var(--gold-200);
 }
 
 html[data-bs-theme="light"] .alert-warning {
-  background: rgba(24, 185, 166, 0.1);
-  border-color: rgba(24, 185, 166, 0.3);
+  background: rgba(59, 70, 242, 0.1);
+  border-color: rgba(59, 70, 242, 0.3);
   color: var(--ink-on-light);
 }
 
 html[data-bs-theme] .alert-success {
-  background: rgba(24, 185, 166, 0.16);
-  border-color: rgba(24, 185, 166, 0.4);
+  background: rgba(59, 70, 242, 0.16);
+  border-color: rgba(59, 70, 242, 0.4);
   color: var(--mint-200);
 }
 
 html[data-bs-theme="light"] .alert-success {
-  background: rgba(24, 185, 166, 0.1);
-  border-color: rgba(24, 185, 166, 0.28);
-  color: #08574e;
+  background: rgba(59, 70, 242, 0.1);
+  border-color: rgba(59, 70, 242, 0.28);
+  color: #2635d9;
 }
 
 html[data-bs-theme] .alert-info {
-  background: rgba(24, 185, 166, 0.16);
-  border-color: rgba(24, 185, 166, 0.36);
+  background: rgba(59, 70, 242, 0.16);
+  border-color: rgba(59, 70, 242, 0.36);
   color: var(--mint-200);
 }
 
 html[data-bs-theme] .toast {
-  background: rgba(8, 42, 43, 0.86);
+  background: rgba(17, 17, 17, 0.86);
   border: 1px solid var(--surface-border);
   border-radius: 18px;
   color: var(--text);
@@ -4529,7 +4538,7 @@ html[data-bs-theme] .toast-header {
 html[data-bs-theme] .dropdown-menu,
 html[data-bs-theme] .sh-dropdown-menu,
 html[data-bs-theme] .sh-search-dropdown {
-  background: rgba(8, 42, 43, 0.9);
+  background: rgba(17, 17, 17, 0.9);
   border: 1px solid var(--surface-border);
   border-radius: 20px;
   color: var(--text);
@@ -4553,7 +4562,7 @@ html[data-bs-theme] .dropdown-item {
 
 html[data-bs-theme] .dropdown-item:hover,
 html[data-bs-theme] .dropdown-item:focus {
-  background: rgba(24, 185, 166, 0.22);
+  background: rgba(59, 70, 242, 0.22);
   color: var(--text);
 }
 
@@ -4574,7 +4583,7 @@ html[data-bs-theme] .dropdown-header {
 }
 
 html[data-bs-theme] .modal-content {
-  background: rgba(8, 42, 43, 0.92) !important;
+  background: rgba(17, 17, 17, 0.92) !important;
   border: 1px solid var(--surface-border) !important;
   border-radius: var(--r-card);
   color: var(--text);
@@ -4598,7 +4607,7 @@ html[data-bs-theme] .modal-backdrop.show {
 }
 
 html[data-bs-theme] .offcanvas {
-  background: rgba(8, 42, 43, 0.94);
+  background: rgba(17, 17, 17, 0.94);
   border-color: var(--surface-border);
   color: var(--text);
   backdrop-filter: blur(30px);
@@ -4614,7 +4623,7 @@ html[data-bs-theme] .offcanvas-header {
 }
 
 html[data-bs-theme] .popover {
-  background: rgba(8, 42, 43, 0.95);
+  background: rgba(17, 17, 17, 0.95);
   border: 1px solid var(--surface-border);
   border-radius: 16px;
   color: var(--text);
@@ -4648,17 +4657,17 @@ html[data-bs-theme] .list-group-item {
 }
 
 html[data-bs-theme] .list-group-item:hover {
-  background: rgba(24, 185, 166, 0.14);
+  background: rgba(59, 70, 242, 0.14);
 }
 
 html[data-bs-theme] .sh-nav-list .list-group-item.active {
-  background: rgba(24, 185, 166, 0.22) !important;
+  background: rgba(59, 70, 242, 0.22) !important;
   color: var(--mint-300) !important;
 }
 
 html[data-bs-theme="light"] .sh-nav-list .list-group-item.active {
-  background: rgba(24, 185, 166, 0.1) !important;
-  color: #08574e !important;
+  background: rgba(59, 70, 242, 0.1) !important;
+  color: #2635d9 !important;
 }
 
 html[data-bs-theme] .table {
@@ -4677,7 +4686,7 @@ html[data-bs-theme] .table-light {
 }
 
 html[data-bs-theme="light"] .table-light {
-  --bs-table-bg: rgba(24, 185, 166, 0.08);
+  --bs-table-bg: rgba(59, 70, 242, 0.08);
   --bs-table-color: var(--ink-on-light);
   color: var(--ink-on-light);
 }
@@ -4698,7 +4707,7 @@ html[data-bs-theme] .spinner-grow {
 }
 
 html[data-bs-theme] * {
-  scrollbar-color: rgba(47, 208, 188, 0.5) transparent;
+  scrollbar-color: rgba(59, 70, 242, 0.5) transparent;
   scrollbar-width: thin;
 }
 
@@ -4708,7 +4717,7 @@ html[data-bs-theme] *::-webkit-scrollbar {
 }
 
 html[data-bs-theme] *::-webkit-scrollbar-thumb {
-  background: rgba(47, 208, 188, 0.42);
+  background: rgba(59, 70, 242, 0.42);
   border-radius: 999px;
 }
 
@@ -4720,13 +4729,13 @@ html[data-bs-theme] *::-webkit-scrollbar-track {
    12. App components: covers, avatars, auth aside, cards
    --------------------------------------------------------- */
 html[data-bs-theme] .sh-avatar {
-  background-color: rgba(24, 185, 166, 0.26);
+  background-color: rgba(59, 70, 242, 0.26);
   color: var(--mint-200);
   border: 1px solid var(--surface-border);
 }
 
 html[data-bs-theme] .bg-primary-subtle {
-  background-color: rgba(24, 185, 166, 0.2) !important;
+  background-color: rgba(59, 70, 242, 0.2) !important;
   color: var(--mint-300) !important;
 }
 
@@ -4737,7 +4746,7 @@ html[data-bs-theme] .sh-avatar.text-primary {
 
 html[data-bs-theme="light"] .sh-avatar .bi,
 html[data-bs-theme="light"] .sh-avatar.text-primary {
-  color: #08574e !important;
+  color: #2635d9 !important;
 }
 
 html[data-bs-theme] .sh-avatar.bg-primary {
@@ -4746,7 +4755,7 @@ html[data-bs-theme] .sh-avatar.bg-primary {
 }
 
 html[data-bs-theme] .sh-avatar-ring {
-  border-color: rgba(4, 25, 26, 0.65) !important;
+  border-color: rgba(17, 17, 17, 0.65) !important;
 }
 
 html[data-bs-theme="light"] .sh-avatar-ring {
@@ -4770,7 +4779,7 @@ html[data-bs-theme] .sh-profile-hero-cover {
 }
 
 html[data-bs-theme] .sh-profile-hero-avatar {
-  border-color: rgba(4, 25, 26, 0.7);
+  border-color: rgba(17, 17, 17, 0.7);
 }
 
 html[data-bs-theme="light"] .sh-profile-hero-avatar {
@@ -4780,9 +4789,9 @@ html[data-bs-theme="light"] .sh-profile-hero-avatar {
 /* Auth split panel: deep teal with mint glow instead of navy+gold */
 html[data-bs-theme] .sh-auth-aside {
   background:
-    radial-gradient(120% 90% at 12% 0%, rgba(47, 208, 188, 0.28) 0%, transparent 58%),
+    radial-gradient(120% 90% at 12% 0%, rgba(59, 70, 242, 0.28) 0%, transparent 58%),
     linear-gradient(160deg, var(--teal-600) 0%, var(--teal-700) 52%, var(--teal-900) 100%);
-  border-inline-end: 1px solid rgba(47, 208, 188, 0.4);
+  border-inline-end: 1px solid rgba(59, 70, 242, 0.4);
   color: var(--text);
   position: relative;
   overflow: hidden;
@@ -4809,31 +4818,31 @@ html[data-bs-theme] .sh-auth-aside .us-wordmark {
 }
 
 html[data-bs-theme] .sh-auth-aside .us-tagline {
-  color: #9fd8ce !important;
+  color: #7a83f8 !important;
 }
 
 html[data-bs-theme] .sh-auth-aside .opacity-75,
 html[data-bs-theme] .sh-auth-aside .opacity-90 {
-  color: #d5f2ec;
+  color: #e6f7d8;
 }
 
 html[data-bs-theme] .sh-id-card-mockup {
   background:
-    radial-gradient(110% 90% at 100% 0%, rgba(47, 208, 188, 0.42) 0%, transparent 60%),
+    radial-gradient(110% 90% at 100% 0%, rgba(59, 70, 242, 0.42) 0%, transparent 60%),
     linear-gradient(160deg, var(--teal-600) 0%, var(--teal-700) 55%, var(--teal-900) 100%);
-  border: 1px solid rgba(47, 208, 188, 0.55);
+  border: 1px solid rgba(59, 70, 242, 0.55);
   border-radius: 18px;
   box-shadow: var(--shadow-soft);
 }
 
 html[data-bs-theme] .sh-id-card-mockup::after {
-  background: rgba(47, 208, 188, 0.18);
+  background: rgba(59, 70, 242, 0.18);
 }
 
 html[data-bs-theme] .sh-empty-icon {
-  background: rgba(24, 185, 166, 0.18);
+  background: rgba(59, 70, 242, 0.18);
   color: var(--mint-300);
-  border: 1px solid rgba(24, 185, 166, 0.4);
+  border: 1px solid rgba(59, 70, 242, 0.4);
 }
 
 html[data-bs-theme] .sh-setting-choice {
@@ -4847,34 +4856,34 @@ html[data-bs-theme] .sh-setting-choice {
 
 html[data-bs-theme] .sh-setting-choice:hover {
   border-color: var(--mint-400);
-  background: rgba(24, 185, 166, 0.12);
+  background: rgba(59, 70, 242, 0.12);
 }
 
 /* Selected = blue hairline + a check, never a cream block. */
 html[data-bs-theme] .sh-setting-choice.active {
   border: 1px solid var(--mint-400);
-  background: rgba(24, 185, 166, 0.1);
-  box-shadow: 0 0 0 2px rgba(24, 185, 166, 0.22);
+  background: rgba(59, 70, 242, 0.1);
+  box-shadow: 0 0 0 2px rgba(59, 70, 242, 0.22);
 }
 
 html[data-bs-theme="light"] .sh-setting-choice.active {
   border-color: var(--mint-600);
-  background: rgba(24, 185, 166, 0.06);
-  box-shadow: 0 0 0 2px rgba(24, 185, 166, 0.14);
+  background: rgba(59, 70, 242, 0.06);
+  box-shadow: 0 0 0 2px rgba(59, 70, 242, 0.14);
 }
 
 html[data-bs-theme] .sh-upload-preview {
-  border: 1px dashed rgba(47, 208, 188, 0.55);
+  border: 1px dashed rgba(59, 70, 242, 0.55);
   background: rgba(255, 255, 255, 0.05);
   border-radius: 18px;
 }
 
 html[data-bs-theme] .sh-notif-item.unread {
-  background: rgba(24, 185, 166, 0.16);
+  background: rgba(59, 70, 242, 0.16);
 }
 
 html[data-bs-theme] .sh-group-item:hover {
-  background: rgba(24, 185, 166, 0.12);
+  background: rgba(59, 70, 242, 0.12);
 }
 
 html[data-bs-theme] .sh-comment-bubble {
@@ -4891,7 +4900,7 @@ html[data-bs-theme] .sh-fb-composer-input {
 }
 
 html[data-bs-theme] .sh-composer-tool:hover {
-  background: rgba(24, 185, 166, 0.16);
+  background: rgba(59, 70, 242, 0.16);
   color: var(--text);
 }
 
@@ -4901,7 +4910,7 @@ html[data-bs-theme] .sh-post-action-btn {
 }
 
 html[data-bs-theme] .sh-post-action-btn:hover {
-  background: rgba(24, 185, 166, 0.16);
+  background: rgba(59, 70, 242, 0.16);
   color: var(--text);
 }
 
@@ -4912,7 +4921,7 @@ html[data-bs-theme] .sh-post-action-btn.reaction-haha,
 html[data-bs-theme] .sh-post-action-btn.reaction-insightful,
 html[data-bs-theme] .sh-post-action-btn.reaction-fire {
   color: var(--mint-300) !important;
-  background: rgba(24, 185, 166, 0.2) !important;
+  background: rgba(59, 70, 242, 0.2) !important;
 }
 
 html[data-bs-theme="light"] .sh-post-action-btn.liked,
@@ -4921,8 +4930,8 @@ html[data-bs-theme="light"] .sh-post-action-btn.reaction-love,
 html[data-bs-theme="light"] .sh-post-action-btn.reaction-haha,
 html[data-bs-theme="light"] .sh-post-action-btn.reaction-insightful,
 html[data-bs-theme="light"] .sh-post-action-btn.reaction-fire {
-  color: #08574e !important;
-  background: rgba(24, 185, 166, 0.1) !important;
+  color: #2635d9 !important;
+  background: rgba(59, 70, 242, 0.1) !important;
 }
 
 /* The bar's surface is owned by post-card.css, which needs a different
@@ -4944,7 +4953,7 @@ html[data-bs-theme] .sh-story-ring.viewed {
 
 html[data-bs-theme] .sh-story-ring.sh-story-ring-add {
   background: transparent;
-  border: 2px dashed rgba(47, 208, 188, 0.8);
+  border: 2px dashed rgba(59, 70, 242, 0.8);
 }
 
 html[data-bs-theme] .sh-story-viewer-modal {
@@ -4958,27 +4967,50 @@ html[data-bs-theme] .sh-story-progress-fill {
 
 /* Messenger */
 html[data-bs-theme] .sh-chat-msg.me {
-  background: linear-gradient(160deg, #2fd0bc, var(--mint-500) 65%, var(--mint-600));
+  background-color: var(--mint-500);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 30%),
+    linear-gradient(160deg, #5560f5, var(--mint-500) 65%, var(--mint-600));
   color: var(--accent-ink);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 18px;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    0 6px 16px rgba(38, 53, 217, 0.22);
 }
 
 html[data-bs-theme] .sh-chat-msg.me .text-body-secondary,
 html[data-bs-theme] .sh-chat-msg.me .x-small,
 html[data-bs-theme] .sh-chat-msg.me small {
-  color: rgba(255, 255, 255, 0.82) !important;
+  color: rgba(17, 17, 17, 0.92) !important;
 }
 
 html[data-bs-theme] .sh-chat-msg.peer {
-  background: rgba(255, 255, 255, 0.12);
+  background-color: rgba(59, 70, 242, 0.1);
+  background-image:
+    radial-gradient(18px 14px at 5% 7%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 74%),
+    radial-gradient(16px 13px at 95% 93%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 74%),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 40%);
   color: var(--text);
-  border: 1px solid var(--surface-border);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
+    0 10px 22px rgba(0, 0, 0, 0.3);
 }
 
 html[data-bs-theme="light"] .sh-chat-msg.peer {
-  background: rgba(255, 255, 255, 0.72);
+  background-color: rgba(238, 240, 255, 0.22);
+  background-image:
+    radial-gradient(18px 14px at 5% 7%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 74%),
+    radial-gradient(16px 13px at 95% 93%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 74%),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.1) 28%, rgba(255, 255, 255, 0) 46%);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 8px 18px rgba(17, 17, 17, 0.14);
 }
 
 html[data-bs-theme] .sh-chat-composer-bar {
@@ -4991,18 +5023,252 @@ html[data-bs-theme] .sh-chat-composer-bar {
 
 html[data-bs-theme] .sh-chat-thread-item.active,
 html[data-bs-theme] .sh-chat-thread-item:hover {
-  background: rgba(24, 185, 166, 0.18);
+  background: rgba(59, 70, 242, 0.18);
 }
 
 html[data-bs-theme] .sh-chat-send-btn {
-  background: linear-gradient(180deg, #2fd0bc, var(--mint-500) 60%, var(--mint-600));
+  background: linear-gradient(180deg, #5560f5, var(--mint-500) 60%, var(--mint-600));
   color: var(--accent-ink);
   box-shadow: var(--shadow-accent);
 }
 
+/* The thread used to sit on the shared .sh-card glass, so the page gradient
+   and the rows behind it came through the messages. The surface is solid now
+   and the bubbles are the only thing left with any transparency. */
+/* Opaque, but not flat: a soft green wash and a quiet dot grid give the glass
+   bubbles something to sit on. Nothing from the app behind shows through. */
+html[data-bs-theme="light"] .sh-card.sh-split-chat-card,
+html[data-bs-theme="light"] .card.sh-mini-chat-win,
+html[data-bs-theme="light"] .sh-floating-chat-dock .card {
+  background:
+    radial-gradient(96% 78% at 12% 4%, rgba(38, 53, 217, 0.34) 0%, rgba(38, 53, 217, 0.14) 44%, rgba(38, 53, 217, 0) 84%),
+    radial-gradient(88% 70% at 90% 16%, rgba(59, 70, 242, 0.28) 0%, rgba(59, 70, 242, 0.11) 46%, rgba(59, 70, 242, 0) 86%),
+    radial-gradient(100% 82% at 60% 92%, rgba(59, 70, 242, 0.2) 0%, rgba(59, 70, 242, 0.07) 48%, rgba(59, 70, 242, 0) 88%),
+    radial-gradient(78% 64% at 0% 56%, rgba(142, 150, 250, 0.4) 0%, rgba(142, 150, 250, 0.14) 46%, rgba(142, 150, 250, 0) 84%),
+    #f7f8fc !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-bs-theme="dark"] .sh-card.sh-split-chat-card,
+html[data-bs-theme="dark"] .card.sh-mini-chat-win,
+html[data-bs-theme="dark"] .sh-floating-chat-dock .card {
+  background:
+    radial-gradient(96% 78% at 12% 4%, rgba(59, 70, 242, 0.34) 0%, rgba(59, 70, 242, 0.14) 44%, rgba(59, 70, 242, 0) 84%),
+    radial-gradient(88% 70% at 90% 18%, rgba(59, 70, 242, 0.26) 0%, rgba(59, 70, 242, 0.1) 46%, rgba(59, 70, 242, 0) 86%),
+    radial-gradient(100% 82% at 60% 94%, rgba(38, 53, 217, 0.34) 0%, rgba(38, 53, 217, 0.12) 48%, rgba(38, 53, 217, 0) 88%),
+    radial-gradient(76% 60% at 0% 54%, rgba(142, 150, 250, 0.16) 0%, rgba(142, 150, 250, 0.06) 46%, rgba(142, 150, 250, 0) 84%),
+    #191919 !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+
+
+html[data-bs-theme="light"] .sh-chat-composer-bar {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-bs-theme="dark"] .sh-chat-composer-bar {
+  background: #222222;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* WhatsApp puts the time and ticks on the bubble's own baseline, not in a
+   full-height row under the text. 17.6px of line-height for 12px of type was
+   adding a band of empty space to every bubble. */
+html[data-bs-theme] .sh-chat-msg > .x-small {
+  font-size: 0.66rem;
+  line-height: 1.1;
+}
+
+html[data-bs-theme] .sh-chat-msg > .x-small .bi {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+/* Read and sent are told apart by ink strength, not by hue: the palette has no
+   second colour, and a green tick on the green bubble is invisible. */
+html[data-bs-theme] .sh-chat-msg.me .sh-tick-read {
+  color: var(--accent-ink);
+  opacity: 1;
+}
+
+html[data-bs-theme] .sh-chat-msg.me .sh-tick-sent {
+  color: var(--accent-ink);
+  opacity: 0.62;
+}
+
+/* The reaction row was a flex sibling of the bubble, so it pushed the bubble
+   around and sat on top of the message text. It floats above the bubble now,
+   like the mini chat window already did. */
+html[data-bs-theme] .sh-chat-msg-row .sh-msg-hover-actions {
+  position: absolute;
+  inset-block-start: -24px;
+  inset-inline-end: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  padding: 0.1rem 0.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  z-index: 5;
+}
+
+html[data-bs-theme="light"] .sh-chat-msg-row .sh-msg-hover-actions {
+  background-color: #ffffff;
+}
+
+html[data-bs-theme="dark"] .sh-chat-msg-row .sh-msg-hover-actions {
+  background-color: #222222;
+}
+
+/* The peer avatar sat at 21px, which is smaller than the initials it carries
+   can render cleanly. Scoped to the chat row so comment and story avatars keep
+   the size they have. */
+html[data-bs-theme] .sh-chat-msg.me {
+  border-end-end-radius: 5px;
+}
+
+html[data-bs-theme] .sh-chat-msg.peer {
+  border-end-start-radius: 5px;
+}
+
+html[data-bs-theme] .sh-chat-msg-row > .sh-avatar.sh-avatar-xs {
+  width: 26px;
+  height: 26px;
+  font-size: 0.62rem;
+}
+
+/* Voice notes carry the sender on the bubble itself, with a mic badge, the way
+   the reference does. The avatar that used to sit beside the bubble is skipped
+   for voice rows in the markup, so nothing doubles up. */
+html[data-bs-theme] .sh-voice-avatar {
+  position: relative;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  margin-inline-start: -0.3rem;
+}
+
+html[data-bs-theme] .sh-voice-mic {
+  position: absolute;
+  inset-block-end: -2px;
+  inset-inline-start: -2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--mint-500);
+  color: var(--accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5rem;
+  line-height: 1;
+}
+
+html[data-bs-theme="light"] .sh-voice-mic {
+  border: 1.5px solid #f7f8fc;
+}
+
+html[data-bs-theme="dark"] .sh-voice-mic {
+  border: 1.5px solid #1c1c1c;
+}
+
+html[data-bs-theme] .sh-chat-msg .sh-voice-player {
+  gap: 0.45rem;
+  padding: 0.3rem 0.55rem 0.3rem 0.4rem;
+}
+
+html[data-bs-theme] .sh-chat-msg .sh-voice-timer {
+  min-width: 2.2em;
+  text-align: center;
+}
+
+/* The rim is what says glass: a one-pixel ring lit at the top-left and the
+   bottom-right, drawn as a masked gradient border so it follows the radius. */
+html[data-bs-theme] .sh-chat-msg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.24) 16%, rgba(255, 255, 255, 0.05) 44%, rgba(255, 255, 255, 0.12) 66%, rgba(255, 255, 255, 0.78) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+html[data-bs-theme="dark"] .sh-chat-msg::before {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 16%, rgba(255, 255, 255, 0.02) 44%, rgba(255, 255, 255, 0.07) 66%, rgba(255, 255, 255, 0.44) 100%);
+}
+
+/* A voice note is the bubble itself, not a pill inside a bubble: avatar with
+   the mic badge at the start, waveform, play control and duration all on the
+   one surface, with the time and ticks along its bottom edge. */
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg {
+  min-width: 236px;
+  padding: 0.45rem 0.7rem 0.28rem;
+}
+
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg .sh-voice-player {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg .sh-voice-avatar {
+  width: 34px;
+  height: 34px;
+  margin-inline-start: 0;
+  font-size: 0.66rem;
+}
+
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg .sh-voice-mic {
+  width: 16px;
+  height: 16px;
+  font-size: 0.52rem;
+}
+
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg .sh-voice-play-btn {
+  width: 32px;
+  height: 32px;
+}
+
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg .sh-voice-wave-bars {
+  height: 24px;
+}
+
+html[data-bs-theme] .sh-chat-msg.peer.sh-voice-msg .sh-voice-wave-bars span {
+  background: var(--mint-600);
+}
+
+html[data-bs-theme="dark"] .sh-chat-msg.peer.sh-voice-msg .sh-voice-wave-bars span {
+  background: var(--mint-400);
+}
+
+html[data-bs-theme] .sh-chat-msg.me.sh-voice-msg .sh-voice-wave-bars span {
+  background: var(--accent-ink);
+}
+
+html[data-bs-theme] .sh-chat-msg.sh-voice-msg > .x-small {
+  margin-top: 0.1rem;
+}
+
 html[data-bs-theme] .sh-mini-chat-win,
 html[data-bs-theme] .sh-floating-chat-dock .card {
-  background: rgba(8, 42, 43, 0.92) !important;
+  background: rgba(17, 17, 17, 0.92) !important;
   border: 1px solid var(--surface-border);
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
@@ -5018,7 +5284,7 @@ html[data-bs-theme] .sh-mini-chat-header {
 }
 
 html[data-bs-theme] .sh-wa-emoji-popover {
-  background: rgba(8, 42, 43, 0.95);
+  background: rgba(17, 17, 17, 0.95);
   border: 1px solid var(--surface-border);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -5039,7 +5305,7 @@ html[data-bs-theme] .sh-active-now-pill {
 
 /* Mobile bottom nav */
 html[data-bs-theme] .sh-bottom-nav {
-  background: rgba(4, 25, 26, 0.82);
+  background: rgba(17, 17, 17, 0.82);
   border-top: 1px solid var(--surface-hairline);
   backdrop-filter: blur(26px);
   -webkit-backdrop-filter: blur(26px);
@@ -5054,7 +5320,7 @@ html[data-bs-theme] .sh-bottom-nav-item.active {
 }
 
 html[data-bs-theme="light"] .sh-bottom-nav-item.active {
-  color: #08574e;
+  color: #2635d9;
 }
 
 /* Selects keep a readable dropdown list */
@@ -5074,7 +5340,7 @@ html[data-bs-theme] .bg-primary {
 }
 
 html[data-bs-theme] .border-primary-subtle {
-  border-color: rgba(24, 185, 166, 0.34) !important;
+  border-color: rgba(59, 70, 242, 0.34) !important;
 }
 
 html[data-bs-theme] .text-white {
@@ -5090,6 +5356,58 @@ html[data-bs-theme] .shadow-sm {
 }
 
 /* Auth screens: content width per the brief */
+html[data-bs-theme="light"] .sh-auth-page .card.sh-card {
+  background:
+    radial-gradient(90% 70% at 10% 0%, rgba(38, 53, 217, 0.22) 0%, rgba(38, 53, 217, 0.09) 44%, rgba(38, 53, 217, 0) 82%),
+    radial-gradient(80% 64% at 92% 12%, rgba(59, 70, 242, 0.2) 0%, rgba(59, 70, 242, 0.08) 46%, rgba(59, 70, 242, 0) 84%),
+    radial-gradient(96% 78% at 70% 100%, rgba(59, 70, 242, 0.16) 0%, rgba(59, 70, 242, 0.06) 48%, rgba(59, 70, 242, 0) 86%),
+    radial-gradient(70% 60% at 0% 70%, rgba(142, 150, 250, 0.3) 0%, rgba(142, 150, 250, 0.1) 46%, rgba(142, 150, 250, 0) 82%),
+    #f7f8fc !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-bs-theme="dark"] .sh-auth-page .card.sh-card {
+  background:
+    radial-gradient(90% 70% at 10% 0%, rgba(59, 70, 242, 0.26) 0%, rgba(59, 70, 242, 0.1) 44%, rgba(59, 70, 242, 0) 82%),
+    radial-gradient(80% 64% at 92% 14%, rgba(59, 70, 242, 0.2) 0%, rgba(59, 70, 242, 0.08) 46%, rgba(59, 70, 242, 0) 84%),
+    radial-gradient(96% 78% at 70% 100%, rgba(38, 53, 217, 0.26) 0%, rgba(38, 53, 217, 0.1) 48%, rgba(38, 53, 217, 0) 86%),
+    radial-gradient(70% 60% at 0% 70%, rgba(142, 150, 250, 0.1) 0%, rgba(142, 150, 250, 0.04) 46%, rgba(142, 150, 250, 0) 82%),
+    #16161a !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-bs-theme] body.sh-auth-page {
+  background-color: #f7f8fc;
+  background-image:
+    radial-gradient(90% 70% at 10% 0%, rgba(38, 53, 217, 0.26) 0%, rgba(38, 53, 217, 0.1) 44%, rgba(38, 53, 217, 0) 82%),
+    radial-gradient(80% 64% at 92% 12%, rgba(59, 70, 242, 0.24) 0%, rgba(59, 70, 242, 0.09) 46%, rgba(59, 70, 242, 0) 84%),
+    radial-gradient(96% 78% at 70% 100%, rgba(59, 70, 242, 0.18) 0%, rgba(59, 70, 242, 0.07) 48%, rgba(59, 70, 242, 0) 86%),
+    radial-gradient(70% 60% at 0% 70%, rgba(142, 150, 250, 0.34) 0%, rgba(142, 150, 250, 0.12) 46%, rgba(142, 150, 250, 0) 82%);
+}
+
+html[data-bs-theme="dark"] body.sh-auth-page {
+  background-color: #111111;
+  background-image:
+    radial-gradient(90% 70% at 10% 0%, rgba(59, 70, 242, 0.3) 0%, rgba(59, 70, 242, 0.12) 44%, rgba(59, 70, 242, 0) 82%),
+    radial-gradient(80% 64% at 92% 14%, rgba(59, 70, 242, 0.22) 0%, rgba(59, 70, 242, 0.09) 46%, rgba(59, 70, 242, 0) 84%),
+    radial-gradient(96% 78% at 70% 100%, rgba(38, 53, 217, 0.3) 0%, rgba(38, 53, 217, 0.11) 48%, rgba(38, 53, 217, 0) 86%),
+    radial-gradient(70% 60% at 0% 70%, rgba(142, 150, 250, 0.12) 0%, rgba(142, 150, 250, 0.04) 46%, rgba(142, 150, 250, 0) 82%);
+}
+
+html[data-bs-theme] .sh-chat-composer-wrap {
+  border-end-start-radius: 26px;
+  border-end-end-radius: 26px;
+  overflow: hidden;
+}
+
+html[data-bs-theme] .sh-chat-main {
+  border-end-start-radius: 26px;
+  border-end-end-radius: 26px;
+  overflow: hidden;
+}
+
 html[data-bs-theme] .sh-auth-page main.container-xxl {
   max-width: 1080px;
 }
@@ -5115,6 +5433,13 @@ html[data-bs-theme] .sh-auth-page main.container-xxl {
     white-space: nowrap;
     padding: 0.45rem 0.4rem;
   }
+  /* Admin cells carry sentences - a rejection reason, a university name - and
+     nowrap made them run past the card and widen the page. They wrap, and a
+     long unbroken token breaks rather than pushing the table out. */
+  html[data-bs-theme] .table-responsive .sh-admin-table > :not(caption) > * > * {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   html[data-bs-theme] .table-responsive {
     border-radius: 18px;
   }
@@ -5127,13 +5452,13 @@ html[data-bs-theme] .sh-auth-page main.container-xxl {
    markers and the approve action were still Bootstrap green.
    --------------------------------------------------------- */
 html[data-bs-theme="light"] .alert-info {
-  background: rgba(24, 185, 166, 0.1);
-  border-color: rgba(24, 185, 166, 0.28);
-  color: #08574e;
+  background: rgba(59, 70, 242, 0.1);
+  border-color: rgba(59, 70, 242, 0.28);
+  color: #2635d9;
 }
 
 html[data-bs-theme] .text-success {
-  color: #7fe3d2 !important;
+  color: #8e96fa !important;
 }
 
 html[data-bs-theme="light"] .text-success {
@@ -5143,22 +5468,22 @@ html[data-bs-theme="light"] .text-success {
 html[data-bs-theme] .btn-success {
   --bs-btn-color: var(--accent-ink);
   --bs-btn-bg: var(--mint-500);
-  --bs-btn-border-color: rgba(24, 185, 166, 0.55);
+  --bs-btn-border-color: rgba(59, 70, 242, 0.55);
   --bs-btn-hover-bg: var(--mint-600);
   --bs-btn-hover-border-color: var(--mint-600);
   --bs-btn-hover-color: var(--accent-ink);
   --bs-btn-active-bg: var(--mint-600);
   --bs-btn-active-border-color: var(--mint-600);
   --bs-btn-active-color: var(--accent-ink);
-  background: linear-gradient(180deg, #2fd0bc, var(--mint-500) 45%, var(--mint-600));
-  border-color: rgba(24, 185, 166, 0.55);
+  background: linear-gradient(180deg, #5560f5, var(--mint-500) 45%, var(--mint-600));
+  border-color: rgba(59, 70, 242, 0.55);
   color: var(--accent-ink) !important;
   font-weight: 700;
 }
 
 html[data-bs-theme] .btn-success:hover,
 html[data-bs-theme] .btn-success:focus {
-  background: linear-gradient(180deg, #9df0e2, var(--mint-500) 45%, var(--mint-600));
+  background: linear-gradient(180deg, #b9c0fc, var(--mint-500) 45%, var(--mint-600));
   color: var(--accent-ink) !important;
 }
 
@@ -5175,6 +5500,18 @@ html[data-bs-theme] .btn-success:focus {
 html[data-bs-theme] .us-lockup,
 html[data-bs-theme] .navbar-brand {
   color: var(--text) !important;
+}
+
+/* The brand is a link to the home page, not a text link. The global
+   `a:hover { text-decoration: underline }` drew a line under the whole
+   lockup when it was hovered or tapped. The browser's focus ring stays, so
+   keyboard users still see where they are. */
+html[data-bs-theme] a.navbar-brand,
+html[data-bs-theme] a.navbar-brand:hover,
+html[data-bs-theme] a.navbar-brand:focus,
+html[data-bs-theme] a.navbar-brand:focus-visible,
+html[data-bs-theme] a.us-lockup:hover {
+  text-decoration: none;
 }
 
 html[data-bs-theme] .us-lockup .us-wordmark,
@@ -5199,6 +5536,55 @@ html[data-bs-theme] .text-danger {
   color: #ffb3bf !important;
 }
 
+/* The PDF glyph is a file-type marker, not a danger state: it goes mint
+   wherever it appears (composer, attachment rows, search results, course
+   files). The red is reserved for real danger. */
+html[data-bs-theme] .bi.bi-file-earmark-pdf-fill {
+  color: var(--mint-500) !important;
+}
+
+/* On a light card the mint above is only 2.5:1 against white, which is under
+   the 3:1 an icon needs to read as a shape. The deep teal is 5.4:1. */
+html[data-bs-theme="light"] .bi.bi-file-earmark-pdf-fill {
+  color: #2635d9 !important;
+}
+
+/* Signing out is destructive, so it keeps the danger red - but as an outline,
+   not a filled salmon block competing with the form it sits under. */
+html[data-bs-theme] #banner-logout-btn {
+  background: transparent;
+}
+
+/* The mobile search sheet was painting Bootstrap's default body background,
+   a blue-white (#f7f8fc). It takes the app's surface instead. */
+html[data-bs-theme="light"] .sh-search-sheet {
+  background: #eef0ff;
+}
+
+html[data-bs-theme="dark"] .sh-search-sheet {
+  background: rgba(17, 17, 17, 0.97);
+}
+
+/* Rows that are meant to scroll sideways keep scrolling, without the thin bar
+   Chrome and Safari paint under them. scrollbar-width alone does not reach
+   Chrome, so both spellings are needed. The search chips are NOT here: they
+   wrap. */
+html[data-bs-theme] .sh-filter-pills,
+html[data-bs-theme] #adminTabs,
+html[data-bs-theme] .sh-active-now-scroll,
+html[data-bs-theme] .sh-stories-scroll,
+html[data-bs-theme] .sh-pymk-scroll {
+  scrollbar-width: none;
+}
+
+html[data-bs-theme] .sh-filter-pills::-webkit-scrollbar,
+html[data-bs-theme] #adminTabs::-webkit-scrollbar,
+html[data-bs-theme] .sh-active-now-scroll::-webkit-scrollbar,
+html[data-bs-theme] .sh-stories-scroll::-webkit-scrollbar,
+html[data-bs-theme] .sh-pymk-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 html[data-bs-theme="light"] .text-danger {
   color: #b02a3c !important;
 }
@@ -5213,7 +5599,7 @@ html[data-bs-theme] .sh-verified-badge {
 html[data-bs-theme="light"] .bi-patch-check-fill,
 html[data-bs-theme="light"] .bi-patch-check-fill.text-primary,
 html[data-bs-theme="light"] .sh-verified-badge {
-  color: #0f9c8c !important;
+  color: #2635d9 !important;
 }
 
 /* --- 14.3 the one gold action per screen ----------------- */
@@ -5225,7 +5611,7 @@ html[data-bs-theme] #admin-inline-announcement-form button[type="submit"] {
   background: linear-gradient(180deg, var(--gold-300), var(--gold-500) 45%, var(--gold-600)) !important;
   border: 1px solid rgba(255, 255, 255, 0.4) !important;
   color: var(--reward-ink) !important;
-  box-shadow: 0 10px 24px rgba(24, 185, 166, 0.28) !important;
+  box-shadow: 0 10px 24px rgba(59, 70, 242, 0.28) !important;
 }
 
 html[data-bs-theme] #publish-post-btn:hover,
@@ -5233,7 +5619,7 @@ html[data-bs-theme] #student-login-form button[type="submit"]:hover,
 html[data-bs-theme] #student-register-form button[type="submit"]:hover,
 html[data-bs-theme] #admin-announcement-form button[type="submit"]:hover,
 html[data-bs-theme] #admin-inline-announcement-form button[type="submit"]:hover {
-  background: linear-gradient(180deg, #fbe7ae, var(--gold-400) 45%, var(--gold-500)) !important;
+  background: linear-gradient(180deg, #dde0fe, var(--gold-400) 45%, var(--gold-500)) !important;
   color: var(--reward-ink) !important;
 }
 
@@ -5252,7 +5638,7 @@ html[data-bs-theme] .sh-group-cover .opacity-75 {
 
 html[data-bs-theme] .sh-group-cover {
   background-image:
-    radial-gradient(120% 120% at 88% 0%, rgba(47, 208, 188, 0.42) 0%, transparent 62%),
+    radial-gradient(120% 120% at 88% 0%, rgba(59, 70, 242, 0.42) 0%, transparent 62%),
     linear-gradient(160deg, var(--teal-600) 0%, var(--teal-700) 55%, var(--teal-900) 100%);
 }
 
@@ -5266,10 +5652,10 @@ html[data-bs-theme] .sh-profile-hero-cover,
 html[data-bs-theme] .sh-profile-cover {
   background-color: var(--teal-700);
   background-image:
-    radial-gradient(110% 150% at 88% -10%, rgba(47, 208, 188, 0.5) 0%, transparent 58%),
-    radial-gradient(90% 130% at 8% 110%, rgba(24, 185, 166, 0.55) 0%, transparent 62%),
+    radial-gradient(110% 150% at 88% -10%, rgba(59, 70, 242, 0.5) 0%, transparent 58%),
+    radial-gradient(90% 130% at 8% 110%, rgba(59, 70, 242, 0.55) 0%, transparent 62%),
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 11px),
-    linear-gradient(160deg, #0e4f49 0%, #0b3b3d 55%, #072a2b 100%);
+    linear-gradient(160deg, #1b2452 0%, #1b2452 55%, #16161a 100%);
   background-size: cover;
   background-position: center;
 }
@@ -5304,8 +5690,8 @@ html[data-bs-theme] .sh-kpi-unit {
 }
 
 html[data-bs-theme] .sh-kpi-card.sh-kpi-card--hero {
-  border-color: rgba(24, 185, 166, 0.5) !important;
-  background-image: linear-gradient(160deg, rgba(24, 185, 166, 0.22), rgba(24, 185, 166, 0.05)) !important;
+  border-color: rgba(59, 70, 242, 0.5) !important;
+  background-image: linear-gradient(160deg, rgba(59, 70, 242, 0.22), rgba(59, 70, 242, 0.05)) !important;
 }
 
 html[data-bs-theme] .sh-kpi-card--hero .sh-kpi-value {
@@ -5314,7 +5700,7 @@ html[data-bs-theme] .sh-kpi-card--hero .sh-kpi-value {
 }
 
 html[data-bs-theme="light"] .sh-kpi-card--hero .sh-kpi-value {
-  color: #08574e;
+  color: #2635d9;
 }
 
 /* --- 14.7 Arabic-ordered date field --------------------- */
@@ -5349,7 +5735,7 @@ html[data-bs-theme] .sh-date-hint {
 /* Avatar rings read as a cut-out edge in both themes. */
 html[data-bs-theme] .sh-profile-hero-avatar,
 html[data-bs-theme] .sh-avatar-ring {
-  border-color: rgba(4, 25, 26, 0.85) !important;
+  border-color: rgba(17, 17, 17, 0.85) !important;
 }
 
 html[data-bs-theme="light"] .sh-profile-hero-avatar,
@@ -5360,14 +5746,14 @@ html[data-bs-theme="light"] .sh-avatar-ring {
 /* Pending/status chips read as neutral, not as gold. */
 html[data-bs-theme] .badge.bg-warning,
 html[data-bs-theme] .text-bg-warning {
-  background-color: rgba(139, 181, 175, 0.3) !important;
+  background-color: rgba(59, 70, 242, 0.3) !important;
   color: var(--text) !important;
 }
 
 html[data-bs-theme="light"] .badge.bg-warning,
 html[data-bs-theme="light"] .text-bg-warning {
   background-color: rgba(95, 132, 126, 0.16) !important;
-  color: #2c4a46 !important;
+  color: #1b2452 !important;
 }
 
 /* The stories strip fades out where it is cut, so the edge reads
@@ -5419,12 +5805,12 @@ html[data-bs-theme] .sh-auth-page .input-group {
 
 html[data-bs-theme="light"] .sh-auth-page .input-group {
   background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(11, 59, 61, 0.22);
+  border-color: rgba(17, 17, 17, 0.22);
 }
 
 html[data-bs-theme] .sh-auth-page .input-group:focus-within {
   border-color: var(--mint-400);
-  box-shadow: 0 0 0 3px rgba(24, 185, 166, 0.22);
+  box-shadow: 0 0 0 3px rgba(59, 70, 242, 0.22);
 }
 
 html[data-bs-theme] .sh-auth-page .input-group > .form-control,
@@ -5452,11 +5838,11 @@ html[data-bs-theme] .sh-auth-page .input-group > .btn {
 html[data-bs-theme] .sh-auth-page .input-group > .btn:hover,
 html[data-bs-theme] .sh-auth-page .input-group > .btn:focus-visible {
   color: var(--mint-500);
-  background: rgba(24, 185, 166, 0.08);
+  background: rgba(59, 70, 242, 0.08);
 }
 
 html[data-bs-theme="light"] .sh-auth-page .input-group > .btn {
-  border-inline-start-color: rgba(11, 59, 61, 0.16);
+  border-inline-start-color: rgba(17, 17, 17, 0.16);
 }
 
 /* 15.2 One clear button per search field, and it never wraps. */
@@ -5521,7 +5907,7 @@ html[data-bs-theme] .sh-demo-states {
 
 html[data-bs-theme="light"] .sh-demo-states {
   background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(11, 59, 61, 0.16);
+  border-color: rgba(17, 17, 17, 0.16);
 }
 
 html[data-bs-theme] .sh-demo-states__label {
@@ -5559,13 +5945,13 @@ html[data-bs-theme] .sh-demo-states__btn {
 
 html[data-bs-theme] .sh-demo-states__btn:hover {
   color: var(--mint-300);
-  background: rgba(24, 185, 166, 0.12);
+  background: rgba(59, 70, 242, 0.12);
 }
 
 html[data-bs-theme] .sh-demo-states__btn.is-active {
   color: var(--accent-ink);
   background: var(--mint-500);
-  border-color: rgba(24, 185, 166, 0.6);
+  border-color: rgba(59, 70, 242, 0.6);
 }
 
 @media (max-width: 991.98px) {
@@ -5644,7 +6030,7 @@ html[data-bs-theme="dark"] .sh-demo-states__btn:focus-visible {
 /* 16.2 a count badge sitting on the active (mint) tab */
 html[data-bs-theme="dark"] .nav-pills .nav-link.active .badge,
 html[data-bs-theme="light"] .nav-pills .nav-link.active .badge {
-  background: rgba(4, 25, 26, 0.45) !important;
+  background: rgba(17, 17, 17, 0.45) !important;
   border-color: transparent !important;
   color: #ffffff !important;
 }
@@ -5695,25 +6081,25 @@ html[data-bs-theme="light"] .btn-outline-danger {
 html[data-bs-theme] .sh-avatar:not(.sh-avatar--icon),
 html[data-bs-theme] .sh-story-circle-avatar,
 html[data-bs-theme] .sh-profile-hero-avatar {
-  background: linear-gradient(160deg, #0f7f70 0%, #07564c 100%) !important;
+  background: linear-gradient(160deg, #2635d9 0%, #2635d9 100%) !important;
   color: #ffffff !important;
 }
 
 /* Icon circles. The gradient above carries white letters, so it stays on
    letter avatars, story circles and the profile hero. An icon cannot ride
-   it: the `.sh-avatar .bi` rules set the glyph to #08574e in light theme,
+   it: the `.sh-avatar .bi` rules set the glyph to #2635d9 in light theme,
    which is a dark teal icon on a dark teal fill - 1.1:1, invisible.
    An icon circle instead gets a tinted fill with a same-hue ink, so the
    pair is chosen rather than inherited: every pair below is 6.7:1 or
    better, and the colour still says what it said (danger for PDFs,
    primary for collections, success for groups). */
 html[data-bs-theme] .sh-avatar.sh-avatar--icon {
-  background: #0d3a36 !important;
-  color: #7fe9d8 !important;
+  background: #16161a !important;
+  color: #8e96fa !important;
 }
 
 html[data-bs-theme] .sh-avatar.sh-avatar--icon .bi {
-  color: #7fe9d8 !important;
+  color: #8e96fa !important;
 }
 
 html[data-bs-theme] .sh-avatar.sh-avatar--icon.text-danger {
@@ -5726,22 +6112,22 @@ html[data-bs-theme] .sh-avatar.sh-avatar--icon.text-danger .bi {
 }
 
 html[data-bs-theme] .sh-avatar.sh-avatar--icon.text-success {
-  background: #0d3527 !important;
-  color: #7ee0a8 !important;
+  background: #16161a !important;
+  color: #7a83f8 !important;
 }
 
 html[data-bs-theme] .sh-avatar.sh-avatar--icon.text-success .bi {
-  color: #7ee0a8 !important;
+  color: #7a83f8 !important;
 }
 
 html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon {
-  background: #d3f0ea !important;
-  color: #0a4f47 !important;
-  border-color: #a9dcd1 !important;
+  background: #c7cbfb !important;
+  color: #242424 !important;
+  border-color: #7a83f8 !important;
 }
 
 html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon .bi {
-  color: #0a4f47 !important;
+  color: #242424 !important;
 }
 
 html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-danger {
@@ -5755,13 +6141,13 @@ html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-danger .bi {
 }
 
 html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-success {
-  background: #d9f0e3 !important;
-  color: #0e5c3a !important;
-  border-color: #b2ddc6 !important;
+  background: #c7cbfb !important;
+  color: #2635d9 !important;
+  border-color: #7a83f8 !important;
 }
 
 html[data-bs-theme="light"] .sh-avatar.sh-avatar--icon.text-success .bi {
-  color: #0e5c3a !important;
+  color: #2635d9 !important;
 }
 
 /* File sizes read "2.4 MB". The number and the unit are two Latin runs, and
@@ -5797,12 +6183,24 @@ html[data-bs-theme] .sh-composer-select {
   min-height: 40px;
 }
 
+/* Below the sm breakpoint search has two entry points that already work: the
+   navbar icon opens the bottom sheet. The desktop form inside the collapsed
+   menu measured 639px wide at a 390 viewport and put 259px of its results
+   panel off-screen, so it is hidden there. It cannot be hidden with a d-none
+   class: syncAuthUI() toggles d-none on every .sh-verified-only element and
+   strips it again for an approved student. */
+@media (max-width: 575.98px) {
+  #sh-global-search-form {
+    display: none;
+  }
+}
+
 /* 2. Buttons: the mint fill carries the deep teal ink, not white. */
 html[data-bs-theme] .btn-primary,
 html[data-bs-theme] .btn-primary:focus,
 html[data-bs-theme] .btn-primary:active,
 html[data-bs-theme] .btn-check:checked + .btn-primary {
-  color: #04191a !important;
+  color: #111111 !important;
 }
 
 /* The fill is a gradient (see the dump), so the ink has to be the one the
@@ -5811,25 +6209,25 @@ html[data-bs-theme] .btn-check:checked + .btn-primary {
 html[data-bs-theme="light"] .btn-primary,
 html[data-bs-theme="light"] .btn-primary:focus,
 html[data-bs-theme="light"] .btn-primary:active {
-  color: #04241f !important;
-  background-color: #18b9a6 !important;
-  border-color: #0f9c8c !important;
+  color: #111111 !important;
+  background-color: #3b46f2 !important;
+  border-color: #2635d9 !important;
 }
 
 html[data-bs-theme] .btn-outline-primary {
-  color: #cffaf2 !important;
-  border-color: rgba(127, 227, 210, 0.55) !important;
+  color: #dde0fe !important;
+  border-color: rgba(142, 150, 250, 0.55) !important;
 }
 
 html[data-bs-theme="light"] .btn-outline-primary {
-  color: #07564c !important;
-  border-color: rgba(7, 86, 76, 0.45) !important;
+  color: #2635d9 !important;
+  border-color: rgba(32, 32, 32, 0.45) !important;
 }
 
 /* 4. The name chip in the story viewer header: its own selector. */
 html[data-bs-theme] .sh-story-viewer-header .x-small.fw-semibold,
 html[data-bs-theme] .sh-story-viewers-drawer .x-small.fw-semibold {
-  background: #08574e !important;
+  background: #2635d9 !important;
   color: #ffffff !important;
   border-radius: 999px;
   padding: 2px 8px;
@@ -5847,24 +6245,24 @@ html[data-bs-theme] .sh-search-dropdown .opacity-75 {
    destructive variant keeps red but takes a red deep enough to carry
    white. */
 html[data-bs-theme] .text-bg-success {
-  background-color: #0f9c8c !important;
-  color: #04191a !important;
+  background-color: #2635d9 !important;
+  color: #111111 !important;
 }
 
 html[data-bs-theme] .text-bg-primary {
-  background-color: #18b9a6 !important;
-  color: #04191a !important;
+  background-color: #3b46f2 !important;
+  color: #111111 !important;
 }
 
 html[data-bs-theme] .text-bg-warning,
 html[data-bs-theme] .text-bg-amber-soft {
-  background-color: #2fd0bc !important;
-  color: #04241f !important;
+  background-color: #5560f5 !important;
+  color: #111111 !important;
 }
 
 html[data-bs-theme="light"] .text-bg-warning,
 html[data-bs-theme="light"] .text-bg-amber-soft {
-  background-color: #08574e !important;
+  background-color: #2635d9 !important;
   color: #ffffff !important;
 }
 
@@ -5881,11 +6279,11 @@ html[data-bs-theme="light"] .text-bg-danger {
 /* The tinted-text family: one step brighter in dark, so it clears 4.5
    on the lightest glass without touching the sheen or the grain. */
 html[data-bs-theme] .text-primary {
-  color: #cffaf2 !important;
+  color: #dde0fe !important;
 }
 
 html[data-bs-theme="light"] .text-primary {
-  color: #07564c !important;
+  color: #2635d9 !important;
 }
 
 /* :where() keeps this at zero specificity so it can lift meta text without
@@ -5907,7 +6305,7 @@ html[data-bs-theme] .opacity-75 {
 html[data-bs-theme] .sh-post-chip.text-bg-danger,
 html[data-bs-theme] .sh-official-badge,
 html[data-bs-theme] .badge.text-bg-danger:not(.rounded-pill):not(.sh-badge-pulse) {
-  background: #0a1719 !important;
+  background: #111111 !important;
   color: #ffffff !important;
   border: 1px solid rgba(255, 255, 255, 0.16);
   letter-spacing: 0;
@@ -5920,9 +6318,9 @@ html[data-bs-theme] .badge.text-bg-danger:not(.rounded-pill):not(.sh-badge-pulse
 html[data-bs-theme="light"] .sh-post-chip.text-bg-danger,
 html[data-bs-theme="light"] .sh-official-badge,
 html[data-bs-theme="light"] .badge.text-bg-danger:not(.rounded-pill):not(.sh-badge-pulse) {
-  background: #0d1f21 !important;
+  background: #111111 !important;
   color: #ffffff !important;
-  border-color: rgba(13, 31, 33, 0.5);
+  border-color: rgba(17, 17, 17, 0.5);
 }
 
 
@@ -5963,25 +6361,25 @@ html[data-bs-theme] .sh-search-dropdown .text-body-secondary {
    bar's own glass through - the result titles sat on (116,137,138) and read
    at 3.49. A floating menu needs its own ground. */
 html[data-bs-theme="dark"] .sh-search-dropdown {
-  background: rgba(6, 38, 40, 0.95) !important;
+  background: rgba(17, 17, 17, 0.95) !important;
 }
 
 html[data-bs-theme="light"] .sh-search-dropdown {
-  background: rgba(242, 253, 249, 0.97) !important;
+  background: rgba(238, 240, 255, 0.97) !important;
 }
 
 /* Filter chips: the inactive ones were a translucent white on that ground
    with white ink at 3.69. Solid green steps, ink set with them. */
 html[data-bs-theme="dark"] .sh-search-dropdown .sh-search-cat-btn:not(.active) {
-  background: #0a4b45 !important;
+  background: #16161a !important;
   color: #ffffff !important;
-  border-color: rgba(127, 227, 210, 0.35) !important;
+  border-color: rgba(142, 150, 250, 0.35) !important;
 }
 
 html[data-bs-theme="light"] .sh-search-dropdown .sh-search-cat-btn:not(.active) {
-  background: #dff6ef !important;
-  color: #07564c !important;
-  border-color: rgba(7, 86, 76, 0.2) !important;
+  background: #eef0ff !important;
+  color: #2635d9 !important;
+  border-color: rgba(32, 32, 32, 0.2) !important;
 }
 
 /* =========================================================
@@ -6032,20 +6430,20 @@ html[data-bs-theme] .sh-dropdown-scroll {
    goes to ~0.97-0.98 and keeps its border, blur and shadow. */
 html[data-bs-theme="dark"] .dropdown-menu,
 html[data-bs-theme="dark"] .sh-dropdown-menu {
-  background: rgba(8, 42, 43, 0.98) !important;
+  background: rgba(17, 17, 17, 0.98) !important;
 }
 
 html[data-bs-theme="light"] .dropdown-menu,
 html[data-bs-theme="light"] .sh-dropdown-menu {
-  background: rgba(252, 255, 254, 0.98) !important;
+  background: rgba(238, 240, 255, 0.98) !important;
 }
 
 html[data-bs-theme="dark"] .sh-wa-emoji-popover {
-  background: rgba(8, 42, 43, 0.98) !important;
+  background: rgba(17, 17, 17, 0.98) !important;
 }
 
 html[data-bs-theme="light"] .sh-wa-emoji-popover {
-  background: rgba(252, 255, 254, 0.98) !important;
+  background: rgba(238, 240, 255, 0.98) !important;
 }
 
 /* --- 15.3 Chat "online now" strip -------------------------
@@ -6057,12 +6455,12 @@ html[data-bs-theme] .sh-active-now-pill {
 
 html[data-bs-theme] .sh-active-now-pill:hover,
 html[data-bs-theme] .sh-active-now-pill:focus-visible {
-  background: rgba(24, 185, 166, 0.12);
+  background: rgba(59, 70, 242, 0.12);
 }
 
 html[data-bs-theme="dark"] .sh-active-now-pill:hover,
 html[data-bs-theme="dark"] .sh-active-now-pill:focus-visible {
-  background: rgba(127, 227, 210, 0.14);
+  background: rgba(142, 150, 250, 0.14);
 }
 
 /* --- 15.4 Admin console on a phone -----------------------
@@ -6398,15 +6796,15 @@ html[data-bs-theme="dark"] {
   --glass-sheen: rgba(255, 255, 255, 0.2);
   --glass-edge: rgba(255, 255, 255, 0.46);
   --glass-edge-soft: rgba(255, 255, 255, 0.14);
-  --glass-cast: rgba(1, 20, 21, 0.5);
+  --glass-cast: rgba(17, 17, 17, 0.5);
   --glass-rim: rgba(255, 255, 255, 0.07);
 }
 
 html[data-bs-theme="light"] {
   --glass-sheen: rgba(255, 255, 255, 0.92);
   --glass-edge: rgba(255, 255, 255, 0.98);
-  --glass-edge-soft: rgba(11, 59, 61, 0.1);
-  --glass-cast: rgba(11, 59, 61, 0.16);
+  --glass-edge-soft: rgba(17, 17, 17, 0.1);
+  --glass-cast: rgba(17, 17, 17, 0.16);
   --glass-rim: rgba(255, 255, 255, 0.55);
 }
 
@@ -6430,9 +6828,9 @@ html[data-bs-theme] .glass {
     inset 0 1px 0 var(--glass-sheen),
     inset 0 0 0 1px var(--glass-rim),
     inset 0 -1px 0 var(--glass-edge-soft),
-    inset 0 -28px 54px rgba(2, 26, 27, 0.16),
+    inset 0 -28px 54px rgba(17, 17, 17, 0.16),
     0 26px 60px var(--glass-cast),
-    0 2px 6px rgba(2, 18, 18, 0.22) !important;
+    0 2px 6px rgba(17, 17, 17, 0.22) !important;
 }
 
 html[data-bs-theme="dark"] .card,
@@ -6445,32 +6843,11 @@ html[data-bs-theme="dark"] .glass {
       rgba(255, 255, 255, 0.12) 0%,
       rgba(255, 255, 255, 0.09) 34%,
       rgba(255, 255, 255, 0.055) 68%,
-      rgba(4, 30, 32, 0.07) 100%
+      rgba(17, 17, 17, 0.07) 100%
     ),
     rgba(255, 255, 255, 0.02) !important;
 }
 
-html[data-bs-theme="light"] .card,
-html[data-bs-theme="light"] .sh-card,
-html[data-bs-theme="light"] .glass {
-  box-shadow:
-    inset 0 1px 0 var(--glass-sheen),
-    inset 0 0 0 1px var(--glass-rim),
-    inset 0 -1px 0 rgba(11, 59, 61, 0.06),
-    inset 0 -34px 64px rgba(24, 185, 166, 0.09),
-    0 22px 52px var(--glass-cast),
-    0 2px 6px rgba(11, 59, 61, 0.06) !important;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E") repeat,
-    linear-gradient(
-      172deg,
-      rgba(244, 255, 251, 0.6) 0%,
-      rgba(228, 250, 243, 0.4) 38%,
-      rgba(214, 246, 237, 0.3) 70%,
-      rgba(178, 233, 219, 0.42) 100%
-    ),
-    rgba(214, 246, 237, 0.14) !important;
-}
 
 /* The specular corner: one diagonal sheen, brighter at the
    inline-start top corner, fading out before the middle. This is
@@ -6506,18 +6883,6 @@ html[data-bs-theme] .card::after {
   z-index: -1;
 }
 
-html[data-bs-theme="light"] .sh-card::after,
-html[data-bs-theme="light"] .card::after {
-  background:
-    radial-gradient(
-      120% 70% at 12% 0%,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(255, 255, 255, 0.4) 32%,
-      transparent 60%
-    ),
-    linear-gradient(152deg, rgba(255, 255, 255, 0.6) 0%, transparent 44%);
-  mix-blend-mode: normal;
-}
 
 /* A thin light line under the top edge, so the bevel has depth. */
 html[data-bs-theme] .sh-card::before,
@@ -6556,7 +6921,7 @@ html[data-bs-theme] .card-body .card {
   background: rgba(255, 255, 255, 0.045) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 1px 0 rgba(2, 18, 18, 0.12) !important;
+    0 1px 0 rgba(17, 17, 17, 0.12) !important;
   border-color: rgba(255, 255, 255, 0.19) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -6565,11 +6930,11 @@ html[data-bs-theme] .card-body .card {
 html[data-bs-theme="light"] .card .card,
 html[data-bs-theme="light"] .card .sh-card,
 html[data-bs-theme="light"] .card-body .card {
-  background: rgba(219, 248, 239, 0.62) !important;
+  background: rgba(238, 240, 255, 0.62) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 1px 0 rgba(11, 59, 61, 0.04) !important;
-  border-color: rgba(11, 59, 61, 0.09) !important;
+    0 1px 0 rgba(17, 17, 17, 0.04) !important;
+  border-color: rgba(17, 17, 17, 0.09) !important;
 }
 
 /* 1.3 Real blur is reserved for layers that float over content.
@@ -6611,22 +6976,22 @@ html[data-bs-theme="dark"] .sh-navbar,
 html[data-bs-theme="dark"] .navbar {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%),
-    rgba(5, 34, 36, 0.34) !important;
+    rgba(17, 17, 17, 0.34) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 12px 34px rgba(1, 20, 21, 0.34) !important;
+    0 12px 34px rgba(17, 17, 17, 0.34) !important;
 }
 
 html[data-bs-theme="light"] .sh-navbar,
 html[data-bs-theme="light"] .navbar {
   background:
-    linear-gradient(180deg, rgba(240, 255, 250, 0.92) 0%, rgba(219, 248, 239, 0.72) 100%),
-    rgba(219, 248, 239, 0.4) !important;
+    linear-gradient(180deg, rgba(238, 240, 255, 0.92) 0%, rgba(238, 240, 255, 0.72) 100%),
+    rgba(238, 240, 255, 0.4) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.9) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 12px 34px rgba(11, 59, 61, 0.12) !important;
+    0 12px 34px rgba(17, 17, 17, 0.12) !important;
 }
 
 /* ---------------------------------------------------------
@@ -6684,7 +7049,7 @@ html[data-bs-theme] .sh-fb-tabs .nav-link.active::after {
     filter: none;
   }
   80% {
-    filter: drop-shadow(0 0 6px rgba(24, 185, 166, 0.85)) brightness(1.18);
+    filter: drop-shadow(0 0 6px rgba(59, 70, 242, 0.85)) brightness(1.18);
   }
   88% {
     filter: none;
@@ -6698,10 +7063,10 @@ html[data-bs-theme] .bi-patch-check-fill {
 @keyframes us-breathe {
   0%,
   100% {
-    box-shadow: 0 8px 20px rgba(24, 185, 166, 0.24);
+    box-shadow: 0 8px 20px rgba(59, 70, 242, 0.24);
   }
   50% {
-    box-shadow: 0 10px 26px rgba(24, 185, 166, 0.42);
+    box-shadow: 0 10px 26px rgba(59, 70, 242, 0.42);
   }
 }
 
@@ -6849,9 +7214,9 @@ html[data-bs-theme="dark"] .card:focus-within {
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     inset 0 0 0 1px rgba(255, 255, 255, 0.08),
     inset 0 -1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -30px 58px rgba(2, 26, 27, 0.18),
-    0 34px 74px rgba(1, 18, 19, 0.58),
-    0 3px 8px rgba(2, 18, 18, 0.3) !important;
+    inset 0 -30px 58px rgba(17, 17, 17, 0.18),
+    0 34px 74px rgba(17, 17, 17, 0.58),
+    0 3px 8px rgba(17, 17, 17, 0.3) !important;
 }
 
 html[data-bs-theme="light"] .sh-card:hover,
@@ -6863,10 +7228,10 @@ html[data-bs-theme="light"] .card:focus-within {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
     inset 0 0 0 1px rgba(255, 255, 255, 0.6),
-    inset 0 -1px 0 rgba(11, 59, 61, 0.08),
-    inset 0 -34px 64px rgba(24, 185, 166, 0.12),
-    0 30px 64px rgba(11, 59, 61, 0.2),
-    0 3px 8px rgba(11, 59, 61, 0.08) !important;
+    inset 0 -1px 0 rgba(17, 17, 17, 0.08),
+    inset 0 -34px 64px rgba(59, 70, 242, 0.12),
+    0 30px 64px rgba(17, 17, 17, 0.2),
+    0 3px 8px rgba(17, 17, 17, 0.08) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6876,5 +7241,900 @@ html[data-bs-theme="light"] .card:focus-within {
   html[data-bs-theme] .card:focus-within {
     transform: none;
   }
+}
+
+/* =========================================================
+   9. NOVA GLASS PASS (preview)
+   ---------------------------------------------------------
+   The reference material, in four parts:
+     a. a bloom field on the canvas, bright enough that a pane
+        has something to show through;
+     b. a genuinely translucent pane with heavy backdrop blur;
+     c. a 1px rim that reads as a lit edge, brightest on top;
+     d. a bloom behind each panel, so the pane glows into the
+        page instead of sitting on it.
+   Everything below is scoped to html[data-bs-theme] and uses
+   !important only where it has to outrank the older surface
+   rules above.
+   ========================================================= */
+
+html[data-bs-theme="dark"] {
+  --nova-pane: rgba(27, 36, 82, 0.58);
+  --nova-pane-top: rgba(255, 255, 255, 0.12);
+  --nova-pane-bot: rgba(255, 255, 255, 0.01);
+  --nova-rim: rgba(148, 160, 255, 0.3);
+  --nova-rim-lit: rgba(226, 230, 255, 0.62);
+  --nova-hair: rgba(255, 255, 255, 0.1);
+  --nova-glow: rgba(59, 70, 242, 0.5);
+  --nova-glow-soft: rgba(59, 70, 242, 0.3);
+  --nova-cast: rgba(0, 0, 0, 0.82);
+  --nova-blur: 26px;
+  --nova-ink: #f7f8fc;
+  --nova-ink-dim: rgba(247, 248, 252, 0.66);
+  --nova-canvas: #111111;
+
+  --bg:
+    radial-gradient(30% 16% at 88% -4%, rgba(59, 70, 242, 0.5) 0%, rgba(59, 70, 242, 0) 66%),
+    radial-gradient(26% 14% at 6% 6%, rgba(38, 53, 217, 0.22) 0%, rgba(38, 53, 217, 0) 68%),
+    radial-gradient(40% 18% at 4% 44%, rgba(38, 53, 217, 0.1) 0%, rgba(38, 53, 217, 0) 70%),
+    radial-gradient(58% 22% at 52% 108%, rgba(59, 70, 242, 0.18) 0%, rgba(59, 70, 242, 0) 72%),
+    linear-gradient(180deg, #111111 0%, #111114 46%, #0d0d10 100%);
+}
+
+html[data-bs-theme="light"] {
+  --nova-pane: rgba(255, 255, 255, 0.62);
+  --nova-pane-top: rgba(255, 255, 255, 0.78);
+  --nova-pane-bot: rgba(255, 255, 255, 0.42);
+  --nova-rim: rgba(255, 255, 255, 0.98);
+  --nova-rim-lit: #ffffff;
+  --nova-hair: rgba(17, 17, 17, 0.1);
+  --nova-glow: rgba(59, 70, 242, 0.3);
+  --nova-glow-soft: rgba(59, 70, 242, 0.18);
+  --nova-cast: rgba(24, 34, 84, 0.24);
+  --nova-blur: 26px;
+  --nova-ink: #111111;
+  --nova-ink-dim: rgba(17, 17, 17, 0.64);
+  --nova-canvas: #f7f8fc;
+
+  --bg:
+    radial-gradient(42% 22% at 46% -4%, rgba(59, 70, 242, 0.22) 0%, rgba(59, 70, 242, 0) 62%),
+    radial-gradient(36% 18% at 96% 8%, rgba(120, 150, 245, 0.34) 0%, rgba(120, 150, 245, 0) 66%),
+    radial-gradient(40% 18% at 2% 44%, rgba(38, 53, 217, 0.08) 0%, rgba(38, 53, 217, 0) 68%),
+    radial-gradient(64% 24% at 52% 108%, rgba(59, 70, 242, 0.14) 0%, rgba(59, 70, 242, 0) 72%),
+    linear-gradient(180deg, #fafbff 0%, #f7f8fc 50%, #eef0f9 100%);
+}
+
+/* the light field is the dark one with its value ramp inverted */
+html[data-bs-theme="light"] {
+  --bg:
+    radial-gradient(62% 50% at 4% 26%, rgba(30, 54, 224, 0.62) 0%, rgba(62, 94, 236, 0.44) 30%, rgba(140, 168, 246, 0.15) 58%, rgba(248, 250, 255, 0) 78%),
+    radial-gradient(56% 46% at 102% 58%, rgba(24, 138, 240, 0.6) 0%, rgba(78, 160, 246, 0.42) 32%, rgba(150, 196, 248, 0.13) 60%, rgba(248, 250, 255, 0) 80%),
+    radial-gradient(70% 46% at 48% 108%, rgba(82, 72, 232, 0.58) 0%, rgba(118, 112, 242, 0.4) 34%, rgba(176, 176, 250, 0.12) 62%, rgba(248, 250, 255, 0) 82%),
+    radial-gradient(70% 40% at 50% -14%, rgba(255, 255, 255, 1) 0%, rgba(253, 254, 255, 0.6) 48%, rgba(255, 255, 255, 0) 80%),
+    linear-gradient(178deg, #fbfcff 0%, #f7f9fe 46%, #eff3fb 100%);
+}
+
+html[data-bs-theme="dark"] {
+  background-color: #000208;
+}
+
+html[data-bs-theme="light"] {
+  background-color: #f7f9fd;
+}
+
+html[data-bs-theme="light"] {
+  background-color: #f4f6fc;
+}
+
+/* Feed: bright cyan-blue top-inline-start, a second cyan pool
+   bottom-inline-end, deep navy through the middle, black corners. */
+html[data-bs-theme="dark"] {
+  --bg:
+    radial-gradient(105% 58% at 4% -10%, rgba(0, 172, 236, 0.95) 0%, rgba(0, 120, 214, 0.5) 30%, rgba(2, 26, 130, 0.2) 58%, transparent 76%),
+    radial-gradient(95% 52% at 108% 66%, rgba(0, 205, 242, 0.92) 0%, rgba(0, 110, 216, 0.45) 34%, rgba(2, 20, 110, 0.14) 62%, transparent 78%),
+    radial-gradient(130% 80% at 46% 34%, rgba(4, 12, 104, 0.85) 0%, rgba(2, 8, 66, 0.55) 42%, transparent 74%),
+    linear-gradient(180deg, #01030b 0%, #01040f 58%, #000106 100%);
+}
+
+/* Chat: a pale blue centre high up, a deep navy corner behind it,
+   a vivid blue floor. */
+html[data-bs-theme="dark"]:has(#student-subview-chat:not(.d-none)) {
+  --bg:
+    radial-gradient(78% 40% at 44% 0%, rgba(64, 128, 250, 0.8) 0%, rgba(24, 64, 205, 0.42) 38%, transparent 70%),
+    radial-gradient(88% 46% at 104% 10%, rgba(18, 4, 130, 0.9) 0%, rgba(6, 2, 70, 0.5) 46%, transparent 72%),
+    radial-gradient(120% 60% at 46% 92%, rgba(0, 148, 255, 0.85) 0%, rgba(0, 78, 218, 0.4) 40%, transparent 76%),
+    linear-gradient(180deg, #01030e 0%, #010615 58%, #00030b 100%);
+}
+
+/* Login: the vertical ramp - black, navy, vivid blue, pale floor. */
+html[data-bs-theme="dark"]:has(body.sh-auth-page) {
+  --bg:
+    radial-gradient(120% 34% at 50% 102%, rgba(206, 230, 255, 0.9) 0%, rgba(110, 175, 246, 0.55) 30%, rgba(10, 60, 165, 0.22) 56%, transparent 76%),
+    linear-gradient(
+      180deg,
+      #000000 0%,
+      #000104 26%,
+      #00051a 46%,
+      #021564 62%,
+      #1a5fd0 74%,
+      #74b0ef 84%,
+      #a8d3fb 100%
+    );
+}
+
+/* Light field: the mesh lives in n.16 at the end of this file, where
+   the three colour centres are tuned together for every screen. */
+
+/* Film grain: one static turbulence plate at very low opacity, so
+   the dark half reads as grain on a gradient and never as a dot
+   grid you can pick out. */
+html[data-bs-theme="dark"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+}
+
+/* b + c + d. The pane */
+html[data-bs-theme] .card,
+html[data-bs-theme] .sh-card,
+html[data-bs-theme] .glass {
+  background:
+    linear-gradient(180deg, var(--nova-pane-top) 0%, var(--nova-pane-bot) 38%, transparent 78%),
+    var(--nova-pane) !important;
+  border: 1px solid var(--nova-rim) !important;
+  backdrop-filter: blur(var(--nova-blur)) saturate(1.7) !important;
+  -webkit-backdrop-filter: blur(var(--nova-blur)) saturate(1.7) !important;
+  box-shadow:
+    inset 0 1px 0 var(--nova-rim-lit),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 -46px 70px -46px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(59, 70, 242, 0.14),
+    0 30px 64px -30px var(--nova-cast),
+    0 2px 10px -4px rgba(0, 0, 0, 0.6),
+    0 0 70px -26px rgba(59, 70, 242, 0.5) !important;
+}
+
+html[data-bs-theme="light"] .card,
+html[data-bs-theme="light"] .sh-card,
+html[data-bs-theme="light"] .glass {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(252, 253, 255, 0.62) 46%, rgba(244, 247, 255, 0.5) 100%),
+    rgba(255, 255, 255, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.98) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    inset 0 -40px 60px -46px rgba(59, 70, 242, 0.16),
+    0 0 0 1px rgba(24, 34, 84, 0.07),
+    0 26px 54px -26px rgba(24, 34, 84, 0.34),
+    0 2px 8px -4px rgba(24, 34, 84, 0.16),
+    0 0 70px -26px rgba(59, 70, 242, 0.45) !important;
+}
+
+/* The pane's own sheen: a lit top-left corner, nothing in the middle. */
+html[data-bs-theme] .sh-card::after,
+html[data-bs-theme] .card::after {
+  background:
+    radial-gradient(120% 60% at 8% -10%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 40%, transparent 66%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.08) 0%, transparent 34%) !important;
+  mix-blend-mode: screen;
+}
+
+html[data-bs-theme="light"] .sh-card::after,
+html[data-bs-theme="light"] .card::after {
+  background:
+    radial-gradient(120% 60% at 8% -10%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.34) 40%, transparent 66%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.5) 0%, transparent 34%) !important;
+  mix-blend-mode: normal;
+}
+
+/* The lit edge: a 1px line that is brightest at the inline-start
+   top corner and fades toward the far corner, like the reference. */
+html[data-bs-theme] .sh-card::before,
+html[data-bs-theme] .card::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--nova-rim-lit) 14%,
+    rgba(255, 255, 255, 0.22) 58%,
+    transparent 100%
+  ) !important;
+  opacity: 1 !important;
+}
+
+
+/* e. Type: display lines get bigger and tighter; body keeps its air. */
+html[data-bs-theme] .sh-post-card .fw-bold {
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--nova-ink) !important;
+}
+
+html[data-bs-theme] .sh-post-body {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--nova-ink) !important;
+}
+
+html[data-bs-theme] .sh-post-card .card-header,
+html[data-bs-theme] .sh-card > .card-header {
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--nova-ink) !important;
+}
+
+/* The auth screens carry the one real display line. */
+html[data-bs-theme] #view-login .col-md-7 > h5,
+html[data-bs-theme] #view-register .col-md-7 > h5,
+html[data-bs-theme] .sh-auth-page .col-md-7 > h5 {
+  font-size: 1.72rem !important;
+  line-height: 1.18 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  color: var(--nova-ink) !important;
+  margin-bottom: 0.6rem !important;
+}
+
+html[data-bs-theme] .sh-auth-aside h5 {
+  font-size: 1.42rem !important;
+  line-height: 1.22 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+/* f. Tag pills on cards: a rim, not a fill. */
+html[data-bs-theme] .sh-post-chip {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--nova-rim) !important;
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+  padding: 0.2rem 0.62rem !important;
+  border-radius: 999px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 22px -10px var(--nova-glow);
+}
+
+html[data-bs-theme="light"] .sh-post-chip {
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: var(--mint-700) !important;
+  border-color: rgba(38, 53, 217, 0.22) !important;
+}
+
+/* g. Filter pills: rim when idle, accent when active. */
+html[data-bs-theme] .sh-pill {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--nova-rim) !important;
+  color: var(--nova-ink-dim) !important;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html[data-bs-theme] .sh-pill.active {
+  background: var(--accent) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 26px -6px var(--nova-glow);
+}
+
+html[data-bs-theme="light"] .sh-pill {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-color: rgba(18, 28, 40, 0.1) !important;
+  color: #22301c !important;
+}
+
+/* h. Icon tiles: the composer tools become a row of lit squares. */
+html[data-bs-theme] .sh-composer-tool {
+  width: 38px;
+  height: 38px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--nova-rim) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 18px -12px rgba(0, 0, 0, 0.8);
+}
+
+html[data-bs-theme="light"] .sh-composer-tool {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(18, 28, 40, 0.1) !important;
+}
+
+/* i. The one circular action gets a ring: the send button. */
+html[data-bs-theme] .sh-composer-send-btn {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  min-height: 46px;
+  border-radius: 50% !important;
+  background: var(--accent) !important;
+  color: #0b0f0a !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 4px rgba(255, 255, 255, 0.06),
+    0 0 0 5px var(--nova-rim),
+    0 0 30px -6px var(--nova-glow) !important;
+}
+
+/* j. The stat row: counts on one line, hairline dividers between. */
+html[data-bs-theme] .sh-post-card .card-body > .d-flex.flex-wrap.justify-content-between.align-items-center.gap-2.x-small {
+  border-top: 1px solid var(--nova-hair);
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+}
+
+html[data-bs-theme] .sh-post-card .card-body > .d-flex.flex-wrap.justify-content-between.align-items-center.gap-2.x-small
+  > .d-flex.align-items-center.gap-3.flex-wrap
+  > * {
+  border-inline-start: 1px solid var(--nova-hair);
+  padding-inline-start: 0.7rem;
+}
+
+html[data-bs-theme]
+  .sh-post-card
+  .card-body
+  > .d-flex.flex-wrap.justify-content-between.align-items-center.gap-2.x-small
+  > .d-flex.align-items-center.gap-3.flex-wrap
+  > *:first-child {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+/* k. The action row: flat, hairline separated, no boxed buttons. */
+html[data-bs-theme] .sh-post-action-btn {
+  background: transparent !important;
+  border: 0 !important;
+  border-inline-start: 1px solid var(--nova-hair) !important;
+  border-radius: 10px !important;
+  color: var(--nova-ink-dim) !important;
+  font-weight: 600;
+}
+
+html[data-bs-theme] .sh-post-action-btn.liked,
+html[data-bs-theme] .sh-post-action-btn.saved {
+  color: var(--accent) !important;
+}
+
+html[data-bs-theme] .sh-post-action-btn:first-child,
+html[data-bs-theme] .row > .col-3:first-child .sh-post-action-btn {
+  border-inline-start: 0 !important;
+}
+
+/* l. Mesh show-through: the panes that cover a whole screen go
+   translucent so the mesh underneath is what you see through
+   them. A pane that hides its background is not glass. */
+html[data-bs-theme="dark"] .sh-card.sh-split-chat-card,
+html[data-bs-theme="dark"] .sh-card.sh-chat-main,
+html[data-bs-theme="dark"] .sh-card.sh-chat-thread {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 40%, transparent 80%),
+    rgba(27, 36, 82, 0.3) !important;
+  backdrop-filter: blur(30px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(1.6) !important;
+}
+
+
+/* The auth card keeps the blobs it was given and adds the mesh
+   behind them: same gradients, translucent base, blur restored. */
+html[data-bs-theme="dark"] .sh-auth-page .card.sh-card {
+  background:
+    radial-gradient(90% 70% at 10% 0%, rgba(59, 70, 242, 0.3) 0%, rgba(59, 70, 242, 0.1) 44%, rgba(59, 70, 242, 0) 82%),
+    radial-gradient(80% 64% at 92% 14%, rgba(59, 70, 242, 0.24) 0%, rgba(59, 70, 242, 0.08) 46%, rgba(59, 70, 242, 0) 84%),
+    radial-gradient(96% 78% at 70% 100%, rgba(38, 53, 217, 0.3) 0%, rgba(38, 53, 217, 0.1) 48%, rgba(38, 53, 217, 0) 86%),
+    radial-gradient(70% 60% at 0% 70%, rgba(142, 150, 250, 0.12) 0%, rgba(142, 150, 250, 0.04) 46%, rgba(142, 150, 250, 0) 82%),
+    rgba(20, 27, 66, 0.46) !important;
+  backdrop-filter: blur(30px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(1.6) !important;
+}
+
+
+/* m. Accent as text on the dark surfaces.
+   #3B46F2 is the fill; as ink it measures 3.01:1 on #111111 and
+   2.35:1 on the #1B2452 card, so dark-mode accent text uses the
+   light step (#8E96FA, 7.10:1 on #111111, 5.56:1 on the card). */
+html[data-bs-theme="dark"] .text-primary,
+html[data-bs-theme="dark"] .link-primary,
+html[data-bs-theme="dark"] a.text-primary,
+html[data-bs-theme="dark"] .sh-post-chip,
+html[data-bs-theme="dark"] .sh-post-action-btn.liked,
+html[data-bs-theme="dark"] .sh-post-action-btn.saved {
+  color: #8e96fa !important;
+}
+
+html[data-bs-theme="dark"] .sh-post-chip {
+  border-color: rgba(142, 150, 250, 0.42) !important;
+}
+
+html[data-bs-theme="dark"] a:not(.btn):not(.nav-link):not(.dropdown-item) {
+  color: #b9c0fc;
+}
+
+html[data-bs-theme="light"] .text-primary,
+html[data-bs-theme="light"] .link-primary,
+html[data-bs-theme="light"] a.text-primary,
+html[data-bs-theme="light"] .sh-post-chip,
+html[data-bs-theme="light"] .sh-post-action-btn.liked,
+html[data-bs-theme="light"] .sh-post-action-btn.saved {
+  color: #2635d9 !important;
+}
+
+/* =========================================================
+   n. Light as its own direction (NOVA GLASS light reference)
+   ---------------------------------------------------------
+   The light build is not a washed dark build. High-key silver
+   and white with a cool cast, ice-blue mesh at low intensity,
+   near-white panes that still show their edge, a real drop
+   shadow so they lift off the silver, and chrome on the two
+   display lines only.
+   ========================================================= */
+
+/* n.1 retired: the light field is the dark field inverted, defined above. */
+
+
+/* n.2 panes: near-white, not lilac. Bright rim, real lift. */
+html[data-bs-theme="light"] {
+  --nova-pane: rgba(255, 255, 255, 0.9);
+  --nova-pane-top: rgba(255, 255, 255, 0.98);
+  --nova-pane-bot: rgba(250, 252, 255, 0.72);
+  --nova-rim: rgba(255, 255, 255, 1);
+  --nova-rim-lit: #ffffff;
+  --nova-cast: rgba(30, 42, 92, 0.3);
+  --nova-glow: rgba(59, 70, 242, 0.2);
+  --nova-blur: 28px;
+}
+
+html[data-bs-theme="light"] .card,
+html[data-bs-theme="light"] .sh-card,
+html[data-bs-theme="light"] .glass,
+html[data-bs-theme="light"] .sh-auth-page .card.sh-card,
+html[data-bs-theme="light"] .sh-card.sh-split-chat-card,
+html[data-bs-theme="light"] .sh-card.sh-chat-main,
+html[data-bs-theme="light"] .sh-card.sh-chat-thread {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(253, 254, 255, 0.86) 42%, rgba(247, 250, 255, 0.8) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 1) !important;
+  backdrop-filter: blur(28px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.25) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 -30px 46px -40px rgba(59, 70, 242, 0.1),
+    0 0 0 1px rgba(24, 34, 84, 0.06),
+    0 30px 60px -28px rgba(30, 42, 92, 0.3),
+    0 8px 18px -10px rgba(30, 42, 92, 0.16),
+    0 0 60px -30px rgba(59, 70, 242, 0.28) !important;
+}
+
+/* n.3 chrome display type: the auth heading and the card titles only.
+   Mid tones stay dark enough to clear 4.5:1 on white. */
+html[data-bs-theme="light"] .sh-auth-page h4,
+html[data-bs-theme="light"] .sh-auth-page h5:not(.sh-auth-aside h5),
+html[data-bs-theme="light"] .sh-auth-form-title,
+html[data-bs-theme="light"] .sh-card .card-header .fw-bold,
+html[data-bs-theme="light"] .sh-card .card-header h6 {
+  background-image: linear-gradient(180deg, #2b3358 0%, #5c6790 36%, #333b63 52%, #4a547f 70%, #262e52 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: none;
+}
+
+/* the aside sits on navy, so its chrome is silver, never ink */
+html[data-bs-theme="light"] .sh-auth-aside h4,
+html[data-bs-theme="light"] .sh-auth-aside h5,
+html[data-bs-theme="light"] .sh-auth-aside .sh-auth-form-title {
+  background-image: linear-gradient(180deg, #ffffff 0%, #dce4f5 38%, #aeb9dc 56%, #f2f6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+
+
+/* n.3 chrome display type: the auth heading and the card titles only.
+   Mid tones stay dark enough to clear 4.5:1 on white. */
+
+/* the aside sits on navy, so its chrome is silver, never ink */
+
+/* n.4 the primary button: blue to royal, white ink, lit rim */
+html[data-bs-theme="light"] .btn-primary,
+html[data-bs-theme="light"] .btn-primary:focus {
+  background-image: linear-gradient(180deg, #4c57f6 0%, #3b46f2 46%, #2635d9 100%) !important;
+  border-color: rgba(38, 53, 217, 0.9) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 12px 24px -14px rgba(38, 53, 217, 0.85) !important;
+}
+
+html[data-bs-theme="light"] .btn-primary:hover {
+  background-image: linear-gradient(180deg, #5560f5 0%, #3b46f2 40%, #1f2cc4 100%) !important;
+}
+
+/* n.5 air: the reference breathes. Desktop only, light only. */
+@media (min-width: 1200px) {
+  html[data-bs-theme="light"] .container-xxl {
+    padding-top: 2.6rem !important;
+    padding-bottom: 2.6rem !important;
+  }
+  html[data-bs-theme="light"] .sh-card > .card-body {
+    padding: 1.5rem 1.6rem !important;
+  }
+  html[data-bs-theme="light"] #student-subview-feed > .row > [class*="col-"] {
+    padding-inline: 1.15rem !important;
+  }
+  html[data-bs-theme="light"] .sh-card {
+    margin-bottom: 1.25rem !important;
+  }
+}
+
+
+/* n.6 the composer's send is a control, not a second face: the
+   avatar disc stays a disc, the send becomes an accent tile so the
+   two ends of the input no longer read alike. */
+html[data-bs-theme] .sh-composer-send-btn {
+  border-radius: 15px !important;
+  width: 46px !important;
+  height: 46px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 10px 20px -12px rgba(38, 53, 217, 0.9) !important;
+}
+
+/* n.7 count badges are accent, never red: red stays for refused
+   and destructive states only. */
+html[data-bs-theme] .badge.rounded-pill.bg-danger,
+html[data-bs-theme] .badge.rounded-pill.text-bg-danger,
+html[data-bs-theme] #chat-tab-unread-badge,
+html[data-bs-theme] #chat-bottom-badge,
+html[data-bs-theme] .sh-bottom-nav-badge,
+html[data-bs-theme] .sh-badge-dot {
+  background-color: #2635d9 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-bs-theme="light"] .sh-bottom-nav-badge,
+html[data-bs-theme="light"] #chat-tab-unread-badge,
+html[data-bs-theme="light"] #chat-bottom-badge {
+  box-shadow: 0 4px 10px -4px rgba(38, 53, 217, 0.7) !important;
+}
+
+/* n.8 the composer footer's tool labels were overflowing their own
+   group at desktop widths (icons landed outside the box and crossed
+   the neighbouring label). Let the row wrap and stop the groups
+   from being squeezed below their content. */
+html[data-bs-theme] .sh-composer-footer {
+  flex-wrap: wrap !important;
+  row-gap: 0.45rem !important;
+}
+
+@media (min-width: 992px) {
+  html[data-bs-theme] .sh-composer-footer > div {
+    min-width: max-content;
+  }
+}
+
+/* n.9 the demo state switcher on the light field: its ink was the
+   dark theme's muted grey, which disappears on white. */
+html[data-bs-theme="light"] .sh-demo-states {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(24, 34, 84, 0.14) !important;
+  box-shadow: 0 14px 28px -20px rgba(30, 42, 92, 0.45) !important;
+}
+
+html[data-bs-theme="light"] .sh-demo-states__label {
+  color: #59628a !important;
+  border-inline-end-color: rgba(24, 34, 84, 0.16) !important;
+}
+
+html[data-bs-theme="light"] .sh-demo-states__btn {
+  color: #2635d9 !important;
+}
+
+html[data-bs-theme="light"] .sh-demo-states__btn.active,
+html[data-bs-theme="light"] .sh-demo-states__btn[aria-pressed="true"],
+html[data-bs-theme="light"] .sh-demo-states__btn.is-active {
+  background: #2635d9 !important;
+  color: #ffffff !important;
+}
+
+/* n.10 the auth aside on the light field: a royal navy panel rather
+   than a near-black slab, so it belongs to the blue palette. */
+html[data-bs-theme="light"] .sh-auth-aside {
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(59, 70, 242, 0.5) 0%, rgba(59, 70, 242, 0) 62%),
+    radial-gradient(100% 80% at 88% 100%, rgba(38, 53, 217, 0.55) 0%, rgba(38, 53, 217, 0) 66%),
+    linear-gradient(168deg, #1b2452 0%, #161d43 54%, #0e1330 100%) !important;
+}
+
+/* n.11 the icon-tile sizing above only holds where the label is
+   hidden. From 576px the tool buttons carry their text, so they
+   must size to it instead of clipping the label into the next one. */
+@media (min-width: 576px) {
+  html[data-bs-theme] .sh-composer-tool {
+    width: auto !important;
+    min-width: 38px !important;
+    padding-inline: 0.7rem !important;
+    gap: 0.35rem !important;
+  }
+}
+
+/* n.12 the logo mark on a dark surface in the light build.
+   The light colourway is navy-on-white, so on the navy auth aside
+   and on the dark splash it disappeared. Those two surfaces keep
+   the dark colourway (white cap, periwinkle side, blue base). */
+/* n.13 the aside's feature list spreads through the band instead of
+   stacking at the bottom and leaving a hole above it. */
+html[data-bs-theme] .sh-auth-aside > div:last-child {
+  flex: 1 1 auto;
+  justify-content: space-between;
+  gap: 0 !important;
+  padding-top: 0.35rem;
+}
+
+html[data-bs-theme] .sh-auth-aside > div:last-child > div {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html[data-bs-theme] .sh-auth-aside > div:last-child > div:last-child {
+  border-bottom: 0;
+}
+
+/* n.14 spreading the rows left a bigger hole than before. The aside
+   reads better as one centred stack with a hairline between the
+   welcome copy and the feature list. */
+html[data-bs-theme] .sh-auth-aside {
+  justify-content: center !important;
+  gap: 1.9rem !important;
+}
+
+html[data-bs-theme] .sh-auth-aside > div:last-child {
+  flex: 0 0 auto !important;
+  justify-content: flex-start !important;
+  gap: 0.75rem !important;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html[data-bs-theme] .sh-auth-aside > div:last-child > div {
+  padding-block: 0 !important;
+  border-bottom: 0 !important;
+}
+
+/* n.15 the splash is a light surface in the light build, so it keeps
+   the navy colourway: the white cap vanished on the pale backdrop.
+   The auth aside is the opposite case: it stays a dark panel, so the
+   mark on it keeps the dark colourway, white cap and periwinkle face. */
+html[data-bs-theme="light"] .us-splash__logo.us-logo .us-fT {
+  fill: url(#usLightTop) !important;
+}
+
+html[data-bs-theme="light"] .us-splash__logo.us-logo .us-fR {
+  fill: url(#usLightRight) !important;
+}
+
+html[data-bs-theme="light"] .us-splash__logo.us-logo .us-fB {
+  fill: url(#usLightBase) !important;
+}
+
+html[data-bs-theme="light"] .sh-auth-aside .us-logo .us-fT {
+  fill: url(#usDarkTop) !important;
+}
+
+html[data-bs-theme="light"] .sh-auth-aside .us-logo .us-fR {
+  fill: url(#usDarkRight) !important;
+}
+
+html[data-bs-theme="light"] .sh-auth-aside .us-logo .us-fB {
+  fill: url(#usDarkBase) !important;
+}
+
+/* n.16 the light field needs blooms you can actually see. Three
+   large colour centres per screen, blue family at different hue and
+   brightness, falling away into the silver. High-key throughout:
+   the base stays silver, the centres tint it rather than flood it. */
+html[data-bs-theme="light"] {
+  --bg:
+    radial-gradient(62% 50% at 4% 26%, rgba(34, 58, 222, 0.5) 0%, rgba(66, 98, 236, 0.34) 30%, rgba(146, 172, 246, 0.11) 58%, rgba(248, 250, 255, 0) 78%),
+    radial-gradient(56% 46% at 102% 58%, rgba(30, 142, 240, 0.48) 0%, rgba(84, 164, 246, 0.32) 32%, rgba(156, 198, 248, 0.1) 60%, rgba(248, 250, 255, 0) 80%),
+    radial-gradient(70% 46% at 48% 108%, rgba(88, 78, 230, 0.46) 0%, rgba(124, 118, 240, 0.3) 34%, rgba(182, 182, 248, 0.09) 62%, rgba(248, 250, 255, 0) 82%),
+    radial-gradient(70% 40% at 50% -14%, rgba(255, 255, 255, 1) 0%, rgba(253, 254, 255, 0.6) 48%, rgba(255, 255, 255, 0) 80%),
+    linear-gradient(178deg, #fbfcff 0%, #f7f9fe 46%, #eff3fb 100%);
+}
+
+html[data-bs-theme="light"]:has(#student-subview-chat:not(.d-none)) {
+  --bg:
+    radial-gradient(60% 48% at 2% 20%, rgba(30, 54, 224, 0.62) 0%, rgba(66, 98, 236, 0.44) 32%, rgba(142, 170, 246, 0.14) 60%, rgba(248, 250, 255, 0) 80%),
+    radial-gradient(58% 48% at 103% 54%, rgba(24, 138, 240, 0.6) 0%, rgba(82, 162, 246, 0.42) 34%, rgba(152, 198, 248, 0.13) 62%, rgba(248, 250, 255, 0) 82%),
+    radial-gradient(64% 42% at 50% -10%, rgba(255, 255, 255, 1) 0%, rgba(253, 254, 255, 0.62) 46%, rgba(255, 255, 255, 0) 78%),
+    radial-gradient(70% 44% at 50% 106%, rgba(90, 80, 232, 0.48) 0%, rgba(126, 120, 240, 0.32) 34%, rgba(248, 250, 255, 0) 80%),
+    linear-gradient(180deg, #fbfcff 0%, #f7f9fe 52%, #eff3fb 100%);
+}
+html[data-bs-theme="light"]:has(body.sh-auth-page) {
+  --bg:
+    radial-gradient(62% 52% at 6% 96%, rgba(30, 54, 224, 0.62) 0%, rgba(66, 98, 236, 0.44) 32%, rgba(142, 170, 246, 0.14) 60%, rgba(248, 250, 255, 0) 80%),
+    radial-gradient(58% 50% at 104% 8%, rgba(24, 138, 240, 0.6) 0%, rgba(82, 164, 246, 0.42) 34%, rgba(152, 198, 248, 0.13) 62%, rgba(248, 250, 255, 0) 82%),
+    radial-gradient(66% 40% at 50% 4%, rgba(255, 255, 255, 1) 0%, rgba(253, 254, 255, 0.62) 46%, rgba(255, 255, 255, 0) 80%),
+    linear-gradient(180deg, #fbfcff 0%, #f7f9fe 54%, #eff3fb 100%);
+}
+/* =========================================================
+   n.17 the chat composer: no black glyphs, and a send that
+   reads as the send in both themes.
+   ========================================================= */
+
+/* the tool row moves into the blue family, each button on its own
+   tinted wash so the set reads as designed rather than as outlines */
+html[data-bs-theme="light"] .sh-chat-tool-btn:not(.btn-danger) {
+  background: rgba(59, 70, 242, 0.09) !important;
+  border: 1px solid rgba(59, 70, 242, 0.18) !important;
+  color: #2635d9 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-bs-theme="light"] .sh-chat-tool-btn:not(.btn-danger):hover,
+html[data-bs-theme="light"] .sh-chat-tool-btn:not(.btn-danger):focus {
+  background: rgba(59, 70, 242, 0.16) !important;
+  border-color: rgba(59, 70, 242, 0.3) !important;
+}
+
+html[data-bs-theme="dark"] .sh-chat-tool-btn:not(.btn-danger) {
+  background: rgba(142, 150, 250, 0.14) !important;
+  border: 1px solid rgba(142, 150, 250, 0.26) !important;
+  color: #c7cbfb !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-bs-theme="dark"] .sh-chat-tool-btn:not(.btn-danger):hover,
+html[data-bs-theme="dark"] .sh-chat-tool-btn:not(.btn-danger):focus {
+  background: rgba(142, 150, 250, 0.22) !important;
+  border-color: rgba(142, 150, 250, 0.4) !important;
+}
+
+html[data-bs-theme] .sh-chat-tool-btn i {
+  color: inherit !important;
+}
+
+/* the send: accent fill, white glyph, in both themes */
+html[data-bs-theme] .sh-chat-send-btn {
+  background-image: linear-gradient(180deg, #5560f5 0%, #3b46f2 48%, #2635d9 100%) !important;
+  background-color: #3b46f2 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 18px -10px rgba(38, 53, 217, 0.95) !important;
+}
+
+html[data-bs-theme] .sh-chat-send-btn i {
+  color: #ffffff !important;
+  font-size: 0.95rem;
+}
+
+/* the bar sits with the panes: glass strip, no black slab */
+html[data-bs-theme="light"] .sh-chat-composer-wrap {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border-top: 1px solid rgba(24, 34, 84, 0.08) !important;
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+html[data-bs-theme="dark"] .sh-chat-composer-wrap {
+  background: rgba(27, 36, 82, 0.4) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+html[data-bs-theme] .sh-chat-composer-bar {
+  background: transparent !important;
+  border: 0 !important;
+  gap: 0.4rem !important;
+}
+
+html[data-bs-theme="light"] .sh-chat-composer-bar input {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(24, 34, 84, 0.1) !important;
+}
+
+html[data-bs-theme="dark"] .sh-chat-composer-bar input {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* n.20 light glass: the same legibility the panes have in dark, on a
+   light surface. Low-alpha tint, heavy blur, a lit rim and a real cast,
+   so the field's own gradient runs through the pane and changes across
+   it instead of the pane being one flat value. Light only. */
+html[data-bs-theme="light"] .card,
+html[data-bs-theme="light"] .sh-card,
+html[data-bs-theme="light"] .glass,
+html[data-bs-theme="light"] .sh-auth-page .card.sh-card,
+html[data-bs-theme="light"] .sh-card.sh-split-chat-card,
+html[data-bs-theme="light"] .sh-card.sh-chat-main,
+html[data-bs-theme="light"] .sh-card.sh-chat-thread {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 44%, rgba(255, 255, 255, 0.24) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(30px) saturate(1.45) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(1.45) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -40px 60px -46px rgba(59, 70, 242, 0.14),
+    0 0 0 1px rgba(24, 34, 84, 0.07),
+    0 30px 60px -28px rgba(30, 42, 92, 0.34),
+    0 8px 18px -10px rgba(30, 42, 92, 0.18),
+    0 0 60px -30px rgba(59, 70, 242, 0.3) !important;
+}
+
+/* n.21 the login field runs behind the card, light only, so the pane has
+   something to refract. Same centres as the screen, plus two under the
+   card. Nothing else on the screen changes. */
+html[data-bs-theme="light"] body.sh-auth-page {
+  background-color: #f7f9fd !important;
+  background-image:
+    radial-gradient(140% 26% at 50% -6%, rgba(247, 248, 250, 0.96) 0%, rgba(247, 248, 250, 0.6) 55%, rgba(247, 248, 250, 0) 100%),
+    radial-gradient(62% 46% at 32% 34%, rgba(110, 118, 247, 0.5) 0%, rgba(146, 152, 249, 0.22) 42%, transparent 74%),
+    radial-gradient(58% 44% at 76% 56%, rgba(112, 196, 255, 0.45) 0%, rgba(146, 208, 255, 0.18) 44%, transparent 76%),
+    radial-gradient(62% 52% at 6% 96%, rgba(30, 54, 224, 0.62) 0%, rgba(66, 98, 236, 0.44) 32%, rgba(142, 170, 246, 0.14) 60%, rgba(248, 250, 255, 0) 80%),
+    radial-gradient(58% 50% at 104% 8%, rgba(24, 138, 240, 0.6) 0%, rgba(82, 164, 246, 0.42) 34%, rgba(152, 198, 248, 0.13) 62%, rgba(248, 250, 255, 0) 82%),
+    linear-gradient(180deg, #fbfcff 0%, #f7f9fe 54%, #eff3fb 100%) !important;
+}
+
+/* n.22 the key on the forgot-password card stands alone: no plate, no
+   border, no tinted box, and no negative margin pulling it onto the
+   card's top edge. Real air above and below, the title sitting under it. */
+html[data-bs-theme] #view-forgot-password .sh-avatar.sh-avatar--icon {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 1.6rem auto 1.15rem !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+html[data-bs-theme] #view-forgot-password .sh-avatar.sh-avatar--icon .bi {
+  font-size: 2.4rem !important;
+  line-height: 1 !important;
+}
+
+html[data-bs-theme="light"] #view-forgot-password .sh-avatar.sh-avatar--icon .bi {
+  color: #2635d9 !important;
+}
+
+html[data-bs-theme="dark"] #view-forgot-password .sh-avatar.sh-avatar--icon .bi {
+  color: #8e96fa !important;
 }
 

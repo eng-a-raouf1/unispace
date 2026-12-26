@@ -32,7 +32,7 @@ window.StudentHub.MockData = function createInitialData() {
       uploadedIdPreviewUrl: "",
       profile_picture: "",
       cover_picture: "",
-      avatarColor: "#0e4f49",
+      avatarColor: "#1b2452",
       preferences: {
         notifyComments: true,
         notifyReactions: true,
@@ -66,7 +66,7 @@ window.StudentHub.MockData = function createInitialData() {
           ar: "كلية الهندسة - جامعة القاهرة • الفرقة الثالثة",
           en: "Faculty of Engineering - Cairo University • Junior Year"
         },
-        avatarColor: "#0e4f49",
+        avatarColor: "#1b2452",
         bio: {
           ar: "طالب هندسة حاسبات، مهتم بتطوير الويب والذكاء الاصطناعي وتبادل الملخصات.",
           en: "Computer Engineering student passionate about web engineering, AI, and open study notes."
@@ -85,7 +85,7 @@ window.StudentHub.MockData = function createInitialData() {
           ar: "حاسبات ومعلومات - عين شمس • الفرقة الرابعة",
           en: "FCIS - Ain Shams University • Senior"
         },
-        avatarColor: "#0e4f49",
+        avatarColor: "#1b2452",
         bio: {
           ar: "مهتمة بهياكل البيانات والخوارزميات ومساعدة طلاب الكلية في ملخصات الميدتيرم.",
           en: "Passionate about Data Structures, Algorithms, and helping classmates ace midterms."
@@ -104,7 +104,7 @@ window.StudentHub.MockData = function createInitialData() {
           ar: "جامعة عين شمس • كلية الحاسبات",
           en: "Ain Shams Univ • Faculty of CS"
         },
-        avatarColor: "#17786a"
+        avatarColor: "#232c5e"
       },
       {
         user_id: 304,
@@ -119,7 +119,7 @@ window.StudentHub.MockData = function createInitialData() {
           ar: "كلية الهندسة - جامعة القاهرة • الفرقة الثانية",
           en: "Cairo Engineering • Sophomore"
         },
-        avatarColor: "#17786a"
+        avatarColor: "#232c5e"
       },
       {
         user_id: 1,
@@ -133,7 +133,7 @@ window.StudentHub.MockData = function createInitialData() {
           ar: "الإدارة المركزية • UniSpace",
           en: "Central Administration • UniSpace"
         },
-        avatarColor: "#0b3b3d"
+        avatarColor: "#1b2452"
       }
     ],
 
@@ -290,7 +290,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 101,
             name: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
             initials: { ar: "أع", en: "AA" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
             role: "moderator"
           },
@@ -298,7 +298,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 103,
             name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
             initials: { ar: "عه", en: "OH" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
             role: "member"
           },
@@ -306,7 +306,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 105,
             name: { ar: "نور الدين مصطفى", en: "Nour El-Din Mostafa" },
             initials: { ar: "نم", en: "NM" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
             role: "member"
           }
@@ -346,7 +346,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 102,
             name: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
             initials: { ar: "مط", en: "MT" },
-            avatarColor: "#0e4f49",
+            avatarColor: "#1b2452",
             faculty: { ar: "حاسبات عين شمس", en: "Ain Shams FCIS" },
             role: "moderator"
           },
@@ -354,7 +354,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 101,
             name: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
             initials: { ar: "أع", en: "AA" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             role: "member"
           }
@@ -390,7 +390,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 101,
             name: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
             initials: { ar: "أع", en: "AA" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             role: "member"
           },
@@ -398,7 +398,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 104,
             name: { ar: "سارة محمود إبراهيم", en: "Sara Mahmoud Ibrahim" },
             initials: { ar: "سم", en: "SM" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "تجارة الإسكندرية", en: "Alexandria Commerce" },
             role: "member"
           }
@@ -426,7 +426,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 103,
             name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
             initials: { ar: "عه", en: "OH" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             role: "moderator"
           }
@@ -440,7 +440,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 102,
         author: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
         initials: { ar: "مط", en: "MT" },
-        avatarColor: "#0e4f49",
+        avatarColor: "#1b2452",
         faculty: {
           ar: "حاسبات ومعلومات - عين شمس • الفرقة الرابعة",
           en: "FCIS - Ain Shams University • Senior"
@@ -471,7 +471,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 203,
             author: { ar: "يوسف خالد الشريف", en: "Youssef Khaled El-Sherif" },
             initials: { ar: "يخ", en: "YK" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             createdAt: { ar: "منذ 15 دقيقة", en: "15m ago" },
             content: {
               ar: "تسلم إيدك يا مريم، شرح حالات الـ Double Rotation واضح جداً وفرق معايا!",
@@ -483,7 +483,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 101,
             author: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
             initials: { ar: "أع", en: "AA" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             createdAt: { ar: "منذ 8 دقائق", en: "8m ago" },
             content: {
               ar: "مجهود ممتاز، هل الشيت الخامس داخل معانا في الميدتيرم ولا لحد الرابع بس؟",
@@ -497,7 +497,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 1,
         author: { ar: "عمادة شؤون الطلاب - جامعة القاهرة", en: "Student Affairs - Cairo University" },
         initials: { ar: "إد", en: "AD" },
-        avatarColor: "#0b3b3d",
+        avatarColor: "#1b2452",
         faculty: { ar: "إعلان إداري رسمي موثق", en: "Verified Official Administration" },
         verified: true,
         isOfficial: true,
@@ -524,7 +524,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 103,
         author: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
         initials: { ar: "عه", en: "OH" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Engineering • Junior" },
         verified: true,
         post_type: "question",
@@ -549,7 +549,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 105,
             author: { ar: "نور الدين مصطفى", en: "Nour El-Din Mostafa" },
             initials: { ar: "نم", en: "NM" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             createdAt: { ar: "منذ 3 ساعات", en: "3h ago" },
             content: {
               ar: "استخدم xQueueSend بدل الـ global variables عشان تتجنب الـ race condition، هبعتلك الريبو على الشات.",
@@ -563,7 +563,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 101,
         author: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
         initials: { ar: "أع", en: "AA" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: {
           ar: "كلية الهندسة - جامعة القاهرة • الفرقة الثالثة",
           en: "Faculty of Engineering - Cairo University • Junior Year"
@@ -592,7 +592,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 104,
         author: { ar: "سارة محمود إبراهيم", en: "Sara Mahmoud Ibrahim" },
         initials: { ar: "سم", en: "SM" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: {
           ar: "كلية التجارة - جامعة الإسكندرية • الفرقة الثانية",
           en: "Faculty of Commerce - Alexandria Univ • Sophomore"
@@ -621,7 +621,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 203,
         author: { ar: "يوسف خالد الشريف", en: "Youssef Khaled El-Sherif" },
         initials: { ar: "يخ", en: "YK" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: {
           ar: "حاسبات ومعلومات - عين شمس • الفرقة الثالثة",
           en: "FCIS - Ain Shams University • Junior"
@@ -675,7 +675,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 201,
         name: { ar: "كريم أشرف سليمان", en: "Karim Ashraf Soliman" },
         initials: { ar: "كأ", en: "KA" },
-        avatarColor: "#0b3b3d",
+        avatarColor: "#1b2452",
         faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
         mutual: 6
       },
@@ -683,7 +683,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 202,
         name: { ar: "ندى محمد فؤاد", en: "Nada Mohamed Fouad" },
         initials: { ar: "نم", en: "NF" },
-        avatarColor: "#0b3b3d",
+        avatarColor: "#1b2452",
         faculty: { ar: "حاسبات حلوان • الفرقة الثالثة", en: "CS Helwan • Junior" },
         mutual: 3
       }
@@ -694,7 +694,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 102,
         name: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
         initials: { ar: "مط", en: "MT" },
-        avatarColor: "#0e4f49",
+        avatarColor: "#1b2452",
         faculty: { ar: "حاسبات عين شمس", en: "Ain Shams FCIS" },
         online: true
       },
@@ -702,7 +702,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 103,
         name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
         initials: { ar: "عه", en: "OH" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
         online: true
       },
@@ -710,7 +710,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 104,
         name: { ar: "سارة محمود إبراهيم", en: "Sara Mahmoud Ibrahim" },
         initials: { ar: "سم", en: "SM" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: { ar: "تجارة الإسكندرية", en: "Alexandria Commerce" },
         online: true
       },
@@ -718,7 +718,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 105,
         name: { ar: "نور الدين مصطفى", en: "Nour El-Din Mostafa" },
         initials: { ar: "نم", en: "NM" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
         online: false
       }
@@ -731,7 +731,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 101,
         full_name: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
         initials: { ar: "أع", en: "AA" },
-        avatarColor: "#0e4f49",
+        avatarColor: "#1b2452",
         faculty: {
           ar: "كلية الهندسة - جامعة القاهرة • الفرقة الثالثة",
           en: "Faculty of Engineering - Cairo University • Junior Year"
@@ -747,7 +747,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 102,
         full_name: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
         initials: { ar: "مط", en: "MT" },
-        avatarColor: "#0e4f49",
+        avatarColor: "#1b2452",
         faculty: {
           ar: "حاسبات ومعلومات - عين شمس • الفرقة الرابعة",
           en: "FCIS - Ain Shams University • Senior"
@@ -763,7 +763,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 103,
         full_name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
         initials: { ar: "عه", en: "OH" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Engineering • Junior" },
         bio: {
           ar: "مهندس نظم مدمجة وروبوتات، عضو فريق التخرج للأنظمة الذكية وـ FreeRTOS.",
@@ -776,7 +776,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 104,
         full_name: { ar: "سارة محمود إبراهيم", en: "Sara Mahmoud Ibrahim" },
         initials: { ar: "سم", en: "SM" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: {
           ar: "كلية التجارة - جامعة الإسكندرية • الفرقة الثانية",
           en: "Faculty of Commerce - Alexandria Univ • Sophomore"
@@ -792,7 +792,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 105,
         full_name: { ar: "نور الدين مصطفى", en: "Nour El-Din Mostafa" },
         initials: { ar: "نم", en: "NM" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Engineering • Junior" },
         bio: {
           ar: "مطور برمجيات نظم وـ Linux & C++، مهتم ببناء أدوات المصادر المفتوحة للطلاب.",
@@ -805,7 +805,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 201,
         full_name: { ar: "كريم أشرف سليمان", en: "Karim Ashraf Soliman" },
         initials: { ar: "كأ", en: "KA" },
-        avatarColor: "#0b3b3d",
+        avatarColor: "#1b2452",
         faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
         bio: {
           ar: "شغوف بتطوير تطبيقات الموبايل وهندسة الشبكات.",
@@ -818,7 +818,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 202,
         full_name: { ar: "ندى محمد فؤاد", en: "Nada Mohamed Fouad" },
         initials: { ar: "نف", en: "NF" },
-        avatarColor: "#0b3b3d",
+        avatarColor: "#1b2452",
         faculty: { ar: "حاسبات حلوان • الفرقة الثالثة", en: "CS Helwan • Junior" },
         bio: {
           ar: "مصممة UI/UX ومهتمة بتحليل البيانات وتجربة المستخدم.",
@@ -831,7 +831,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 203,
         full_name: { ar: "يوسف خالد الشريف", en: "Youssef Khaled El-Sherif" },
         initials: { ar: "يخ", en: "YK" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: {
           ar: "حاسبات ومعلومات - عين شمس • الفرقة الثالثة",
           en: "FCIS - Ain Shams University • Junior"
@@ -847,7 +847,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 204,
         full_name: { ar: "هاجر طارق نبيل", en: "Hagar Tarek Nabil" },
         initials: { ar: "هط", en: "HN" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
         bio: {
           ar: "مهتمة بتعلم الآلة ومعالجة اللغات الطبيعية العربية.",
@@ -860,7 +860,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 205,
         full_name: { ar: "زياد عماد الدسوقي", en: "Ziad Emad El-Desouky" },
         initials: { ar: "زع", en: "ZD" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: { ar: "حاسبات القاهرة • الفرقة الرابعة", en: "FCAI - Cairo Univ • Senior" },
         bio: {
           ar: "مطور Backend وـ Distributed Systems، مشارك في مسابقات البرمجة ICPC.",
@@ -873,7 +873,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 206,
         full_name: { ar: "رنا محمود عادل", en: "Rana Mahmoud Adel" },
         initials: { ar: "رم", en: "RA" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: { ar: "تجارة الإسكندرية • الفرقة الثانية", en: "Alexandria Commerce • Sophomore" },
         bio: {
           ar: "طالبة نظم معلومات الأعمال وعضو في فريق تنظيم مؤتمرات الطلاب.",
@@ -886,7 +886,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 207,
         full_name: { ar: "مصطفى سامي إبراهيم", en: "Mostafa Samy Ibrahim" },
         initials: { ar: "مس", en: "MS" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         faculty: { ar: "هندسة عين شمس • الفرقة الثالثة", en: "Ain Shams Eng • Junior" },
         bio: {
           ar: "مهتم بالتحكم الآلي والأنظمة الذكية والطاقة المتجددة.",
@@ -1017,11 +1017,11 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 102,
         author: { ar: "مريم طارق", en: "Mariam Tarek" },
         initials: { ar: "مط", en: "MT" },
-        avatarColor: "#0e4f49",
+        avatarColor: "#1b2452",
         createdAt: { ar: "منذ 20 دقيقة", en: "20m ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#0b3b3d,#17786a)",
+        bg: "linear-gradient(135deg,#1b2452,#232c5e)",
         caption: {
           ar: "خلصت ملخص الـ AVL Trees أخيراً! بالتوفيق لكل دفعة تالتة في الميدتيرم 📚✨",
           en: "Finally finished the AVL Trees summary! Good luck juniors on midterms 📚✨"
@@ -1036,7 +1036,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 101,
             name: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
             initials: { ar: "أع", en: "AA" },
-            avatarColor: "#0e4f49",
+            avatarColor: "#1b2452",
             faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
             viewedAt: { ar: "منذ 15 دقيقة", en: "15m ago" },
             reaction: "👍"
@@ -1045,7 +1045,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 103,
             name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
             initials: { ar: "عه", en: "OH" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
             viewedAt: { ar: "منذ 12 دقيقة", en: "12m ago" },
             reaction: "🔥"
@@ -1054,7 +1054,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 104,
             name: { ar: "سارة محمود إبراهيم", en: "Sara Mahmoud Ibrahim" },
             initials: { ar: "سم", en: "SM" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "تجارة الإسكندرية", en: "Alexandria Commerce" },
             viewedAt: { ar: "منذ 8 دقائق", en: "8m ago" },
             reaction: "❤️"
@@ -1063,7 +1063,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 203,
             name: { ar: "يوسف خالد الشريف", en: "Youssef Khaled El-Sherif" },
             initials: { ar: "يخ", en: "YK" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "حاسبات عين شمس", en: "Ain Shams FCIS" },
             viewedAt: { ar: "منذ 4 دقائق", en: "4m ago" },
             reaction: "❤️"
@@ -1099,11 +1099,11 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 102,
         author: { ar: "مريم طارق", en: "Mariam Tarek" },
         initials: { ar: "مط", en: "MT" },
-        avatarColor: "#0e4f49",
+        avatarColor: "#1b2452",
         createdAt: { ar: "منذ 12 دقيقة", en: "12m ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#0e4f49,#d8a02a)",
+        bg: "linear-gradient(135deg,#1b2452,#d8a02a)",
         caption: {
           ar: "الحالة الثانية: مراجعة سريعة لخوارزميات الـ Graph Traversal قبل الكويز غداً 🧠💡",
           en: "Story 2: Quick review on Graph Traversal algorithms before tomorrow's quiz 🧠💡"
@@ -1118,7 +1118,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 105,
             name: { ar: "نور الدين مصطفى", en: "Nour El-Din Mostafa" },
             initials: { ar: "نم", en: "NM" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             viewedAt: { ar: "منذ 6 دقائق", en: "6m ago" },
             reaction: "💡"
@@ -1127,7 +1127,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 204,
             name: { ar: "هاجر طارق نبيل", en: "Hagar Tarek Nabil" },
             initials: { ar: "هط", en: "HN" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             viewedAt: { ar: "منذ 3 دقائق", en: "3m ago" },
             reaction: "❤️"
@@ -1151,7 +1151,7 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 103,
         author: { ar: "عمر هشام", en: "Omar Hesham" },
         initials: { ar: "عه", en: "OH" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         createdAt: { ar: "منذ ساعة", en: "1h ago" },
         mediaUrl: "",
         mediaType: "text",
@@ -1173,11 +1173,11 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 104,
         author: { ar: "سارة محمود", en: "Sara Mahmoud" },
         initials: { ar: "سم", en: "SM" },
-        avatarColor: "#17786a",
+        avatarColor: "#232c5e",
         createdAt: { ar: "منذ 3 ساعات", en: "3h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#0e4f49,#d8a02a)",
+        bg: "linear-gradient(135deg,#1b2452,#d8a02a)",
         caption: {
           ar: "قهوة الصباح في المكتبة المركزية قبل محاضرة الساعة 10 ☕📖",
           en: "Morning coffee at the Central Library before the 10 AM lecture ☕📖"
@@ -1195,11 +1195,11 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 101,
         author: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
         initials: { ar: "أع", en: "AA" },
-        avatarColor: "#0e4f49",
+        avatarColor: "#1b2452",
         createdAt: { ar: "منذ 4 ساعات", en: "4h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#0e4f49,#d8a02a)",
+        bg: "linear-gradient(135deg,#1b2452,#d8a02a)",
         caption: {
           ar: "تجهيز برزنتيشن مشروع التخرج قبل مناقشة السيمنار غداً 🎓💻",
           en: "Polishing our graduation project slides before tomorrow's seminar 🎓💻"
@@ -1214,7 +1214,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 102,
             name: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
             initials: { ar: "مط", en: "MT" },
-            avatarColor: "#0e4f49",
+            avatarColor: "#1b2452",
             faculty: { ar: "حاسبات عين شمس • الفرقة الرابعة", en: "Ain Shams FCIS • Senior" },
             viewedAt: { ar: "منذ ساعتين", en: "2h ago" },
             reaction: "❤️"
@@ -1223,7 +1223,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 103,
             name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
             initials: { ar: "عه", en: "OH" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة • الفرقة الثالثة", en: "Cairo Eng • Junior" },
             viewedAt: { ar: "منذ ساعة", en: "1h ago" },
             reaction: "🔥"
@@ -1232,7 +1232,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 104,
             name: { ar: "سارة محمود إبراهيم", en: "Sara Mahmoud Ibrahim" },
             initials: { ar: "سم", en: "SM" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "تجارة الإسكندرية", en: "Alexandria Commerce" },
             viewedAt: { ar: "منذ 45 دقيقة", en: "45m ago" },
             reaction: "👍"
@@ -1241,7 +1241,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 203,
             name: { ar: "يوسف خالد الشريف", en: "Youssef Khaled El-Sherif" },
             initials: { ar: "يخ", en: "YK" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "حاسبات عين شمس", en: "Ain Shams FCIS" },
             viewedAt: { ar: "منذ 30 دقيقة", en: "30m ago" },
             reaction: "❤️"
@@ -1250,7 +1250,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 105,
             name: { ar: "نور الدين مصطفى", en: "Nour El-Din Mostafa" },
             initials: { ar: "نم", en: "NM" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             viewedAt: { ar: "منذ 18 دقيقة", en: "18m ago" },
             reaction: null
@@ -1277,11 +1277,11 @@ window.StudentHub.MockData = function createInitialData() {
         user_id: 101,
         author: { ar: "أحمد علاء الدين", en: "Ahmed Alaa El-Din" },
         initials: { ar: "أع", en: "AA" },
-        avatarColor: "#0e4f49",
+        avatarColor: "#1b2452",
         createdAt: { ar: "منذ ساعتين", en: "2h ago" },
         mediaUrl: "",
         mediaType: "text",
-        bg: "linear-gradient(135deg,#0e4f49,#c68f1c)",
+        bg: "linear-gradient(135deg,#1b2452,#c68f1c)",
         caption: {
           ar: "تحديث فريق التخرج: انتهينا من تجربة واجهة UniSpace الجديدة 🚀✨",
           en: "Grad project update: just wrapped up testing the new UniSpace UI 🚀✨"
@@ -1296,7 +1296,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 102,
             name: { ar: "مريم طارق حسن", en: "Mariam Tarek Hassan" },
             initials: { ar: "مط", en: "MT" },
-            avatarColor: "#0e4f49",
+            avatarColor: "#1b2452",
             faculty: { ar: "حاسبات عين شمس", en: "Ain Shams FCIS" },
             viewedAt: { ar: "منذ ساعة", en: "1h ago" },
             reaction: "🔥"
@@ -1305,7 +1305,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 103,
             name: { ar: "عمر هشام عبد الله", en: "Omar Hesham Abdallah" },
             initials: { ar: "عه", en: "OH" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             viewedAt: { ar: "منذ 50 دقيقة", en: "50m ago" },
             reaction: "👏"
@@ -1314,7 +1314,7 @@ window.StudentHub.MockData = function createInitialData() {
             user_id: 204,
             name: { ar: "هاجر طارق نبيل", en: "Hagar Tarek Nabil" },
             initials: { ar: "هط", en: "HN" },
-            avatarColor: "#17786a",
+            avatarColor: "#232c5e",
             faculty: { ar: "هندسة القاهرة", en: "Cairo Eng" },
             viewedAt: { ar: "منذ 25 دقيقة", en: "25m ago" },
             reaction: "🔥"
@@ -1873,6 +1873,7 @@ window.StudentHub.I18n = {
     endCallBtn: "إنهاء",
     typingStatusLabel: "يكتب الآن...",
     sendThumbsUpTitle: "إرسال إعجاب سريع",
+    sendMessageTitle: "إرسال الرسالة",
     emojiPickerTitle: "إدراج إيموجي",
     cancelRecTitle: "إلغاء التسجيل",
     sendRecTitle: "إرسال الفويس",
@@ -2463,6 +2464,7 @@ window.StudentHub.I18n = {
     endCallBtn: "End Call",
     typingStatusLabel: "Typing...",
     sendThumbsUpTitle: "Send quick thumbs up",
+    sendMessageTitle: "Send message",
     emojiPickerTitle: "Insert emoji",
     cancelRecTitle: "Cancel recording",
     sendRecTitle: "Send voice note",
@@ -3320,7 +3322,7 @@ window.StudentHub.UI = (() => {
     return "";
   }
 
-  function sanitizeColor(val, fallback = "#18b9a6") {
+  function sanitizeColor(val, fallback = "#3b46f2") {
     const raw = String(val || "").trim();
     if (/^#[0-9a-f]{3,8}$/i.test(raw)) return raw;
     if (/^linear-gradient\([a-z0-9#%,.\s-]+\)$/i.test(raw)) return raw;
@@ -3439,21 +3441,21 @@ window.StudentHub.Brand = (function () {
       dim +
       ">" +
       "<defs>" +
-      '<linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4fbf5"/></linearGradient>' +
-      '<linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cff2ea"/><stop offset="1" stop-color="#8fdccb"/></linearGradient>' +
-      '<linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e3d6"/><stop offset="1" stop-color="#3e9e8e"/></linearGradient>' +
-      '<linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17786a"/><stop offset="1" stop-color="#0b3b3d"/></linearGradient>' +
-      '<linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3b3d"/><stop offset="1" stop-color="#072a2b"/></linearGradient>' +
-      '<linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3436"/><stop offset="1" stop-color="#08302f"/></linearGradient>' +
+      '<linearGradient id="usDarkTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0ff"/></linearGradient>' +
+      '<linearGradient id="usDarkRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7cbfb"/><stop offset="1" stop-color="#7a83f8"/></linearGradient>' +
+      '<linearGradient id="usDarkBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a83f8"/><stop offset="1" stop-color="#2635d9"/></linearGradient>' +
+      '<linearGradient id="usLightTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232c5e"/><stop offset="1" stop-color="#1b2452"/></linearGradient>' +
+      '<linearGradient id="usLightRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2452"/><stop offset="1" stop-color="#16161a"/></linearGradient>' +
+      '<linearGradient id="usLightBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16161a"/><stop offset="1" stop-color="#16161a"/></linearGradient>' +
       "</defs>" +
       '<path class="us-fB" d="M24 52 V68 C24 75 36 80 48 80 C60 80 72 75 72 68 V52 L48 64 Z" fill="url(#usDarkBase)"/>' +
       '<polygon class="us-fT" points="48,16 90,37 48,58 6,37" fill="url(#usDarkTop)"/>' +
       '<polygon class="us-fR" points="48,16 90,37 48,37" fill="url(#usDarkRight)"/>' +
-      '<circle cx="48" cy="37" r="4" fill="#18b9a6"/>' +
-      '<path d="M48 37 L80 40" fill="none" stroke="#18b9a6" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="48" cy="37" r="4" fill="#3b46f2"/>' +
+      '<path d="M48 37 L80 40" fill="none" stroke="#3b46f2" stroke-width="3" stroke-linecap="round"/>' +
       '<g class="us-tassel">' +
-      '<path d="M80 40 L80 66" fill="none" stroke="#18b9a6" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#18b9a6"/>' +
+      '<path d="M80 40 L80 66" fill="none" stroke="#3b46f2" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M76.5 64 H83.5 L86 80 H74 Z" fill="#3b46f2"/>' +
       "</g>" +
       "</svg>"
     );
@@ -3566,18 +3568,18 @@ window.StudentHub.Brand = (function () {
 
   /* ---------- dust particles ---------- */
   var P = [
-    [-58, -46, 5, "#18b9a6"],
+    [-58, -46, 5, "#3b46f2"],
     [-34, -72, 4, "#ffffff"],
-    [-12, -58, 3, "#18b9a6"],
+    [-12, -58, 3, "#3b46f2"],
     [46, -64, 5, "#ffffff"],
-    [70, -38, 4, "#18b9a6"],
+    [70, -38, 4, "#3b46f2"],
     [-64, 20, 4, "#ffffff"],
-    [62, 26, 5, "#18b9a6"],
+    [62, 26, 5, "#3b46f2"],
     [-20, -92, 3, "#ffffff"],
-    [26, -88, 4, "#18b9a6"],
-    [-46, 52, 3, "#18b9a6"],
+    [26, -88, 4, "#3b46f2"],
+    [-46, 52, 3, "#3b46f2"],
     [44, 58, 4, "#ffffff"],
-    [8, -104, 3, "#18b9a6"]
+    [8, -104, 3, "#3b46f2"]
   ];
 
   var D = [];
@@ -3700,7 +3702,10 @@ window.StudentHub.Brand = (function () {
   // Short enough that the greeting never reads as loading: the app is
   // already mounted behind it, so this is the only wait it adds.
   var SMALL = window.matchMedia && window.matchMedia("(max-width: 767.98px)").matches;
-  var TOTAL = SMALL ? 620 : 1050;
+  var TL_END = Math.max(RS + RD, TG + TGD, FS, 1500);
+  var K = SMALL ? 0.62 : 1;
+  var TOTAL = TL_END * K + 40;
+  var CEIL = 3000;
   var FADE = 220;
   var start = performance.now();
   var raf = 0;
@@ -3710,13 +3715,13 @@ window.StudentHub.Brand = (function () {
     if (finished) return;
     finished = true;
     if (raf) cancelAnimationFrame(raf);
-    setT(TOTAL);
+    setT(TL_END);
     fadeOut(FADE);
   }
 
   function loop(now) {
     var t = now - start;
-    setT(t);
+    setT(t / K);
     if (t >= TOTAL) {
       finish();
       return;
@@ -3725,6 +3730,7 @@ window.StudentHub.Brand = (function () {
   }
 
   raf = requestAnimationFrame(loop);
+  window.setTimeout(finish, CEIL);
 
   /* ---------- skip ---------- */
   function skip() {
@@ -4677,7 +4683,7 @@ window.StudentHub.Services.Profile = (() => {
       user_id: uid,
       name: { ar: `طالب #${uid}`, en: `Student #${uid}` },
       initials: { ar: "ط", en: "S" },
-      avatarColor: "#0e4f49",
+      avatarColor: "#1b2452",
       faculty: { ar: "", en: "" }
     };
   }
@@ -5916,7 +5922,7 @@ window.StudentHub.Modules.Stories = (() => {
 
     const addAvatarStyle = mySafeAvatar
       ? `background-image:url('${escapeHtml(mySafeAvatar)}');background-size:cover;background-position:center`
-      : `background:${sanitizeColor(u.avatarColor, "#0e4f49")}`;
+      : `background:${sanitizeColor(u.avatarColor, "#1b2452")}`;
 
     const addCard = `
       <div class="sh-story-circle-item sh-story-circle-add" data-bs-toggle="modal" data-bs-target="#addStoryModal" role="button" tabindex="0" title="${escapeHtml(t("createStoryText"))}">
@@ -5950,7 +5956,7 @@ window.StudentHub.Modules.Stories = (() => {
         const color = sanitizeColor(
           isMe
             ? u.avatarColor
-            : s.avatarColor || (peer ? peer.avatarColor : dirEntry ? dirEntry.avatarColor : "#0e4f49")
+            : s.avatarColor || (peer ? peer.avatarColor : dirEntry ? dirEntry.avatarColor : "#1b2452")
         );
         const avatarUrl = getUserAvatarUrl(group.userId, u, sState);
         const displayName = isMe ? t("yourStoryShortLabel") : name.split(" ").slice(0, 2).join(" ");
@@ -5994,7 +6000,7 @@ window.StudentHub.Modules.Stories = (() => {
     const name = isMe ? loc(u.full_name) : loc(s.author) || (peer ? loc(peer.name) : "Student");
     const initials = isMe ? loc(u.initials) : loc(s.initials) || (peer ? loc(peer.initials) : "S");
     const color = sanitizeColor(
-      isMe ? u.avatarColor : s.avatarColor || (peer ? peer.avatarColor : "#0e4f49")
+      isMe ? u.avatarColor : s.avatarColor || (peer ? peer.avatarColor : "#1b2452")
     );
     const avatarUrl = isMe ? sanitizeUrl(u.profile_picture) : "";
     const captionTxt = loc(s.videoCaption) || loc(s.caption) || "";
@@ -6024,7 +6030,7 @@ window.StudentHub.Modules.Stories = (() => {
         ? `<video id="story-active-video" src="${escapeHtml(safeMediaUrl)}" class="w-100 sh-story-viewer-stage bg-black" controls autoplay muted playsinline></video>`
         : `<img src="${escapeHtml(safeMediaUrl)}" class="w-100 sh-story-viewer-stage bg-black" loading="lazy" decoding="async" alt="story" />`
       : `<div class="sh-story-viewer-stage d-flex align-items-center justify-content-center p-4 px-5 text-white fs-5 fw-bold text-center" style="background:${escapeHtml(
-          sanitizeColor(s.bg, "linear-gradient(135deg,#0b3b3d,#0e4f49,#c68f1c)")
+          sanitizeColor(s.bg, "linear-gradient(135deg,#1b2452,#1b2452,#c68f1c)")
         )}">
            ${escapeHtml(captionTxt)}
          </div>`;
@@ -6172,7 +6178,7 @@ window.StudentHub.Modules.Stories = (() => {
         ? viewersList
             .map((v) => {
               const vAvatarUrl = getUserAvatarUrl(v.user_id, u, sState);
-              const vColor = sanitizeColor(v.avatarColor, "#0e4f49");
+              const vColor = sanitizeColor(v.avatarColor, "#1b2452");
               return `
               <div class="p-2 px-3 rounded-3 border bg-body-tertiary mb-2 d-flex align-items-center justify-content-between gap-2 sh-clickable-author" data-view-peer-profile="${
                 v.user_id
@@ -6602,7 +6608,7 @@ window.StudentHub.Modules.Feed = (() => {
     const attachHtml = post.attachment
       ? `<div class="p-2 px-3 rounded-3 bg-body-tertiary border d-flex align-items-center justify-content-between gap-2 mb-3 sh-attach-card">
            <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
-             <i class="bi bi-file-earmark-pdf-fill text-danger fs-4 flex-shrink-0"></i>
+             <i class="bi bi-file-earmark-pdf-fill text-primary fs-4 flex-shrink-0"></i>
              <div class="min-w-0 flex-grow-1">
                <div class="small fw-semibold sh-break-filename">${escapeHtml(post.attachment.name)}</div>
                <div class="x-small text-body-secondary"><span class="sh-file-size">${escapeHtml(post.attachment.size)}</span></div>
@@ -7356,7 +7362,7 @@ window.StudentHub.Modules.Feed = (() => {
         ? `<img src="${escapeHtml(safeUrl)}" class="rounded-2" style="max-height:110px;max-width:160px;object-fit:cover" loading="lazy" alt="preview" />`
         : att.type === "video" && safeUrl
           ? `<video src="${escapeHtml(safeUrl)}" class="rounded-2 bg-dark" style="max-height:110px;max-width:180px" muted controls></video>`
-          : `<i class="bi bi-file-earmark-pdf-fill text-danger fs-3 flex-shrink-0"></i>`;
+          : `<i class="bi bi-file-earmark-pdf-fill text-primary fs-3 flex-shrink-0"></i>`;
 
     box.innerHTML = `
       <div class="d-flex align-items-center justify-content-between gap-2 sh-attach-card">
@@ -7565,7 +7571,7 @@ window.StudentHub.Modules.Groups = (() => {
             ? `
           <div class="card sh-card">
             <div class="card-header bg-transparent d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
-              <h6 class="mb-0 fw-bold"><i class="bi bi-file-earmark-pdf-fill text-danger me-2"></i>${escapeHtml(
+              <h6 class="mb-0 fw-bold"><i class="bi bi-file-earmark-pdf-fill text-primary me-2"></i>${escapeHtml(
                 t("groupFilesTab")
               )}</h6>
               <form id="group-pdf-upload-form" class="d-flex flex-wrap align-items-center gap-2 w-100 w-md-auto" novalidate>
@@ -7584,7 +7590,7 @@ window.StudentHub.Modules.Groups = (() => {
                           (pdf) => `
                         <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 py-3 sh-attach-card">
                           <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
-                            <span class="sh-avatar sh-avatar--icon sh-avatar-md bg-danger-subtle text-danger rounded-3 flex-shrink-0">
+                            <span class="sh-avatar sh-avatar--icon sh-avatar-md bg-primary-subtle text-primary rounded-3 flex-shrink-0">
                               <i class="bi bi-file-earmark-pdf-fill fs-4"></i>
                             </span>
                             <div class="min-w-0 flex-grow-1">
@@ -7885,7 +7891,7 @@ window.StudentHub.Modules.Courses = (() => {
                     (r) => `
                   <div class="p-3 rounded-3 border bg-body-tertiary d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <div class="d-flex align-items-center gap-2 min-w-0">
-                      <i class="bi bi-file-earmark-pdf-fill text-danger fs-5 flex-shrink-0"></i>
+                      <i class="bi bi-file-earmark-pdf-fill text-primary fs-5 flex-shrink-0"></i>
                       <div class="min-w-0">
                         <div class="small fw-bold sh-break-filename">${escapeHtml(r.title)}</div>
                         <div class="x-small text-body-secondary">${escapeHtml(r.size)}</div>
@@ -8455,7 +8461,7 @@ window.StudentHub.Modules.Profile = (() => {
         (friend && friend.avatarColor) ||
         (req && req.avatarColor) ||
         (postMatch && postMatch.avatarColor) ||
-        "#0e4f49",
+        "#1b2452",
       faculty: base.faculty ||
         (friend && friend.faculty) ||
         (req && req.faculty) ||
@@ -8634,7 +8640,7 @@ window.StudentHub.Modules.Profile = (() => {
 
   function renderAvatarHtml(person, sizeCls = "sh-avatar-md") {
     const url = sanitizeUrl(person?.profile_picture);
-    const color = sanitizeColor(person?.avatarColor, "#0e4f49");
+    const color = sanitizeColor(person?.avatarColor, "#1b2452");
     const initials = loc(person?.initials) || "S";
     return `<span class="sh-avatar ${sizeCls} text-white fw-bold flex-shrink-0" style="${
       url
@@ -8729,7 +8735,7 @@ window.StudentHub.Modules.Profile = (() => {
     const { renderPostCard } = window.StudentHub.Modules.Feed;
     const safeCover = sanitizeUrl(peer.cover_picture);
     const safeAvatar = sanitizeUrl(peer.profile_picture);
-    const color = sanitizeColor(peer.avatarColor, "#0e4f49");
+    const color = sanitizeColor(peer.avatarColor, "#1b2452");
 
     container.innerHTML = `
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
@@ -8963,7 +8969,7 @@ window.StudentHub.Modules.Profile = (() => {
                 tab === "requests" ? "active" : ""
               } fw-semibold" data-profile-subtab="requests">
                 <i class="bi bi-person-check-fill me-1"></i>${escapeHtml(t("profileTabRequests"))}
-                <span class="badge rounded-pill text-bg-danger ms-1">${reqs.length}</span>
+                <span class="badge rounded-pill text-bg-primary ms-1">${reqs.length}</span>
               </button>
             </li>
             <li class="nav-item">
@@ -9567,6 +9573,43 @@ window.StudentHub.Modules.Messenger = (() => {
   const chatService = () => window.StudentHub.Services.Chat;
   const voice = () => window.StudentHub.Modules.VoiceRecorder;
 
+  /* The submit circle doubles as quick-like and send: a thumbs up while the
+     box is empty, a paper plane once there is something to send, so the
+     button says which one it is instead of leaving it to be guessed. */
+  document.addEventListener("input", (e) => {
+    const el = e.target;
+    if (!el) return;
+    const isSplit = el.id === "split-chat-text-input";
+    const isMini = el.hasAttribute && el.hasAttribute("data-mini-input");
+    if (!isSplit && !isMini) return;
+    const icon = isSplit
+      ? document.getElementById("split-chat-submit-icon")
+      : el.closest("form") && el.closest("form").querySelector("[data-mini-submit-icon]");
+    if (!icon) return;
+    const hasText = String(el.value || "").trim().length > 0;
+    icon.className = hasText ? "bi bi-send-fill" : "bi bi-hand-thumbs-up-fill";
+    const btn = icon.closest("button");
+    if (btn) btn.title = hasText ? t("sendMessageTitle") : t("sendThumbsUpTitle");
+  });
+
+  document.addEventListener(
+    "submit",
+    (e) => {
+      const form = e.target;
+      if (!form || (form.id !== "split-chat-form" && !form.querySelector("[data-mini-submit-icon]"))) return;
+      setTimeout(() => {
+        const icon = document.getElementById("split-chat-submit-icon");
+        const input = document.getElementById("split-chat-text-input");
+        if (icon && input && !input.value.trim()) {
+          icon.className = "bi bi-hand-thumbs-up-fill";
+          const btn = icon.closest("button");
+          if (btn) btn.title = t("sendThumbsUpTitle");
+        }
+      }, 80);
+    },
+    true
+  );
+
   function renderSharedMediaHtml(peerId) {
     const msgs = store().data.conversations[peerId] || [];
     const withAtt = msgs.filter((m) => m.attachment);
@@ -9587,7 +9630,7 @@ window.StudentHub.Modules.Messenger = (() => {
                   ? "bi-camera-video-fill text-info"
                   : att.type === "image"
                     ? "bi-image-fill text-success"
-                    : "bi-file-earmark-text-fill text-danger";
+                    : "bi-file-earmark-text-fill text-primary";
             return `
             <div class="d-flex align-items-center gap-2 p-2 rounded-3 bg-body-tertiary border sh-attach-card">
               <i class="bi ${icon} flex-shrink-0"></i>
@@ -9605,11 +9648,6 @@ window.StudentHub.Modules.Messenger = (() => {
     const s = store();
     const isTyping = s.typingPeerIds.has(peerId);
 
-    let lastReadMyIdx = -1;
-    messages.forEach((m, i) => {
-      if (m.sender === "me" && m.is_read) lastReadMyIdx = i;
-    });
-
     const html = messages
       .map((m, idx) => {
         const isMe = m.sender === "me";
@@ -9626,6 +9664,13 @@ window.StudentHub.Modules.Messenger = (() => {
               .join("");
             bodyHtml += `
               <div class="sh-voice-player ${isPlayingVoice ? "playing" : ""}" data-voice-wrap="${voiceKey}">
+                ${
+                  !isMe && peerObj
+                    ? `<span class="sh-voice-avatar sh-avatar text-white fw-bold" style="background:${sanitizeColor(
+                        peerObj.avatarColor
+                      )}">${escapeHtml(loc(peerObj.initials))}<span class="sh-voice-mic"><i class="bi bi-mic-fill"></i></span></span>`
+                    : ""
+                }
                 <button type="button" class="sh-voice-play-btn" data-toggle-voice="${voiceKey}" aria-label="${escapeHtml(
                   t("voiceNoteLabel")
                 )}">
@@ -9706,19 +9751,15 @@ window.StudentHub.Modules.Messenger = (() => {
             : "";
 
         const readReceiptHtml = isMe
-          ? idx === lastReadMyIdx && peerObj
-            ? `<span class="sh-avatar sh-avatar-xs text-white fw-bold ms-1" style="width:15px;height:15px;font-size:0.5rem;background:${sanitizeColor(
-                peerObj.avatarColor
-              )}" title="${escapeHtml(t("readReceiptRead"))}">${escapeHtml(loc(peerObj.initials))}</span>`
-            : `<i class="bi ${m.is_read ? "bi-check2-all text-info" : "bi-check2"} fs-6" title="${escapeHtml(
-                m.is_read ? t("readReceiptRead") : t("readReceiptSent")
-              )}"></i>`
+          ? `<i class="bi ${m.is_read ? "bi-check2-all sh-tick-read" : "bi-check2 sh-tick-sent"}" title="${escapeHtml(
+              m.is_read ? t("readReceiptRead") : t("readReceiptSent")
+            )}"></i>`
           : "";
 
         return `
           <div class="sh-chat-msg-row ${isMe ? "me" : "peer"}">
             ${peerTinyAvatar}
-            <div class="sh-chat-msg ${isMe ? "me" : "peer"} ${m.reaction ? "mb-2" : ""}">
+            <div class="sh-chat-msg ${isMe ? "me" : "peer"} ${m.attachment && m.attachment.type === "voice" ? "sh-voice-msg" : ""} ${m.reaction ? "mb-2" : ""}">
               ${bodyHtml}
               <div class="x-small opacity-75 mt-1 d-flex align-items-center justify-content-end gap-1">
                 <span>${escapeHtml(loc(m.time))}</span>
@@ -10133,7 +10174,7 @@ window.StudentHub.Modules.Messenger = (() => {
                 </button>`
               : ""
           }
-          <span class="position-relative sh-clickable-author flex-shrink-0" data-view-peer-profile="${activePeer.user_id}">
+          <span class="position-relative sh-clickable-author flex-shrink-0" data-chat-info-open="1">
             <span class="sh-avatar sh-avatar-md text-white fw-bold" style="background:${sanitizeColor(
               activePeer.avatarColor
             )}">
@@ -10145,7 +10186,7 @@ window.StudentHub.Modules.Messenger = (() => {
           </span>
           <div class="min-w-0">
             <div class="fw-bold d-flex align-items-center gap-1 text-truncate">
-              <span class="sh-clickable-author text-truncate" data-view-peer-profile="${activePeer.user_id}">${escapeHtml(
+              <span class="sh-clickable-author text-truncate" data-chat-info-open="1">${escapeHtml(
                 loc(activePeer.name)
               )}</span>
               ${isMuted ? `<span class="badge text-bg-secondary x-small">${escapeHtml(t("mutedBadge"))}</span>` : ""}
@@ -13645,7 +13686,7 @@ window.StudentHub.Modules.FeedEvents = (() => {
             user_id: peerId,
             name: story.author,
             initials: story.initials || { ar: "ط", en: "S" },
-            avatarColor: story.avatarColor || "#0e4f49",
+            avatarColor: story.avatarColor || "#1b2452",
             faculty: { ar: "زميل جامعي", en: "Campus Classmate" },
             online: true
           };
@@ -13707,7 +13748,7 @@ window.StudentHub.Modules.FeedEvents = (() => {
       const videoCaption = sanitizeText(document.getElementById("story-video-caption-input")?.value, 300);
       const allowRepost = document.getElementById("story-allow-repost-check")?.checked ?? true;
       const activeSwatch = document.querySelector(".sh-story-swatch.active");
-      const bg = activeSwatch ? activeSwatch.dataset.storyBg : "linear-gradient(135deg,#0b3b3d,#17786a)";
+      const bg = activeSwatch ? activeSwatch.dataset.storyBg : "linear-gradient(135deg,#1b2452,#232c5e)";
       const file = mediaInput?.files?.[0];
 
       if (!file && !caption && !videoCaption) {
@@ -13803,6 +13844,16 @@ window.StudentHub.Modules.ChatEvents = (() => {
         s.chatFilter = "all";
         s.chatSearchQuery = "";
         Modules.Messenger.renderSplitChatView();
+        return;
+      }
+
+      // The contact in the header opens the third column (desktop), not the
+      // full profile page: the column is the profile in the context of the chat.
+      if (e.target.closest("#split-chat-container [data-chat-info-open]")) {
+        if (window.innerWidth >= 992) {
+          s.showChatInfoPanel = true;
+          Modules.Messenger.renderSplitChatView();
+        }
         return;
       }
 
@@ -15060,7 +15111,7 @@ window.StudentHub.Modules.Search = (() => {
                   : `data-search-nav-post="${f.id}"`;
               return `
               <button type="button" class="sh-search-item btn btn-link text-decoration-none text-start w-100 d-flex align-items-center gap-2 p-2 rounded-3" ${attr}>
-                <span class="sh-avatar sh-avatar--icon sh-avatar-sm bg-danger-subtle text-danger fw-bold flex-shrink-0">
+                <span class="sh-avatar sh-avatar--icon sh-avatar-sm bg-primary-subtle text-primary fw-bold flex-shrink-0">
                   <i class="bi bi-file-earmark-pdf-fill"></i>
                 </span>
                 <span class="min-w-0 flex-grow-1">

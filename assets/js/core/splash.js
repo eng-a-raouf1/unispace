@@ -100,18 +100,18 @@
 
   /* ---------- dust particles ---------- */
   var P = [
-    [-58, -46, 5, "#18b9a6"],
+    [-58, -46, 5, "#3b46f2"],
     [-34, -72, 4, "#ffffff"],
-    [-12, -58, 3, "#18b9a6"],
+    [-12, -58, 3, "#3b46f2"],
     [46, -64, 5, "#ffffff"],
-    [70, -38, 4, "#18b9a6"],
+    [70, -38, 4, "#3b46f2"],
     [-64, 20, 4, "#ffffff"],
-    [62, 26, 5, "#18b9a6"],
+    [62, 26, 5, "#3b46f2"],
     [-20, -92, 3, "#ffffff"],
-    [26, -88, 4, "#18b9a6"],
-    [-46, 52, 3, "#18b9a6"],
+    [26, -88, 4, "#3b46f2"],
+    [-46, 52, 3, "#3b46f2"],
     [44, 58, 4, "#ffffff"],
-    [8, -104, 3, "#18b9a6"]
+    [8, -104, 3, "#3b46f2"]
   ];
 
   var D = [];
@@ -234,7 +234,10 @@
   // Short enough that the greeting never reads as loading: the app is
   // already mounted behind it, so this is the only wait it adds.
   var SMALL = window.matchMedia && window.matchMedia("(max-width: 767.98px)").matches;
-  var TOTAL = SMALL ? 620 : 1050;
+  var TL_END = Math.max(RS + RD, TG + TGD, FS, 1500);
+  var K = SMALL ? 0.62 : 1;
+  var TOTAL = TL_END * K + 40;
+  var CEIL = 3000;
   var FADE = 220;
   var start = performance.now();
   var raf = 0;
@@ -244,13 +247,13 @@
     if (finished) return;
     finished = true;
     if (raf) cancelAnimationFrame(raf);
-    setT(TOTAL);
+    setT(TL_END);
     fadeOut(FADE);
   }
 
   function loop(now) {
     var t = now - start;
-    setT(t);
+    setT(t / K);
     if (t >= TOTAL) {
       finish();
       return;
@@ -259,6 +262,7 @@
   }
 
   raf = requestAnimationFrame(loop);
+  window.setTimeout(finish, CEIL);
 
   /* ---------- skip ---------- */
   function skip() {

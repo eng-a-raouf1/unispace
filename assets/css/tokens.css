@@ -4,7 +4,7 @@
    Dark is the default mode; light is opt-in via data-bs-theme="light"
    (and data-theme="light" for parity with the design brief).
    ---------------------------------------------------------
-   Accent = mint (#18b9a6). Gold is the reward: it paints the crest,
+   Accent = mint (#3b46f2). Gold is the reward: it paints the crest,
    the verified badge and the one action that finishes a screen, and
    nothing else. Red is destructive only.
    Legacy --sh-* names are kept as aliases so every existing
@@ -13,55 +13,55 @@
 
 :root {
   /* ---------- brand ---------- */
-  --teal-900: #04191a;
-  --teal-800: #072a2b;
-  --teal-700: #0b3b3d;
-  --teal-600: #0e4f49;
-  --teal-500: #17786a;
-  --mint-700: #08574e;
-  --mint-600: #0f9c8c;
-  --mint-500: #18b9a6;
-  --mint-400: #2fd0bc;
-  --mint-300: #7fe3d2;
-  --mint-200: #cffaf2;
+  --teal-900: #111111;
+  --teal-800: #16161a;
+  --teal-700: #1b2452;
+  --teal-600: #1b2452;
+  --teal-500: #232c5e;
+  --mint-700: #2635d9;
+  --mint-600: #2635d9;
+  --mint-500: #3b46f2;
+  --mint-400: #5560f5;
+  --mint-300: #8e96fa;
+  --mint-200: #dde0fe;
   /* legacy names, green values: nothing gold survives in the palette */
-  --gold-600: #0f9c8c;
-  --gold-500: #18b9a6;
-  --gold-400: #2fd0bc;
-  --gold-300: #7fe3d2;
-  --gold-200: #cffaf2;
+  --gold-600: #2635d9;
+  --gold-500: #3b46f2;
+  --gold-400: #5560f5;
+  --gold-300: #8e96fa;
+  --gold-200: #dde0fe;
   /* ---------- mint scale: the accent ---------- */
-  --page: #e4f6f0;
+  --page: #f7f8fc;
   --danger-500: #ff5d72;
-  --danger-ink: #2a0710;
-  --menu-bg: #0a2f30;
-  --overlay: #02100f;
-  --ink-on-light: #08574e;
+  --danger-ink: #0b1030;
+  --menu-bg: #141a3a;
+  --overlay: #111111;
+  --ink-on-light: #2635d9;
 
   /* ---------- semantic (dark, default) ---------- */
   /* The canvas is what the glass has to show through: a smooth one-tone
      gradient gives the blur nothing to work with, so the panels read as
      flat fills. Four light pools sit under the content instead. */
   --bg:
-    radial-gradient(58% 44% at 16% 0%, rgba(78, 220, 196, 0.09) 0%, rgba(78, 220, 196, 0) 68%),
-    radial-gradient(50% 40% at 86% 10%, rgba(50, 186, 210, 0.08) 0%, rgba(50, 186, 210, 0) 70%),
-    radial-gradient(58% 42% at 44% 54%, rgba(34, 202, 180, 0.1) 0%, rgba(34, 202, 180, 0) 74%),
-    radial-gradient(72% 48% at 52% 104%, rgba(24, 160, 148, 0.1) 0%, rgba(24, 160, 148, 0) 72%),
-    linear-gradient(180deg, #0c4644 0%, #0a3c3e 40%, #072e32 72%, #051f24 100%);
+    radial-gradient(58% 44% at 16% 0%, rgba(59, 70, 242, 0.09) 0%, rgba(59, 70, 242, 0) 68%),
+    radial-gradient(50% 40% at 86% 10%, rgba(59, 70, 242, 0.08) 0%, rgba(59, 70, 242, 0) 70%),
+    radial-gradient(58% 42% at 44% 54%, rgba(59, 70, 242, 0.1) 0%, rgba(59, 70, 242, 0) 74%),
+    radial-gradient(72% 48% at 52% 104%, rgba(38, 53, 217, 0.1) 0%, rgba(38, 53, 217, 0) 72%),
+    linear-gradient(180deg, #111111 0%, #111111 60%, #111111 100%);
   --surface: rgba(255, 255, 255, 0.06);
   --surface-strong: rgba(255, 255, 255, 0.1);
   --surface-border: rgba(255, 255, 255, 0.3);
   --surface-hairline: rgba(255, 255, 255, 0.16);
   --input-bg: rgba(255, 255, 255, 0.08);
-  --text: #f0fbf9;
-  --text-muted: #e9f7f3;
-  --text-faint: #e2f3ef;
+  --text: #f7f9f5;
+  --text-muted: #eef5ea;
+  --text-faint: #e4efe0;
   --accent: var(--mint-500);
-  --accent-ink: var(--teal-900);
-  --link: #b6f2e6;
+  --accent-ink: #ffffff;
+  --link: #b9c0fc;
   /* ---------- reward: a brighter green step, never a second hue ---------- */
   --reward: var(--mint-400);
-  --reward-ink: var(--teal-900);
+  --reward-ink: #ffffff;
   --reward-text: var(--mint-200);
   --reward-graphic: var(--mint-400);
 
@@ -74,7 +74,7 @@
   --shadow-glass:
     0 30px 70px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.5) inset,
     0 -20px 44px rgba(0, 0, 0, 0.22) inset, 0 0 0 1px rgba(255, 255, 255, 0.03);
-  --shadow-accent: 0 10px 24px rgba(24, 185, 166, 0.35);
+  --shadow-accent: 0 10px 24px rgba(59, 70, 242, 0.35);
   --shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.28);
 
   /* ---------- motion ---------- */
@@ -87,21 +87,21 @@
   --sh-primary-hover: var(--mint-600);
   --sh-primary-bright: var(--mint-400);
   --sh-primary-light-accent: var(--mint-300);
-  --sh-primary-soft: rgba(24, 185, 166, 0.14);
+  --sh-primary-soft: rgba(59, 70, 242, 0.14);
 
   --sh-accent: var(--mint-500);
   --sh-accent-hover: var(--mint-600);
   --sh-accent-bright: var(--mint-300);
-  --sh-accent-soft: rgba(24, 185, 166, 0.16);
+  --sh-accent-soft: rgba(59, 70, 242, 0.16);
 
-  --sh-gradient: linear-gradient(160deg, #0e4f49 0%, #0b3b3d 55%, #072a2b 100%);
-  --sh-crest-gradient: radial-gradient(120% 120% at 20% 0%, #17786a 0%, #0b3b3d 55%, #04191a 100%);
-  --sh-gold-gradient: linear-gradient(180deg, var(--gold-300) 0%, var(--gold-500) 45%, #0f9c8c 100%);
+  --sh-gradient: linear-gradient(160deg, #1b2452 0%, #1b2452 55%, #16161a 100%);
+  --sh-crest-gradient: radial-gradient(120% 120% at 20% 0%, #232c5e 0%, #1b2452 55%, #111111 100%);
+  --sh-gold-gradient: linear-gradient(180deg, var(--gold-300) 0%, var(--gold-500) 45%, #2635d9 100%);
 
   --sh-bg-light: var(--page);
   --sh-surface-light: rgba(255, 255, 255, 0.52);
   --sh-surface-elevated-light: rgba(255, 255, 255, 0.68);
-  --sh-border-light: rgba(11, 59, 61, 0.12);
+  --sh-border-light: rgba(17, 17, 17, 0.12);
   --sh-ink-light: var(--teal-700);
 
   --sh-bg-dark: var(--teal-900);
@@ -116,7 +116,7 @@
   /* ---------- bootstrap bridge (dark) ---------- */
   --bs-body-bg: transparent;
   --bs-body-color: var(--text);
-  --bs-emphasis-color: #f2fffb;
+  --bs-emphasis-color: #eef0ff;
   --bs-secondary-color: var(--text-muted);
   --bs-tertiary-color: var(--text-faint);
   --bs-border-color: var(--surface-border);
@@ -124,29 +124,36 @@
   --bs-secondary-bg: rgba(255, 255, 255, 0.08);
   --bs-tertiary-bg: rgba(255, 255, 255, 0.07);
   --bs-primary: var(--mint-500);
-  --bs-primary-rgb: 24, 185, 166;
+  --bs-primary-rgb: 59, 70, 242;
   --bs-link-color: var(--mint-300);
   --bs-link-hover-color: var(--mint-200);
-  --bs-link-color-rgb: 127, 227, 210;
+  --bs-link-color-rgb: 59, 70, 242;
   --bs-warning: var(--gold-300);
   --bs-warning-rgb: 246, 211, 120;
+  /* Bootstrap ships a cyan --bs-info and nothing here overrode it, so every
+     info badge (post-type tags, exam quiz badges) stayed blue. This is the
+     mint the rest of the app already uses, at the cyan's lightness, so the
+     black ink on it keeps the contrast it had. */
+  --bs-info: #5560f5;
+  --bs-info-rgb: 59, 70, 242;
+  --bs-code-color: #8e96fa;
   --bs-card-bg: transparent;
   --bs-card-border-color: var(--surface-border);
   --bs-card-color: var(--text);
-  --bs-dropdown-bg: #0c3a3b;
+  --bs-dropdown-bg: #171e44;
   --bs-dropdown-link-color: var(--text);
-  --bs-dropdown-link-hover-bg: rgba(24, 185, 166, 0.16);
+  --bs-dropdown-link-hover-bg: rgba(59, 70, 242, 0.16);
   --bs-dropdown-link-hover-color: #ffffff;
   --bs-dropdown-border-color: var(--surface-border);
-  --bs-modal-bg: #0a2f30;
-  --bs-offcanvas-bg: #0a2f30;
+  --bs-modal-bg: #141a3a;
+  --bs-offcanvas-bg: #141a3a;
   --bs-nav-link-color: var(--text-muted);
   --bs-nav-pills-link-active-bg: var(--mint-500);
-  --bs-nav-pills-link-active-color: var(--teal-900);
+  --bs-nav-pills-link-active-color: #ffffff;
   --bs-table-bg: transparent;
   --bs-table-color: var(--text);
   --bs-table-border-color: var(--surface-hairline);
-  --bs-focus-ring-color: rgba(24, 185, 166, 0.3);
+  --bs-focus-ring-color: rgba(59, 70, 242, 0.3);
 }
 
 html[data-bs-theme="light"],
@@ -154,32 +161,31 @@ html[data-theme="light"] {
   /* Light glass only reads if there is colour under it: the pools below
      give the blur something to pull through. */
   --bg:
-    radial-gradient(54% 42% at 16% 2%, #79d8c2 0%, rgba(121, 216, 194, 0) 70%),
-    radial-gradient(50% 40% at 88% 10%, #86d2ee 0%, rgba(134, 210, 238, 0) 70%),
-    radial-gradient(58% 44% at 44% 56%, #9fe3cd 0%, rgba(159, 227, 205, 0) 72%),
-    radial-gradient(56% 42% at 10% 98%, #b3e0f7 0%, rgba(179, 224, 247, 0) 72%),
-    linear-gradient(180deg, #b3ded3 0%, #c4e7de 46%, #dcf1eb 100%);
-  --surface: rgba(223, 248, 241, 0.42);
-  --surface-strong: rgba(214, 245, 236, 0.6);
-  --surface-border: rgba(11, 59, 61, 0.14);
-  --surface-hairline: rgba(11, 59, 61, 0.1);
-  --input-bg: rgba(236, 253, 248, 0.72);
-  --text: #0b3b3d;
-  --text-muted: #2f5651;
-  --text-faint: #4a6a65;
+    radial-gradient(54% 42% at 16% 2%, rgba(59, 70, 242, 0.1) 0%, rgba(59, 70, 242, 0) 70%),
+    radial-gradient(50% 40% at 88% 10%, rgba(59, 70, 242, 0.08) 0%, rgba(59, 70, 242, 0) 70%),
+    radial-gradient(58% 44% at 44% 56%, rgba(38, 53, 217, 0.05) 0%, rgba(38, 53, 217, 0) 72%),
+    linear-gradient(180deg, #f7f8fc 0%, #f7f8fc 100%);
+  --surface: rgba(248, 248, 248, 0.42);
+  --surface-strong: rgba(238, 240, 255, 0.6);
+  --surface-border: rgba(17, 17, 17, 0.14);
+  --surface-hairline: rgba(17, 17, 17, 0.1);
+  --input-bg: rgba(248, 248, 248, 0.72);
+  --text: #1b2452;
+  --text-muted: #2635d9;
+  --text-faint: #5c5c5c;
   --accent: var(--mint-500);
-  --accent-ink: var(--teal-900);
-  --link: #08574e;
-  --reward-text: #0a6558;
-  --reward-graphic: #0f9c8c;
+  --accent-ink: #ffffff;
+  --link: #2635d9;
+  --reward-text: #2635d9;
+  --reward-graphic: #2635d9;
   --shadow-glass:
-    0 26px 56px rgba(11, 59, 61, 0.18), 0 2px 8px rgba(11, 59, 61, 0.06),
+    0 26px 56px rgba(17, 17, 17, 0.18), 0 2px 8px rgba(17, 17, 17, 0.06),
     0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 -18px 40px rgba(24, 185, 166, 0.1) inset;
-  --shadow-soft: 0 12px 30px rgba(11, 59, 61, 0.1);
+    0 -18px 40px rgba(59, 70, 242, 0.1) inset;
+  --shadow-soft: 0 12px 30px rgba(17, 17, 17, 0.1);
 
-  --sh-primary-soft: rgba(24, 185, 166, 0.08);
-  --sh-accent-soft: rgba(24, 185, 166, 0.08);
+  --sh-primary-soft: rgba(59, 70, 242, 0.08);
+  --sh-accent-soft: rgba(59, 70, 242, 0.08);
   --sh-surface-light: var(--surface);
   --sh-surface-elevated-light: var(--surface-strong);
   --sh-border-light: var(--surface-hairline);
@@ -187,30 +193,33 @@ html[data-theme="light"] {
 
   --bs-body-bg: transparent;
   --bs-body-color: var(--text);
-  --bs-emphasis-color: #062b2c;
+  --bs-emphasis-color: #111111;
   --bs-secondary-color: var(--text-muted);
   --bs-tertiary-color: var(--text-faint);
   --bs-border-color: var(--surface-hairline);
-  --bs-border-color-translucent: rgba(11, 59, 61, 0.1);
-  --bs-secondary-bg: rgba(214, 243, 235, 0.72);
-  --bs-tertiary-bg: rgba(204, 239, 229, 0.66);
-  --bs-primary: var(--mint-600);
-  --bs-primary-rgb: 15, 156, 140;
+  --bs-border-color-translucent: rgba(17, 17, 17, 0.1);
+  --bs-secondary-bg: rgba(199, 203, 251, 0.72);
+  --bs-tertiary-bg: rgba(199, 203, 251, 0.66);
+  --bs-primary: var(--mint-700);
+  --bs-primary-rgb: 38, 53, 217;
+  --bs-info: #5560f5;
+  --bs-info-rgb: 59, 70, 242;
+  --bs-code-color: #2635d9;
   --bs-link-color: var(--link);
-  --bs-link-hover-color: #0b6f63;
-  --bs-link-color-rgb: 15, 140, 124;
+  --bs-link-hover-color: #2635d9;
+  --bs-link-color-rgb: 38, 53, 217;
   --bs-card-bg: transparent;
   --bs-card-border-color: var(--surface-border);
   --bs-card-color: var(--text);
-  --bs-dropdown-bg: #f2fdf9;
+  --bs-dropdown-bg: #f4f6ff;
   --bs-dropdown-link-color: var(--text);
-  --bs-dropdown-link-hover-bg: rgba(24, 185, 166, 0.08);
+  --bs-dropdown-link-hover-bg: rgba(59, 70, 242, 0.08);
   --bs-dropdown-link-hover-color: var(--teal-700);
   --bs-dropdown-border-color: var(--surface-hairline);
-  --bs-modal-bg: #eefcf7;
-  --bs-offcanvas-bg: #eefcf7;
-  --menu-bg: #f2fdf9;
-  --ink-on-light: #08574e;
+  --bs-modal-bg: #f4f6ff;
+  --bs-offcanvas-bg: #f4f6ff;
+  --menu-bg: #f4f6ff;
+  --ink-on-light: #2635d9;
   --bs-nav-link-color: var(--text-muted);
   --bs-table-color: var(--text);
   --bs-table-border-color: var(--surface-hairline);

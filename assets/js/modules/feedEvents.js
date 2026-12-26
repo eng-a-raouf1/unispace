@@ -607,7 +607,7 @@ window.StudentHub.Modules.FeedEvents = (() => {
             user_id: peerId,
             name: story.author,
             initials: story.initials || { ar: "ط", en: "S" },
-            avatarColor: story.avatarColor || "#0e4f49",
+            avatarColor: story.avatarColor || "#1b2452",
             faculty: { ar: "زميل جامعي", en: "Campus Classmate" },
             online: true
           };
@@ -669,7 +669,7 @@ window.StudentHub.Modules.FeedEvents = (() => {
       const videoCaption = sanitizeText(document.getElementById("story-video-caption-input")?.value, 300);
       const allowRepost = document.getElementById("story-allow-repost-check")?.checked ?? true;
       const activeSwatch = document.querySelector(".sh-story-swatch.active");
-      const bg = activeSwatch ? activeSwatch.dataset.storyBg : "linear-gradient(135deg,#0b3b3d,#17786a)";
+      const bg = activeSwatch ? activeSwatch.dataset.storyBg : "linear-gradient(135deg,#1b2452,#232c5e)";
       const file = mediaInput?.files?.[0];
 
       if (!file && !caption && !videoCaption) {

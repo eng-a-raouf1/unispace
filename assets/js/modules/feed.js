@@ -116,7 +116,7 @@ window.StudentHub.Modules.Feed = (() => {
     const attachHtml = post.attachment
       ? `<div class="p-2 px-3 rounded-3 bg-body-tertiary border d-flex align-items-center justify-content-between gap-2 mb-3 sh-attach-card">
            <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
-             <i class="bi bi-file-earmark-pdf-fill text-danger fs-4 flex-shrink-0"></i>
+             <i class="bi bi-file-earmark-pdf-fill text-primary fs-4 flex-shrink-0"></i>
              <div class="min-w-0 flex-grow-1">
                <div class="small fw-semibold sh-break-filename">${escapeHtml(post.attachment.name)}</div>
                <div class="x-small text-body-secondary"><span class="sh-file-size">${escapeHtml(post.attachment.size)}</span></div>
@@ -870,7 +870,7 @@ window.StudentHub.Modules.Feed = (() => {
         ? `<img src="${escapeHtml(safeUrl)}" class="rounded-2" style="max-height:110px;max-width:160px;object-fit:cover" loading="lazy" alt="preview" />`
         : att.type === "video" && safeUrl
           ? `<video src="${escapeHtml(safeUrl)}" class="rounded-2 bg-dark" style="max-height:110px;max-width:180px" muted controls></video>`
-          : `<i class="bi bi-file-earmark-pdf-fill text-danger fs-3 flex-shrink-0"></i>`;
+          : `<i class="bi bi-file-earmark-pdf-fill text-primary fs-3 flex-shrink-0"></i>`;
 
     box.innerHTML = `
       <div class="d-flex align-items-center justify-content-between gap-2 sh-attach-card">

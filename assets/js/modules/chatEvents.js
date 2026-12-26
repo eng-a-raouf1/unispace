@@ -31,6 +31,16 @@ window.StudentHub.Modules.ChatEvents = (() => {
         return;
       }
 
+      // The contact in the header opens the third column (desktop), not the
+      // full profile page: the column is the profile in the context of the chat.
+      if (e.target.closest("#split-chat-container [data-chat-info-open]")) {
+        if (window.innerWidth >= 992) {
+          s.showChatInfoPanel = true;
+          Modules.Messenger.renderSplitChatView();
+        }
+        return;
+      }
+
       if (e.target.closest("#toggle-chat-info-btn")) {
         s.showChatInfoPanel = !s.showChatInfoPanel;
         Modules.Messenger.renderSplitChatView();

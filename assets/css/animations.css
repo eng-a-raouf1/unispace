@@ -45,13 +45,13 @@
 /* Live Classmate Online Ripple */
 @keyframes shOnlineRipple {
   0% {
-    box-shadow: 0 0 0 0 rgba(46, 160, 120, 0.52);
+    box-shadow: 0 0 0 0 rgba(38, 53, 217, 0.52);
   }
   70% {
-    box-shadow: 0 0 0 6px rgba(46, 160, 120, 0);
+    box-shadow: 0 0 0 6px rgba(38, 53, 217, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(46, 160, 120, 0);
+    box-shadow: 0 0 0 0 rgba(38, 53, 217, 0);
   }
 }
 
@@ -117,13 +117,13 @@
 /* Active Study Call Avatar Ring */
 @keyframes shCallPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(24, 185, 166, 0.6);
+    box-shadow: 0 0 0 0 rgba(59, 70, 242, 0.6);
   }
   70% {
-    box-shadow: 0 0 0 18px rgba(24, 185, 166, 0);
+    box-shadow: 0 0 0 18px rgba(59, 70, 242, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(24, 185, 166, 0);
+    box-shadow: 0 0 0 0 rgba(59, 70, 242, 0);
   }
 }
 
@@ -190,9 +190,9 @@
   border-radius: 0.55rem;
   background: linear-gradient(
     90deg,
-    rgba(11, 59, 61, 0.09) 25%,
-    rgba(24, 185, 166, 0.14) 50%,
-    rgba(11, 59, 61, 0.09) 75%
+    rgba(17, 17, 17, 0.09) 25%,
+    rgba(59, 70, 242, 0.14) 50%,
+    rgba(17, 17, 17, 0.09) 75%
   );
   background-size: 200% 100%;
   animation: shSkeletonShimmer 1.3s ease-in-out infinite;
@@ -202,9 +202,9 @@ html[data-bs-theme="dark"] .sh-skeleton-line,
 html[data-bs-theme="dark"] .sh-skeleton-avatar {
   background: linear-gradient(
     90deg,
-    rgba(47, 208, 188, 0.08) 25%,
-    rgba(24, 185, 166, 0.16) 50%,
-    rgba(47, 208, 188, 0.08) 75%
+    rgba(59, 70, 242, 0.08) 25%,
+    rgba(59, 70, 242, 0.16) 50%,
+    rgba(59, 70, 242, 0.08) 75%
   );
   background-size: 200% 100%;
 }

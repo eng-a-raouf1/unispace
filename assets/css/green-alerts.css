@@ -20,9 +20,9 @@ html[data-bs-theme] .sh-notif-count,
 html[data-bs-theme] .sh-chat-count,
 html[data-bs-theme] #notif-count,
 html[data-bs-theme] #chat-count {
-  background-color: #08574e !important;
+  background-color: #2635d9 !important;
   color: #ffffff !important;
-  box-shadow: inset 0 0 0 1px rgba(207, 250, 242, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(199, 203, 251, 0.35);
 }
 
 html[data-bs-theme="light"] .sh-badge-secret,
@@ -31,7 +31,7 @@ html[data-bs-theme="light"] .sh-notif-count,
 html[data-bs-theme="light"] .sh-chat-count,
 html[data-bs-theme="light"] #notif-count,
 html[data-bs-theme="light"] #chat-count {
-  background-color: #0b6f63 !important;
+  background-color: #2635d9 !important;
   color: #ffffff !important;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
 }

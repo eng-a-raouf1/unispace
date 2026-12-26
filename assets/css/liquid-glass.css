@@ -33,15 +33,15 @@ html[data-bs-theme="dark"] {
   --glass-sheen: rgba(255, 255, 255, 0.2);
   --glass-edge: rgba(255, 255, 255, 0.46);
   --glass-edge-soft: rgba(255, 255, 255, 0.14);
-  --glass-cast: rgba(1, 20, 21, 0.5);
+  --glass-cast: rgba(17, 17, 17, 0.5);
   --glass-rim: rgba(255, 255, 255, 0.07);
 }
 
 html[data-bs-theme="light"] {
   --glass-sheen: rgba(255, 255, 255, 0.92);
   --glass-edge: rgba(255, 255, 255, 0.98);
-  --glass-edge-soft: rgba(11, 59, 61, 0.1);
-  --glass-cast: rgba(11, 59, 61, 0.16);
+  --glass-edge-soft: rgba(17, 17, 17, 0.1);
+  --glass-cast: rgba(17, 17, 17, 0.16);
   --glass-rim: rgba(255, 255, 255, 0.55);
 }
 
@@ -65,9 +65,9 @@ html[data-bs-theme] .glass {
     inset 0 1px 0 var(--glass-sheen),
     inset 0 0 0 1px var(--glass-rim),
     inset 0 -1px 0 var(--glass-edge-soft),
-    inset 0 -28px 54px rgba(2, 26, 27, 0.16),
+    inset 0 -28px 54px rgba(17, 17, 17, 0.16),
     0 26px 60px var(--glass-cast),
-    0 2px 6px rgba(2, 18, 18, 0.22) !important;
+    0 2px 6px rgba(17, 17, 17, 0.22) !important;
 }
 
 html[data-bs-theme="dark"] .card,
@@ -80,32 +80,11 @@ html[data-bs-theme="dark"] .glass {
       rgba(255, 255, 255, 0.12) 0%,
       rgba(255, 255, 255, 0.09) 34%,
       rgba(255, 255, 255, 0.055) 68%,
-      rgba(4, 30, 32, 0.07) 100%
+      rgba(17, 17, 17, 0.07) 100%
     ),
     rgba(255, 255, 255, 0.02) !important;
 }
 
-html[data-bs-theme="light"] .card,
-html[data-bs-theme="light"] .sh-card,
-html[data-bs-theme="light"] .glass {
-  box-shadow:
-    inset 0 1px 0 var(--glass-sheen),
-    inset 0 0 0 1px var(--glass-rim),
-    inset 0 -1px 0 rgba(11, 59, 61, 0.06),
-    inset 0 -34px 64px rgba(24, 185, 166, 0.09),
-    0 22px 52px var(--glass-cast),
-    0 2px 6px rgba(11, 59, 61, 0.06) !important;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E") repeat,
-    linear-gradient(
-      172deg,
-      rgba(244, 255, 251, 0.6) 0%,
-      rgba(228, 250, 243, 0.4) 38%,
-      rgba(214, 246, 237, 0.3) 70%,
-      rgba(178, 233, 219, 0.42) 100%
-    ),
-    rgba(214, 246, 237, 0.14) !important;
-}
 
 /* The specular corner: one diagonal sheen, brighter at the
    inline-start top corner, fading out before the middle. This is
@@ -141,18 +120,6 @@ html[data-bs-theme] .card::after {
   z-index: -1;
 }
 
-html[data-bs-theme="light"] .sh-card::after,
-html[data-bs-theme="light"] .card::after {
-  background:
-    radial-gradient(
-      120% 70% at 12% 0%,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(255, 255, 255, 0.4) 32%,
-      transparent 60%
-    ),
-    linear-gradient(152deg, rgba(255, 255, 255, 0.6) 0%, transparent 44%);
-  mix-blend-mode: normal;
-}
 
 /* A thin light line under the top edge, so the bevel has depth. */
 html[data-bs-theme] .sh-card::before,
@@ -191,7 +158,7 @@ html[data-bs-theme] .card-body .card {
   background: rgba(255, 255, 255, 0.045) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 1px 0 rgba(2, 18, 18, 0.12) !important;
+    0 1px 0 rgba(17, 17, 17, 0.12) !important;
   border-color: rgba(255, 255, 255, 0.19) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -200,11 +167,11 @@ html[data-bs-theme] .card-body .card {
 html[data-bs-theme="light"] .card .card,
 html[data-bs-theme="light"] .card .sh-card,
 html[data-bs-theme="light"] .card-body .card {
-  background: rgba(219, 248, 239, 0.62) !important;
+  background: rgba(238, 240, 255, 0.62) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 1px 0 rgba(11, 59, 61, 0.04) !important;
-  border-color: rgba(11, 59, 61, 0.09) !important;
+    0 1px 0 rgba(17, 17, 17, 0.04) !important;
+  border-color: rgba(17, 17, 17, 0.09) !important;
 }
 
 /* 1.3 Real blur is reserved for layers that float over content.
@@ -246,22 +213,22 @@ html[data-bs-theme="dark"] .sh-navbar,
 html[data-bs-theme="dark"] .navbar {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%),
-    rgba(5, 34, 36, 0.34) !important;
+    rgba(17, 17, 17, 0.34) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 12px 34px rgba(1, 20, 21, 0.34) !important;
+    0 12px 34px rgba(17, 17, 17, 0.34) !important;
 }
 
 html[data-bs-theme="light"] .sh-navbar,
 html[data-bs-theme="light"] .navbar {
   background:
-    linear-gradient(180deg, rgba(240, 255, 250, 0.92) 0%, rgba(219, 248, 239, 0.72) 100%),
-    rgba(219, 248, 239, 0.4) !important;
+    linear-gradient(180deg, rgba(238, 240, 255, 0.92) 0%, rgba(238, 240, 255, 0.72) 100%),
+    rgba(238, 240, 255, 0.4) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.9) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 12px 34px rgba(11, 59, 61, 0.12) !important;
+    0 12px 34px rgba(17, 17, 17, 0.12) !important;
 }
 
 /* ---------------------------------------------------------
@@ -319,7 +286,7 @@ html[data-bs-theme] .sh-fb-tabs .nav-link.active::after {
     filter: none;
   }
   80% {
-    filter: drop-shadow(0 0 6px rgba(24, 185, 166, 0.85)) brightness(1.18);
+    filter: drop-shadow(0 0 6px rgba(59, 70, 242, 0.85)) brightness(1.18);
   }
   88% {
     filter: none;
@@ -333,10 +300,10 @@ html[data-bs-theme] .bi-patch-check-fill {
 @keyframes us-breathe {
   0%,
   100% {
-    box-shadow: 0 8px 20px rgba(24, 185, 166, 0.24);
+    box-shadow: 0 8px 20px rgba(59, 70, 242, 0.24);
   }
   50% {
-    box-shadow: 0 10px 26px rgba(24, 185, 166, 0.42);
+    box-shadow: 0 10px 26px rgba(59, 70, 242, 0.42);
   }
 }
 
@@ -484,9 +451,9 @@ html[data-bs-theme="dark"] .card:focus-within {
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     inset 0 0 0 1px rgba(255, 255, 255, 0.08),
     inset 0 -1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -30px 58px rgba(2, 26, 27, 0.18),
-    0 34px 74px rgba(1, 18, 19, 0.58),
-    0 3px 8px rgba(2, 18, 18, 0.3) !important;
+    inset 0 -30px 58px rgba(17, 17, 17, 0.18),
+    0 34px 74px rgba(17, 17, 17, 0.58),
+    0 3px 8px rgba(17, 17, 17, 0.3) !important;
 }
 
 html[data-bs-theme="light"] .sh-card:hover,
@@ -498,10 +465,10 @@ html[data-bs-theme="light"] .card:focus-within {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
     inset 0 0 0 1px rgba(255, 255, 255, 0.6),
-    inset 0 -1px 0 rgba(11, 59, 61, 0.08),
-    inset 0 -34px 64px rgba(24, 185, 166, 0.12),
-    0 30px 64px rgba(11, 59, 61, 0.2),
-    0 3px 8px rgba(11, 59, 61, 0.08) !important;
+    inset 0 -1px 0 rgba(17, 17, 17, 0.08),
+    inset 0 -34px 64px rgba(59, 70, 242, 0.12),
+    0 30px 64px rgba(17, 17, 17, 0.2),
+    0 3px 8px rgba(17, 17, 17, 0.08) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -511,4 +478,899 @@ html[data-bs-theme="light"] .card:focus-within {
   html[data-bs-theme] .card:focus-within {
     transform: none;
   }
+}
+
+/* =========================================================
+   9. NOVA GLASS PASS (preview)
+   ---------------------------------------------------------
+   The reference material, in four parts:
+     a. a bloom field on the canvas, bright enough that a pane
+        has something to show through;
+     b. a genuinely translucent pane with heavy backdrop blur;
+     c. a 1px rim that reads as a lit edge, brightest on top;
+     d. a bloom behind each panel, so the pane glows into the
+        page instead of sitting on it.
+   Everything below is scoped to html[data-bs-theme] and uses
+   !important only where it has to outrank the older surface
+   rules above.
+   ========================================================= */
+
+html[data-bs-theme="dark"] {
+  --nova-pane: rgba(27, 36, 82, 0.58);
+  --nova-pane-top: rgba(255, 255, 255, 0.12);
+  --nova-pane-bot: rgba(255, 255, 255, 0.01);
+  --nova-rim: rgba(148, 160, 255, 0.3);
+  --nova-rim-lit: rgba(226, 230, 255, 0.62);
+  --nova-hair: rgba(255, 255, 255, 0.1);
+  --nova-glow: rgba(59, 70, 242, 0.5);
+  --nova-glow-soft: rgba(59, 70, 242, 0.3);
+  --nova-cast: rgba(0, 0, 0, 0.82);
+  --nova-blur: 26px;
+  --nova-ink: #f7f8fc;
+  --nova-ink-dim: rgba(247, 248, 252, 0.66);
+  --nova-canvas: #111111;
+
+  --bg:
+    radial-gradient(30% 16% at 88% -4%, rgba(59, 70, 242, 0.5) 0%, rgba(59, 70, 242, 0) 66%),
+    radial-gradient(26% 14% at 6% 6%, rgba(38, 53, 217, 0.22) 0%, rgba(38, 53, 217, 0) 68%),
+    radial-gradient(40% 18% at 4% 44%, rgba(38, 53, 217, 0.1) 0%, rgba(38, 53, 217, 0) 70%),
+    radial-gradient(58% 22% at 52% 108%, rgba(59, 70, 242, 0.18) 0%, rgba(59, 70, 242, 0) 72%),
+    linear-gradient(180deg, #111111 0%, #111114 46%, #0d0d10 100%);
+}
+
+html[data-bs-theme="light"] {
+  --nova-pane: rgba(255, 255, 255, 0.62);
+  --nova-pane-top: rgba(255, 255, 255, 0.78);
+  --nova-pane-bot: rgba(255, 255, 255, 0.42);
+  --nova-rim: rgba(255, 255, 255, 0.98);
+  --nova-rim-lit: #ffffff;
+  --nova-hair: rgba(17, 17, 17, 0.1);
+  --nova-glow: rgba(59, 70, 242, 0.3);
+  --nova-glow-soft: rgba(59, 70, 242, 0.18);
+  --nova-cast: rgba(24, 34, 84, 0.24);
+  --nova-blur: 26px;
+  --nova-ink: #111111;
+  --nova-ink-dim: rgba(17, 17, 17, 0.64);
+  --nova-canvas: #f7f8fc;
+
+  --bg:
+    radial-gradient(42% 22% at 46% -4%, rgba(59, 70, 242, 0.22) 0%, rgba(59, 70, 242, 0) 62%),
+    radial-gradient(36% 18% at 96% 8%, rgba(120, 150, 245, 0.34) 0%, rgba(120, 150, 245, 0) 66%),
+    radial-gradient(40% 18% at 2% 44%, rgba(38, 53, 217, 0.08) 0%, rgba(38, 53, 217, 0) 68%),
+    radial-gradient(64% 24% at 52% 108%, rgba(59, 70, 242, 0.14) 0%, rgba(59, 70, 242, 0) 72%),
+    linear-gradient(180deg, #fafbff 0%, #f7f8fc 50%, #eef0f9 100%);
+}
+
+/* the light field is the dark one with its value ramp inverted */
+html[data-bs-theme="light"] {
+  --bg:
+    radial-gradient(62% 50% at 4% 26%, rgba(30, 54, 224, 0.62) 0%, rgba(62, 94, 236, 0.44) 30%, rgba(140, 168, 246, 0.15) 58%, rgba(248, 250, 255, 0) 78%),
+    radial-gradient(56% 46% at 102% 58%, rgba(24, 138, 240, 0.6) 0%, rgba(78, 160, 246, 0.42) 32%, rgba(150, 196, 248, 0.13) 60%, rgba(248, 250, 255, 0) 80%),
+    radial-gradient(70% 46% at 48% 108%, rgba(82, 72, 232, 0.58) 0%, rgba(118, 112, 242, 0.4) 34%, rgba(176, 176, 250, 0.12) 62%, rgba(248, 250, 255, 0) 82%),
+    radial-gradient(70% 40% at 50% -14%, rgba(255, 255, 255, 1) 0%, rgba(253, 254, 255, 0.6) 48%, rgba(255, 255, 255, 0) 80%),
+    linear-gradient(178deg, #fbfcff 0%, #f7f9fe 46%, #eff3fb 100%);
+}
+
+html[data-bs-theme="dark"] {
+  background-color: #000208;
+}
+
+html[data-bs-theme="light"] {
+  background-color: #f7f9fd;
+}
+
+html[data-bs-theme="light"] {
+  background-color: #f4f6fc;
+}
+
+/* Feed: bright cyan-blue top-inline-start, a second cyan pool
+   bottom-inline-end, deep navy through the middle, black corners. */
+html[data-bs-theme="dark"] {
+  --bg:
+    radial-gradient(105% 58% at 4% -10%, rgba(0, 172, 236, 0.95) 0%, rgba(0, 120, 214, 0.5) 30%, rgba(2, 26, 130, 0.2) 58%, transparent 76%),
+    radial-gradient(95% 52% at 108% 66%, rgba(0, 205, 242, 0.92) 0%, rgba(0, 110, 216, 0.45) 34%, rgba(2, 20, 110, 0.14) 62%, transparent 78%),
+    radial-gradient(130% 80% at 46% 34%, rgba(4, 12, 104, 0.85) 0%, rgba(2, 8, 66, 0.55) 42%, transparent 74%),
+    linear-gradient(180deg, #01030b 0%, #01040f 58%, #000106 100%);
+}
+
+/* Chat: a pale blue centre high up, a deep navy corner behind it,
+   a vivid blue floor. */
+html[data-bs-theme="dark"]:has(#student-subview-chat:not(.d-none)) {
+  --bg:
+    radial-gradient(78% 40% at 44% 0%, rgba(64, 128, 250, 0.8) 0%, rgba(24, 64, 205, 0.42) 38%, transparent 70%),
+    radial-gradient(88% 46% at 104% 10%, rgba(18, 4, 130, 0.9) 0%, rgba(6, 2, 70, 0.5) 46%, transparent 72%),
+    radial-gradient(120% 60% at 46% 92%, rgba(0, 148, 255, 0.85) 0%, rgba(0, 78, 218, 0.4) 40%, transparent 76%),
+    linear-gradient(180deg, #01030e 0%, #010615 58%, #00030b 100%);
+}
+
+/* Login: the vertical ramp - black, navy, vivid blue, pale floor. */
+html[data-bs-theme="dark"]:has(body.sh-auth-page) {
+  --bg:
+    radial-gradient(120% 34% at 50% 102%, rgba(206, 230, 255, 0.9) 0%, rgba(110, 175, 246, 0.55) 30%, rgba(10, 60, 165, 0.22) 56%, transparent 76%),
+    linear-gradient(
+      180deg,
+      #000000 0%,
+      #000104 26%,
+      #00051a 46%,
+      #021564 62%,
+      #1a5fd0 74%,
+      #74b0ef 84%,
+      #a8d3fb 100%
+    );
+}
+
+/* Light field: the mesh lives in n.16 at the end of this file, where
+   the three colour centres are tuned together for every screen. */
+
+/* Film grain: one static turbulence plate at very low opacity, so
+   the dark half reads as grain on a gradient and never as a dot
+   grid you can pick out. */
+html[data-bs-theme="dark"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+}
+
+/* b + c + d. The pane */
+html[data-bs-theme] .card,
+html[data-bs-theme] .sh-card,
+html[data-bs-theme] .glass {
+  background:
+    linear-gradient(180deg, var(--nova-pane-top) 0%, var(--nova-pane-bot) 38%, transparent 78%),
+    var(--nova-pane) !important;
+  border: 1px solid var(--nova-rim) !important;
+  backdrop-filter: blur(var(--nova-blur)) saturate(1.7) !important;
+  -webkit-backdrop-filter: blur(var(--nova-blur)) saturate(1.7) !important;
+  box-shadow:
+    inset 0 1px 0 var(--nova-rim-lit),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 -46px 70px -46px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(59, 70, 242, 0.14),
+    0 30px 64px -30px var(--nova-cast),
+    0 2px 10px -4px rgba(0, 0, 0, 0.6),
+    0 0 70px -26px rgba(59, 70, 242, 0.5) !important;
+}
+
+html[data-bs-theme="light"] .card,
+html[data-bs-theme="light"] .sh-card,
+html[data-bs-theme="light"] .glass {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(252, 253, 255, 0.62) 46%, rgba(244, 247, 255, 0.5) 100%),
+    rgba(255, 255, 255, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.98) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    inset 0 -40px 60px -46px rgba(59, 70, 242, 0.16),
+    0 0 0 1px rgba(24, 34, 84, 0.07),
+    0 26px 54px -26px rgba(24, 34, 84, 0.34),
+    0 2px 8px -4px rgba(24, 34, 84, 0.16),
+    0 0 70px -26px rgba(59, 70, 242, 0.45) !important;
+}
+
+/* The pane's own sheen: a lit top-left corner, nothing in the middle. */
+html[data-bs-theme] .sh-card::after,
+html[data-bs-theme] .card::after {
+  background:
+    radial-gradient(120% 60% at 8% -10%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 40%, transparent 66%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.08) 0%, transparent 34%) !important;
+  mix-blend-mode: screen;
+}
+
+html[data-bs-theme="light"] .sh-card::after,
+html[data-bs-theme="light"] .card::after {
+  background:
+    radial-gradient(120% 60% at 8% -10%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.34) 40%, transparent 66%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.5) 0%, transparent 34%) !important;
+  mix-blend-mode: normal;
+}
+
+/* The lit edge: a 1px line that is brightest at the inline-start
+   top corner and fades toward the far corner, like the reference. */
+html[data-bs-theme] .sh-card::before,
+html[data-bs-theme] .card::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--nova-rim-lit) 14%,
+    rgba(255, 255, 255, 0.22) 58%,
+    transparent 100%
+  ) !important;
+  opacity: 1 !important;
+}
+
+
+/* e. Type: display lines get bigger and tighter; body keeps its air. */
+html[data-bs-theme] .sh-post-card .fw-bold {
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--nova-ink) !important;
+}
+
+html[data-bs-theme] .sh-post-body {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--nova-ink) !important;
+}
+
+html[data-bs-theme] .sh-post-card .card-header,
+html[data-bs-theme] .sh-card > .card-header {
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--nova-ink) !important;
+}
+
+/* The auth screens carry the one real display line. */
+html[data-bs-theme] #view-login .col-md-7 > h5,
+html[data-bs-theme] #view-register .col-md-7 > h5,
+html[data-bs-theme] .sh-auth-page .col-md-7 > h5 {
+  font-size: 1.72rem !important;
+  line-height: 1.18 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  color: var(--nova-ink) !important;
+  margin-bottom: 0.6rem !important;
+}
+
+html[data-bs-theme] .sh-auth-aside h5 {
+  font-size: 1.42rem !important;
+  line-height: 1.22 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+/* f. Tag pills on cards: a rim, not a fill. */
+html[data-bs-theme] .sh-post-chip {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--nova-rim) !important;
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+  padding: 0.2rem 0.62rem !important;
+  border-radius: 999px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 22px -10px var(--nova-glow);
+}
+
+html[data-bs-theme="light"] .sh-post-chip {
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: var(--mint-700) !important;
+  border-color: rgba(38, 53, 217, 0.22) !important;
+}
+
+/* g. Filter pills: rim when idle, accent when active. */
+html[data-bs-theme] .sh-pill {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--nova-rim) !important;
+  color: var(--nova-ink-dim) !important;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html[data-bs-theme] .sh-pill.active {
+  background: var(--accent) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 26px -6px var(--nova-glow);
+}
+
+html[data-bs-theme="light"] .sh-pill {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-color: rgba(18, 28, 40, 0.1) !important;
+  color: #22301c !important;
+}
+
+/* h. Icon tiles: the composer tools become a row of lit squares. */
+html[data-bs-theme] .sh-composer-tool {
+  width: 38px;
+  height: 38px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--nova-rim) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 18px -12px rgba(0, 0, 0, 0.8);
+}
+
+html[data-bs-theme="light"] .sh-composer-tool {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(18, 28, 40, 0.1) !important;
+}
+
+/* i. The one circular action gets a ring: the send button. */
+html[data-bs-theme] .sh-composer-send-btn {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  min-height: 46px;
+  border-radius: 50% !important;
+  background: var(--accent) !important;
+  color: #0b0f0a !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 4px rgba(255, 255, 255, 0.06),
+    0 0 0 5px var(--nova-rim),
+    0 0 30px -6px var(--nova-glow) !important;
+}
+
+/* j. The stat row: counts on one line, hairline dividers between. */
+html[data-bs-theme] .sh-post-card .card-body > .d-flex.flex-wrap.justify-content-between.align-items-center.gap-2.x-small {
+  border-top: 1px solid var(--nova-hair);
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+}
+
+html[data-bs-theme] .sh-post-card .card-body > .d-flex.flex-wrap.justify-content-between.align-items-center.gap-2.x-small
+  > .d-flex.align-items-center.gap-3.flex-wrap
+  > * {
+  border-inline-start: 1px solid var(--nova-hair);
+  padding-inline-start: 0.7rem;
+}
+
+html[data-bs-theme]
+  .sh-post-card
+  .card-body
+  > .d-flex.flex-wrap.justify-content-between.align-items-center.gap-2.x-small
+  > .d-flex.align-items-center.gap-3.flex-wrap
+  > *:first-child {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+/* k. The action row: flat, hairline separated, no boxed buttons. */
+html[data-bs-theme] .sh-post-action-btn {
+  background: transparent !important;
+  border: 0 !important;
+  border-inline-start: 1px solid var(--nova-hair) !important;
+  border-radius: 10px !important;
+  color: var(--nova-ink-dim) !important;
+  font-weight: 600;
+}
+
+html[data-bs-theme] .sh-post-action-btn.liked,
+html[data-bs-theme] .sh-post-action-btn.saved {
+  color: var(--accent) !important;
+}
+
+html[data-bs-theme] .sh-post-action-btn:first-child,
+html[data-bs-theme] .row > .col-3:first-child .sh-post-action-btn {
+  border-inline-start: 0 !important;
+}
+
+/* l. Mesh show-through: the panes that cover a whole screen go
+   translucent so the mesh underneath is what you see through
+   them. A pane that hides its background is not glass. */
+html[data-bs-theme="dark"] .sh-card.sh-split-chat-card,
+html[data-bs-theme="dark"] .sh-card.sh-chat-main,
+html[data-bs-theme="dark"] .sh-card.sh-chat-thread {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 40%, transparent 80%),
+    rgba(27, 36, 82, 0.3) !important;
+  backdrop-filter: blur(30px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(1.6) !important;
+}
+
+
+/* The auth card keeps the blobs it was given and adds the mesh
+   behind them: same gradients, translucent base, blur restored. */
+html[data-bs-theme="dark"] .sh-auth-page .card.sh-card {
+  background:
+    radial-gradient(90% 70% at 10% 0%, rgba(59, 70, 242, 0.3) 0%, rgba(59, 70, 242, 0.1) 44%, rgba(59, 70, 242, 0) 82%),
+    radial-gradient(80% 64% at 92% 14%, rgba(59, 70, 242, 0.24) 0%, rgba(59, 70, 242, 0.08) 46%, rgba(59, 70, 242, 0) 84%),
+    radial-gradient(96% 78% at 70% 100%, rgba(38, 53, 217, 0.3) 0%, rgba(38, 53, 217, 0.1) 48%, rgba(38, 53, 217, 0) 86%),
+    radial-gradient(70% 60% at 0% 70%, rgba(142, 150, 250, 0.12) 0%, rgba(142, 150, 250, 0.04) 46%, rgba(142, 150, 250, 0) 82%),
+    rgba(20, 27, 66, 0.46) !important;
+  backdrop-filter: blur(30px) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(1.6) !important;
+}
+
+
+/* m. Accent as text on the dark surfaces.
+   #3B46F2 is the fill; as ink it measures 3.01:1 on #111111 and
+   2.35:1 on the #1B2452 card, so dark-mode accent text uses the
+   light step (#8E96FA, 7.10:1 on #111111, 5.56:1 on the card). */
+html[data-bs-theme="dark"] .text-primary,
+html[data-bs-theme="dark"] .link-primary,
+html[data-bs-theme="dark"] a.text-primary,
+html[data-bs-theme="dark"] .sh-post-chip,
+html[data-bs-theme="dark"] .sh-post-action-btn.liked,
+html[data-bs-theme="dark"] .sh-post-action-btn.saved {
+  color: #8e96fa !important;
+}
+
+html[data-bs-theme="dark"] .sh-post-chip {
+  border-color: rgba(142, 150, 250, 0.42) !important;
+}
+
+html[data-bs-theme="dark"] a:not(.btn):not(.nav-link):not(.dropdown-item) {
+  color: #b9c0fc;
+}
+
+html[data-bs-theme="light"] .text-primary,
+html[data-bs-theme="light"] .link-primary,
+html[data-bs-theme="light"] a.text-primary,
+html[data-bs-theme="light"] .sh-post-chip,
+html[data-bs-theme="light"] .sh-post-action-btn.liked,
+html[data-bs-theme="light"] .sh-post-action-btn.saved {
+  color: #2635d9 !important;
+}
+
+/* =========================================================
+   n. Light as its own direction (NOVA GLASS light reference)
+   ---------------------------------------------------------
+   The light build is not a washed dark build. High-key silver
+   and white with a cool cast, ice-blue mesh at low intensity,
+   near-white panes that still show their edge, a real drop
+   shadow so they lift off the silver, and chrome on the two
+   display lines only.
+   ========================================================= */
+
+/* n.1 retired: the light field is the dark field inverted, defined above. */
+
+
+/* n.2 panes: near-white, not lilac. Bright rim, real lift. */
+html[data-bs-theme="light"] {
+  --nova-pane: rgba(255, 255, 255, 0.9);
+  --nova-pane-top: rgba(255, 255, 255, 0.98);
+  --nova-pane-bot: rgba(250, 252, 255, 0.72);
+  --nova-rim: rgba(255, 255, 255, 1);
+  --nova-rim-lit: #ffffff;
+  --nova-cast: rgba(30, 42, 92, 0.3);
+  --nova-glow: rgba(59, 70, 242, 0.2);
+  --nova-blur: 28px;
+}
+
+html[data-bs-theme="light"] .card,
+html[data-bs-theme="light"] .sh-card,
+html[data-bs-theme="light"] .glass,
+html[data-bs-theme="light"] .sh-auth-page .card.sh-card,
+html[data-bs-theme="light"] .sh-card.sh-split-chat-card,
+html[data-bs-theme="light"] .sh-card.sh-chat-main,
+html[data-bs-theme="light"] .sh-card.sh-chat-thread {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(253, 254, 255, 0.86) 42%, rgba(247, 250, 255, 0.8) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 1) !important;
+  backdrop-filter: blur(28px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.25) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 -30px 46px -40px rgba(59, 70, 242, 0.1),
+    0 0 0 1px rgba(24, 34, 84, 0.06),
+    0 30px 60px -28px rgba(30, 42, 92, 0.3),
+    0 8px 18px -10px rgba(30, 42, 92, 0.16),
+    0 0 60px -30px rgba(59, 70, 242, 0.28) !important;
+}
+
+/* n.3 chrome display type: the auth heading and the card titles only.
+   Mid tones stay dark enough to clear 4.5:1 on white. */
+html[data-bs-theme="light"] .sh-auth-page h4,
+html[data-bs-theme="light"] .sh-auth-page h5:not(.sh-auth-aside h5),
+html[data-bs-theme="light"] .sh-auth-form-title,
+html[data-bs-theme="light"] .sh-card .card-header .fw-bold,
+html[data-bs-theme="light"] .sh-card .card-header h6 {
+  background-image: linear-gradient(180deg, #2b3358 0%, #5c6790 36%, #333b63 52%, #4a547f 70%, #262e52 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: none;
+}
+
+/* the aside sits on navy, so its chrome is silver, never ink */
+html[data-bs-theme="light"] .sh-auth-aside h4,
+html[data-bs-theme="light"] .sh-auth-aside h5,
+html[data-bs-theme="light"] .sh-auth-aside .sh-auth-form-title {
+  background-image: linear-gradient(180deg, #ffffff 0%, #dce4f5 38%, #aeb9dc 56%, #f2f6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+
+
+/* n.3 chrome display type: the auth heading and the card titles only.
+   Mid tones stay dark enough to clear 4.5:1 on white. */
+
+/* the aside sits on navy, so its chrome is silver, never ink */
+
+/* n.4 the primary button: blue to royal, white ink, lit rim */
+html[data-bs-theme="light"] .btn-primary,
+html[data-bs-theme="light"] .btn-primary:focus {
+  background-image: linear-gradient(180deg, #4c57f6 0%, #3b46f2 46%, #2635d9 100%) !important;
+  border-color: rgba(38, 53, 217, 0.9) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 12px 24px -14px rgba(38, 53, 217, 0.85) !important;
+}
+
+html[data-bs-theme="light"] .btn-primary:hover {
+  background-image: linear-gradient(180deg, #5560f5 0%, #3b46f2 40%, #1f2cc4 100%) !important;
+}
+
+/* n.5 air: the reference breathes. Desktop only, light only. */
+@media (min-width: 1200px) {
+  html[data-bs-theme="light"] .container-xxl {
+    padding-top: 2.6rem !important;
+    padding-bottom: 2.6rem !important;
+  }
+  html[data-bs-theme="light"] .sh-card > .card-body {
+    padding: 1.5rem 1.6rem !important;
+  }
+  html[data-bs-theme="light"] #student-subview-feed > .row > [class*="col-"] {
+    padding-inline: 1.15rem !important;
+  }
+  html[data-bs-theme="light"] .sh-card {
+    margin-bottom: 1.25rem !important;
+  }
+}
+
+
+/* n.6 the composer's send is a control, not a second face: the
+   avatar disc stays a disc, the send becomes an accent tile so the
+   two ends of the input no longer read alike. */
+html[data-bs-theme] .sh-composer-send-btn {
+  border-radius: 15px !important;
+  width: 46px !important;
+  height: 46px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 10px 20px -12px rgba(38, 53, 217, 0.9) !important;
+}
+
+/* n.7 count badges are accent, never red: red stays for refused
+   and destructive states only. */
+html[data-bs-theme] .badge.rounded-pill.bg-danger,
+html[data-bs-theme] .badge.rounded-pill.text-bg-danger,
+html[data-bs-theme] #chat-tab-unread-badge,
+html[data-bs-theme] #chat-bottom-badge,
+html[data-bs-theme] .sh-bottom-nav-badge,
+html[data-bs-theme] .sh-badge-dot {
+  background-color: #2635d9 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-bs-theme="light"] .sh-bottom-nav-badge,
+html[data-bs-theme="light"] #chat-tab-unread-badge,
+html[data-bs-theme="light"] #chat-bottom-badge {
+  box-shadow: 0 4px 10px -4px rgba(38, 53, 217, 0.7) !important;
+}
+
+/* n.8 the composer footer's tool labels were overflowing their own
+   group at desktop widths (icons landed outside the box and crossed
+   the neighbouring label). Let the row wrap and stop the groups
+   from being squeezed below their content. */
+html[data-bs-theme] .sh-composer-footer {
+  flex-wrap: wrap !important;
+  row-gap: 0.45rem !important;
+}
+
+@media (min-width: 992px) {
+  html[data-bs-theme] .sh-composer-footer > div {
+    min-width: max-content;
+  }
+}
+
+/* n.9 the demo state switcher on the light field: its ink was the
+   dark theme's muted grey, which disappears on white. */
+html[data-bs-theme="light"] .sh-demo-states {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(24, 34, 84, 0.14) !important;
+  box-shadow: 0 14px 28px -20px rgba(30, 42, 92, 0.45) !important;
+}
+
+html[data-bs-theme="light"] .sh-demo-states__label {
+  color: #59628a !important;
+  border-inline-end-color: rgba(24, 34, 84, 0.16) !important;
+}
+
+html[data-bs-theme="light"] .sh-demo-states__btn {
+  color: #2635d9 !important;
+}
+
+html[data-bs-theme="light"] .sh-demo-states__btn.active,
+html[data-bs-theme="light"] .sh-demo-states__btn[aria-pressed="true"],
+html[data-bs-theme="light"] .sh-demo-states__btn.is-active {
+  background: #2635d9 !important;
+  color: #ffffff !important;
+}
+
+/* n.10 the auth aside on the light field: a royal navy panel rather
+   than a near-black slab, so it belongs to the blue palette. */
+html[data-bs-theme="light"] .sh-auth-aside {
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(59, 70, 242, 0.5) 0%, rgba(59, 70, 242, 0) 62%),
+    radial-gradient(100% 80% at 88% 100%, rgba(38, 53, 217, 0.55) 0%, rgba(38, 53, 217, 0) 66%),
+    linear-gradient(168deg, #1b2452 0%, #161d43 54%, #0e1330 100%) !important;
+}
+
+/* n.11 the icon-tile sizing above only holds where the label is
+   hidden. From 576px the tool buttons carry their text, so they
+   must size to it instead of clipping the label into the next one. */
+@media (min-width: 576px) {
+  html[data-bs-theme] .sh-composer-tool {
+    width: auto !important;
+    min-width: 38px !important;
+    padding-inline: 0.7rem !important;
+    gap: 0.35rem !important;
+  }
+}
+
+/* n.12 the logo mark on a dark surface in the light build.
+   The light colourway is navy-on-white, so on the navy auth aside
+   and on the dark splash it disappeared. Those two surfaces keep
+   the dark colourway (white cap, periwinkle side, blue base). */
+/* n.13 the aside's feature list spreads through the band instead of
+   stacking at the bottom and leaving a hole above it. */
+html[data-bs-theme] .sh-auth-aside > div:last-child {
+  flex: 1 1 auto;
+  justify-content: space-between;
+  gap: 0 !important;
+  padding-top: 0.35rem;
+}
+
+html[data-bs-theme] .sh-auth-aside > div:last-child > div {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html[data-bs-theme] .sh-auth-aside > div:last-child > div:last-child {
+  border-bottom: 0;
+}
+
+/* n.14 spreading the rows left a bigger hole than before. The aside
+   reads better as one centred stack with a hairline between the
+   welcome copy and the feature list. */
+html[data-bs-theme] .sh-auth-aside {
+  justify-content: center !important;
+  gap: 1.9rem !important;
+}
+
+html[data-bs-theme] .sh-auth-aside > div:last-child {
+  flex: 0 0 auto !important;
+  justify-content: flex-start !important;
+  gap: 0.75rem !important;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html[data-bs-theme] .sh-auth-aside > div:last-child > div {
+  padding-block: 0 !important;
+  border-bottom: 0 !important;
+}
+
+/* n.15 the splash is a light surface in the light build, so it keeps
+   the navy colourway: the white cap vanished on the pale backdrop.
+   The auth aside is the opposite case: it stays a dark panel, so the
+   mark on it keeps the dark colourway, white cap and periwinkle face. */
+html[data-bs-theme="light"] .us-splash__logo.us-logo .us-fT {
+  fill: url(#usLightTop) !important;
+}
+
+html[data-bs-theme="light"] .us-splash__logo.us-logo .us-fR {
+  fill: url(#usLightRight) !important;
+}
+
+html[data-bs-theme="light"] .us-splash__logo.us-logo .us-fB {
+  fill: url(#usLightBase) !important;
+}
+
+html[data-bs-theme="light"] .sh-auth-aside .us-logo .us-fT {
+  fill: url(#usDarkTop) !important;
+}
+
+html[data-bs-theme="light"] .sh-auth-aside .us-logo .us-fR {
+  fill: url(#usDarkRight) !important;
+}
+
+html[data-bs-theme="light"] .sh-auth-aside .us-logo .us-fB {
+  fill: url(#usDarkBase) !important;
+}
+
+/* n.16 the light field needs blooms you can actually see. Three
+   large colour centres per screen, blue family at different hue and
+   brightness, falling away into the silver. High-key throughout:
+   the base stays silver, the centres tint it rather than flood it. */
+html[data-bs-theme="light"] {
+  --bg:
+    radial-gradient(62% 50% at 4% 26%, rgba(34, 58, 222, 0.5) 0%, rgba(66, 98, 236, 0.34) 30%, rgba(146, 172, 246, 0.11) 58%, rgba(248, 250, 255, 0) 78%),
+    radial-gradient(56% 46% at 102% 58%, rgba(30, 142, 240, 0.48) 0%, rgba(84, 164, 246, 0.32) 32%, rgba(156, 198, 248, 0.1) 60%, rgba(248, 250, 255, 0) 80%),
+    radial-gradient(70% 46% at 48% 108%, rgba(88, 78, 230, 0.46) 0%, rgba(124, 118, 240, 0.3) 34%, rgba(182, 182, 248, 0.09) 62%, rgba(248, 250, 255, 0) 82%),
+    radial-gradient(70% 40% at 50% -14%, rgba(255, 255, 255, 1) 0%, rgba(253, 254, 255, 0.6) 48%, rgba(255, 255, 255, 0) 80%),
+    linear-gradient(178deg, #fbfcff 0%, #f7f9fe 46%, #eff3fb 100%);
+}
+
+html[data-bs-theme="light"]:has(#student-subview-chat:not(.d-none)) {
+  --bg:
+    radial-gradient(60% 48% at 2% 20%, rgba(30, 54, 224, 0.62) 0%, rgba(66, 98, 236, 0.44) 32%, rgba(142, 170, 246, 0.14) 60%, rgba(248, 250, 255, 0) 80%),
+    radial-gradient(58% 48% at 103% 54%, rgba(24, 138, 240, 0.6) 0%, rgba(82, 162, 246, 0.42) 34%, rgba(152, 198, 248, 0.13) 62%, rgba(248, 250, 255, 0) 82%),
+    radial-gradient(64% 42% at 50% -10%, rgba(255, 255, 255, 1) 0%, rgba(253, 254, 255, 0.62) 46%, rgba(255, 255, 255, 0) 78%),
+    radial-gradient(70% 44% at 50% 106%, rgba(90, 80, 232, 0.48) 0%, rgba(126, 120, 240, 0.32) 34%, rgba(248, 250, 255, 0) 80%),
+    linear-gradient(180deg, #fbfcff 0%, #f7f9fe 52%, #eff3fb 100%);
+}
+html[data-bs-theme="light"]:has(body.sh-auth-page) {
+  --bg:
+    radial-gradient(62% 52% at 6% 96%, rgba(30, 54, 224, 0.62) 0%, rgba(66, 98, 236, 0.44) 32%, rgba(142, 170, 246, 0.14) 60%, rgba(248, 250, 255, 0) 80%),
+    radial-gradient(58% 50% at 104% 8%, rgba(24, 138, 240, 0.6) 0%, rgba(82, 164, 246, 0.42) 34%, rgba(152, 198, 248, 0.13) 62%, rgba(248, 250, 255, 0) 82%),
+    radial-gradient(66% 40% at 50% 4%, rgba(255, 255, 255, 1) 0%, rgba(253, 254, 255, 0.62) 46%, rgba(255, 255, 255, 0) 80%),
+    linear-gradient(180deg, #fbfcff 0%, #f7f9fe 54%, #eff3fb 100%);
+}
+/* =========================================================
+   n.17 the chat composer: no black glyphs, and a send that
+   reads as the send in both themes.
+   ========================================================= */
+
+/* the tool row moves into the blue family, each button on its own
+   tinted wash so the set reads as designed rather than as outlines */
+html[data-bs-theme="light"] .sh-chat-tool-btn:not(.btn-danger) {
+  background: rgba(59, 70, 242, 0.09) !important;
+  border: 1px solid rgba(59, 70, 242, 0.18) !important;
+  color: #2635d9 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-bs-theme="light"] .sh-chat-tool-btn:not(.btn-danger):hover,
+html[data-bs-theme="light"] .sh-chat-tool-btn:not(.btn-danger):focus {
+  background: rgba(59, 70, 242, 0.16) !important;
+  border-color: rgba(59, 70, 242, 0.3) !important;
+}
+
+html[data-bs-theme="dark"] .sh-chat-tool-btn:not(.btn-danger) {
+  background: rgba(142, 150, 250, 0.14) !important;
+  border: 1px solid rgba(142, 150, 250, 0.26) !important;
+  color: #c7cbfb !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-bs-theme="dark"] .sh-chat-tool-btn:not(.btn-danger):hover,
+html[data-bs-theme="dark"] .sh-chat-tool-btn:not(.btn-danger):focus {
+  background: rgba(142, 150, 250, 0.22) !important;
+  border-color: rgba(142, 150, 250, 0.4) !important;
+}
+
+html[data-bs-theme] .sh-chat-tool-btn i {
+  color: inherit !important;
+}
+
+/* the send: accent fill, white glyph, in both themes */
+html[data-bs-theme] .sh-chat-send-btn {
+  background-image: linear-gradient(180deg, #5560f5 0%, #3b46f2 48%, #2635d9 100%) !important;
+  background-color: #3b46f2 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 18px -10px rgba(38, 53, 217, 0.95) !important;
+}
+
+html[data-bs-theme] .sh-chat-send-btn i {
+  color: #ffffff !important;
+  font-size: 0.95rem;
+}
+
+/* the bar sits with the panes: glass strip, no black slab */
+html[data-bs-theme="light"] .sh-chat-composer-wrap {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border-top: 1px solid rgba(24, 34, 84, 0.08) !important;
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+html[data-bs-theme="dark"] .sh-chat-composer-wrap {
+  background: rgba(27, 36, 82, 0.4) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+html[data-bs-theme] .sh-chat-composer-bar {
+  background: transparent !important;
+  border: 0 !important;
+  gap: 0.4rem !important;
+}
+
+html[data-bs-theme="light"] .sh-chat-composer-bar input {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(24, 34, 84, 0.1) !important;
+}
+
+html[data-bs-theme="dark"] .sh-chat-composer-bar input {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* n.20 light glass: the same legibility the panes have in dark, on a
+   light surface. Low-alpha tint, heavy blur, a lit rim and a real cast,
+   so the field's own gradient runs through the pane and changes across
+   it instead of the pane being one flat value. Light only. */
+html[data-bs-theme="light"] .card,
+html[data-bs-theme="light"] .sh-card,
+html[data-bs-theme="light"] .glass,
+html[data-bs-theme="light"] .sh-auth-page .card.sh-card,
+html[data-bs-theme="light"] .sh-card.sh-split-chat-card,
+html[data-bs-theme="light"] .sh-card.sh-chat-main,
+html[data-bs-theme="light"] .sh-card.sh-chat-thread {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 44%, rgba(255, 255, 255, 0.24) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(30px) saturate(1.45) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(1.45) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -40px 60px -46px rgba(59, 70, 242, 0.14),
+    0 0 0 1px rgba(24, 34, 84, 0.07),
+    0 30px 60px -28px rgba(30, 42, 92, 0.34),
+    0 8px 18px -10px rgba(30, 42, 92, 0.18),
+    0 0 60px -30px rgba(59, 70, 242, 0.3) !important;
+}
+
+/* n.21 the login field runs behind the card, light only, so the pane has
+   something to refract. Same centres as the screen, plus two under the
+   card. Nothing else on the screen changes. */
+html[data-bs-theme="light"] body.sh-auth-page {
+  background-color: #f7f9fd !important;
+  background-image:
+    radial-gradient(140% 26% at 50% -6%, rgba(247, 248, 250, 0.96) 0%, rgba(247, 248, 250, 0.6) 55%, rgba(247, 248, 250, 0) 100%),
+    radial-gradient(62% 46% at 32% 34%, rgba(110, 118, 247, 0.5) 0%, rgba(146, 152, 249, 0.22) 42%, transparent 74%),
+    radial-gradient(58% 44% at 76% 56%, rgba(112, 196, 255, 0.45) 0%, rgba(146, 208, 255, 0.18) 44%, transparent 76%),
+    radial-gradient(62% 52% at 6% 96%, rgba(30, 54, 224, 0.62) 0%, rgba(66, 98, 236, 0.44) 32%, rgba(142, 170, 246, 0.14) 60%, rgba(248, 250, 255, 0) 80%),
+    radial-gradient(58% 50% at 104% 8%, rgba(24, 138, 240, 0.6) 0%, rgba(82, 164, 246, 0.42) 34%, rgba(152, 198, 248, 0.13) 62%, rgba(248, 250, 255, 0) 82%),
+    linear-gradient(180deg, #fbfcff 0%, #f7f9fe 54%, #eff3fb 100%) !important;
+}
+
+/* n.22 the key on the forgot-password card stands alone: no plate, no
+   border, no tinted box, and no negative margin pulling it onto the
+   card's top edge. Real air above and below, the title sitting under it. */
+html[data-bs-theme] #view-forgot-password .sh-avatar.sh-avatar--icon {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 1.6rem auto 1.15rem !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+html[data-bs-theme] #view-forgot-password .sh-avatar.sh-avatar--icon .bi {
+  font-size: 2.4rem !important;
+  line-height: 1 !important;
+}
+
+html[data-bs-theme="light"] #view-forgot-password .sh-avatar.sh-avatar--icon .bi {
+  color: #2635d9 !important;
+}
+
+html[data-bs-theme="dark"] #view-forgot-password .sh-avatar.sh-avatar--icon .bi {
+  color: #8e96fa !important;
 }

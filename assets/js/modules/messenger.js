@@ -16,6 +16,43 @@ window.StudentHub.Modules.Messenger = (() => {
   const chatService = () => window.StudentHub.Services.Chat;
   const voice = () => window.StudentHub.Modules.VoiceRecorder;
 
+  /* The submit circle doubles as quick-like and send: a thumbs up while the
+     box is empty, a paper plane once there is something to send, so the
+     button says which one it is instead of leaving it to be guessed. */
+  document.addEventListener("input", (e) => {
+    const el = e.target;
+    if (!el) return;
+    const isSplit = el.id === "split-chat-text-input";
+    const isMini = el.hasAttribute && el.hasAttribute("data-mini-input");
+    if (!isSplit && !isMini) return;
+    const icon = isSplit
+      ? document.getElementById("split-chat-submit-icon")
+      : el.closest("form") && el.closest("form").querySelector("[data-mini-submit-icon]");
+    if (!icon) return;
+    const hasText = String(el.value || "").trim().length > 0;
+    icon.className = hasText ? "bi bi-send-fill" : "bi bi-hand-thumbs-up-fill";
+    const btn = icon.closest("button");
+    if (btn) btn.title = hasText ? t("sendMessageTitle") : t("sendThumbsUpTitle");
+  });
+
+  document.addEventListener(
+    "submit",
+    (e) => {
+      const form = e.target;
+      if (!form || (form.id !== "split-chat-form" && !form.querySelector("[data-mini-submit-icon]"))) return;
+      setTimeout(() => {
+        const icon = document.getElementById("split-chat-submit-icon");
+        const input = document.getElementById("split-chat-text-input");
+        if (icon && input && !input.value.trim()) {
+          icon.className = "bi bi-hand-thumbs-up-fill";
+          const btn = icon.closest("button");
+          if (btn) btn.title = t("sendThumbsUpTitle");
+        }
+      }, 80);
+    },
+    true
+  );
+
   function renderSharedMediaHtml(peerId) {
     const msgs = store().data.conversations[peerId] || [];
     const withAtt = msgs.filter((m) => m.attachment);
@@ -36,7 +73,7 @@ window.StudentHub.Modules.Messenger = (() => {
                   ? "bi-camera-video-fill text-info"
                   : att.type === "image"
                     ? "bi-image-fill text-success"
-                    : "bi-file-earmark-text-fill text-danger";
+                    : "bi-file-earmark-text-fill text-primary";
             return `
             <div class="d-flex align-items-center gap-2 p-2 rounded-3 bg-body-tertiary border sh-attach-card">
               <i class="bi ${icon} flex-shrink-0"></i>
@@ -54,11 +91,6 @@ window.StudentHub.Modules.Messenger = (() => {
     const s = store();
     const isTyping = s.typingPeerIds.has(peerId);
 
-    let lastReadMyIdx = -1;
-    messages.forEach((m, i) => {
-      if (m.sender === "me" && m.is_read) lastReadMyIdx = i;
-    });
-
     const html = messages
       .map((m, idx) => {
         const isMe = m.sender === "me";
@@ -75,6 +107,13 @@ window.StudentHub.Modules.Messenger = (() => {
               .join("");
             bodyHtml += `
               <div class="sh-voice-player ${isPlayingVoice ? "playing" : ""}" data-voice-wrap="${voiceKey}">
+                ${
+                  !isMe && peerObj
+                    ? `<span class="sh-voice-avatar sh-avatar text-white fw-bold" style="background:${sanitizeColor(
+                        peerObj.avatarColor
+                      )}">${escapeHtml(loc(peerObj.initials))}<span class="sh-voice-mic"><i class="bi bi-mic-fill"></i></span></span>`
+                    : ""
+                }
                 <button type="button" class="sh-voice-play-btn" data-toggle-voice="${voiceKey}" aria-label="${escapeHtml(
                   t("voiceNoteLabel")
                 )}">
@@ -155,19 +194,15 @@ window.StudentHub.Modules.Messenger = (() => {
             : "";
 
         const readReceiptHtml = isMe
-          ? idx === lastReadMyIdx && peerObj
-            ? `<span class="sh-avatar sh-avatar-xs text-white fw-bold ms-1" style="width:15px;height:15px;font-size:0.5rem;background:${sanitizeColor(
-                peerObj.avatarColor
-              )}" title="${escapeHtml(t("readReceiptRead"))}">${escapeHtml(loc(peerObj.initials))}</span>`
-            : `<i class="bi ${m.is_read ? "bi-check2-all text-info" : "bi-check2"} fs-6" title="${escapeHtml(
-                m.is_read ? t("readReceiptRead") : t("readReceiptSent")
-              )}"></i>`
+          ? `<i class="bi ${m.is_read ? "bi-check2-all sh-tick-read" : "bi-check2 sh-tick-sent"}" title="${escapeHtml(
+              m.is_read ? t("readReceiptRead") : t("readReceiptSent")
+            )}"></i>`
           : "";
 
         return `
           <div class="sh-chat-msg-row ${isMe ? "me" : "peer"}">
             ${peerTinyAvatar}
-            <div class="sh-chat-msg ${isMe ? "me" : "peer"} ${m.reaction ? "mb-2" : ""}">
+            <div class="sh-chat-msg ${isMe ? "me" : "peer"} ${m.attachment && m.attachment.type === "voice" ? "sh-voice-msg" : ""} ${m.reaction ? "mb-2" : ""}">
               ${bodyHtml}
               <div class="x-small opacity-75 mt-1 d-flex align-items-center justify-content-end gap-1">
                 <span>${escapeHtml(loc(m.time))}</span>
@@ -582,7 +617,7 @@ window.StudentHub.Modules.Messenger = (() => {
                 </button>`
               : ""
           }
-          <span class="position-relative sh-clickable-author flex-shrink-0" data-view-peer-profile="${activePeer.user_id}">
+          <span class="position-relative sh-clickable-author flex-shrink-0" data-chat-info-open="1">
             <span class="sh-avatar sh-avatar-md text-white fw-bold" style="background:${sanitizeColor(
               activePeer.avatarColor
             )}">
@@ -594,7 +629,7 @@ window.StudentHub.Modules.Messenger = (() => {
           </span>
           <div class="min-w-0">
             <div class="fw-bold d-flex align-items-center gap-1 text-truncate">
-              <span class="sh-clickable-author text-truncate" data-view-peer-profile="${activePeer.user_id}">${escapeHtml(
+              <span class="sh-clickable-author text-truncate" data-chat-info-open="1">${escapeHtml(
                 loc(activePeer.name)
               )}</span>
               ${isMuted ? `<span class="badge text-bg-secondary x-small">${escapeHtml(t("mutedBadge"))}</span>` : ""}

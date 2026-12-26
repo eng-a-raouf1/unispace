@@ -254,7 +254,7 @@ window.StudentHub.Modules.Search = (() => {
                   : `data-search-nav-post="${f.id}"`;
               return `
               <button type="button" class="sh-search-item btn btn-link text-decoration-none text-start w-100 d-flex align-items-center gap-2 p-2 rounded-3" ${attr}>
-                <span class="sh-avatar sh-avatar--icon sh-avatar-sm bg-danger-subtle text-danger fw-bold flex-shrink-0">
+                <span class="sh-avatar sh-avatar--icon sh-avatar-sm bg-primary-subtle text-primary fw-bold flex-shrink-0">
                   <i class="bi bi-file-earmark-pdf-fill"></i>
                 </span>
                 <span class="min-w-0 flex-grow-1">

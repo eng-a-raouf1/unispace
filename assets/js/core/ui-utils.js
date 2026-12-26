@@ -275,7 +275,7 @@ window.StudentHub.UI = (() => {
     return "";
   }
 
-  function sanitizeColor(val, fallback = "#18b9a6") {
+  function sanitizeColor(val, fallback = "#3b46f2") {
     const raw = String(val || "").trim();
     if (/^#[0-9a-f]{3,8}$/i.test(raw)) return raw;
     if (/^linear-gradient\([a-z0-9#%,.\s-]+\)$/i.test(raw)) return raw;
