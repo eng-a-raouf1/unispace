@@ -2053,3 +2053,31 @@ html[data-bs-theme="dark"] .sh-post-actions {
     display: none;
   }
 }
+
+/* n.32 the extension was pulled back onto the base to close the gap the
+   ellipsis leaves, and it landed on top of the last characters: a name
+   rendered "DSA_Trees_Midterm_Summary_2026pdf" with the ".pdf" printed over
+   the "6". The pull is gone. The base truncates to the space it has, the
+   extension keeps its own width, and neither ever sits on the other or on
+   the size line below. */
+html[data-bs-theme] .sh-fname-ext {
+  margin-inline-start: 0;
+}
+
+html[data-bs-theme] .sh-fname-base {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+html[data-bs-theme] .sh-break-filename {
+  max-width: 100%;
+}
+
+html[data-bs-theme] .sh-attach-card .sh-break-filename,
+html[data-bs-theme] .sh-attach-card .sh-file-size {
+  min-width: 0;
+}
+
+html[data-bs-theme] .sh-attach-card .sh-file-size {
+  flex: 0 0 auto;
+}
