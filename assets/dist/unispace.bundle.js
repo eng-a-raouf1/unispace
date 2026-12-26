@@ -6664,15 +6664,18 @@ window.StudentHub.Modules.Feed = (() => {
 
   function renderPostReactionStackHtml(post) {
     const counts = post.reactionCounts && typeof post.reactionCounts === "object" ? post.reactionCounts : {};
+    /* A reaction is either one of the named ones or an emoji picked from the
+       full list, which is stored as the glyph itself. */
+    const emojiFor = (k) => REACTION_MAP[k]?.emoji || (/[^\x00-\x7F]/.test(k) ? k : null);
     const activeEntries = Object.entries(counts)
-      .filter(([k, count]) => Number(count) > 0 && Boolean(REACTION_MAP[k]))
+      .filter(([k, count]) => Number(count) > 0 && Boolean(emojiFor(k)))
       .sort((a, b) => Number(b[1]) - Number(a[1]));
 
-    let emojis = activeEntries.map(([k]) => REACTION_MAP[k].emoji);
+    let emojis = activeEntries.map(([k]) => emojiFor(k));
 
     if (!emojis.length && (post.myReaction || post.likedByMe)) {
       const k = post.myReaction || "like";
-      if (REACTION_MAP[k]?.emoji) emojis = [REACTION_MAP[k].emoji];
+      if (emojiFor(k)) emojis = [emojiFor(k)];
     }
 
     if (!emojis.length) {
@@ -6691,7 +6694,13 @@ window.StudentHub.Modules.Feed = (() => {
     const groupObj = post.group_id ? s.data.groups.find((g) => g.group_id === post.group_id) : null;
     const commentsOpen = s.openCommentPostIds.has(post.post_id);
     const myReaction = post.myReaction || (post.likedByMe ? "like" : null);
-    const reactMeta = myReaction ? REACTION_MAP[myReaction] || REACTION_MAP.like : null;
+    const reactMeta = myReaction
+      ? REACTION_MAP[myReaction] || {
+          emoji: /[^\x00-\x7F]/.test(myReaction) ? myReaction : null,
+          labelKey: "reactLike",
+          cls: "liked"
+        }
+      : null;
 
     const safeMediaUrl = post.media ? sanitizeUrl(post.media.url) : "";
     const mediaHtml =
@@ -10924,7 +10933,11 @@ window.StudentHub.Modules.EmojiPicker = (() => {
       <div class="sh-wa-emoji-scroll px-2 pb-2">${gridHtml}</div>`;
   }
 
-  function open(targetKey, triggerEl) {
+  /* A caller can take the pick instead of having it typed into a field: the
+     reaction row uses this so the full emoji list can set a reaction. */
+  let activePickHandler = null;
+
+  function open(targetKey, triggerEl, onPick) {
     const pop = getPopoverEl();
     if (currentTargetId === targetKey && !pop.classList.contains("d-none")) {
       close();
@@ -10932,6 +10945,7 @@ window.StudentHub.Modules.EmojiPicker = (() => {
     }
     currentTargetId = targetKey;
     activeTriggerEl = triggerEl;
+    activePickHandler = typeof onPick === "function" ? onPick : null;
     searchQuery = "";
     pop.classList.remove("d-none");
     renderPopoverContent();
@@ -10943,6 +10957,7 @@ window.StudentHub.Modules.EmojiPicker = (() => {
     if (pop) pop.classList.add("d-none");
     currentTargetId = null;
     activeTriggerEl = null;
+    activePickHandler = null;
     searchQuery = "";
   }
 
@@ -10969,6 +10984,13 @@ window.StudentHub.Modules.EmojiPicker = (() => {
       const pickBtn = e.target.closest("[data-pick-emoji]");
       if (pickBtn) {
         const glyph = pickBtn.dataset.pickEmoji;
+        if (activePickHandler) {
+          const cb = activePickHandler;
+          close();
+          recordRecentEmoji(glyph);
+          cb(glyph);
+          return;
+        }
         const inputEl = resolveInputByTarget(currentTargetId);
         if (inputEl) {
           insertTextAtCursor(inputEl, glyph);
@@ -13711,24 +13733,15 @@ window.StudentHub.Modules.FeedEvents = (() => {
 
       const reactionSheetBtn = e.target.closest("[data-open-reaction-sheet]");
       if (reactionSheetBtn) {
+        /* The plus opens the full emoji list, not the six quick reactions:
+           any emoji he picks becomes the reaction on the post. */
         const pid = Number(reactionSheetBtn.dataset.openReactionSheet);
-        const post = s.data.posts.find((p) => p.post_id === pid);
-        const current = post?.myReaction || (post?.likedByMe ? "like" : null);
         window.clearTimeout(trayTimer);
         closeReactionTrays();
-        Modules.Picker.open({
-          grid: true,
-          items: Object.entries(window.StudentHub.Config.REACTION_MAP).map(([k, r]) => ({
-            value: k,
-            label: t(r.labelKey),
-            emoji: r.emoji,
-            selected: current === k
-          })),
-          onPick: async (key) => {
-            await Services.Feed.reactToPost(pid, key);
-            renderAll();
-            animatePop(document.querySelector(`[data-toggle-like="${pid}"]`));
-          }
+        Modules.EmojiPicker.open(`reaction:${pid}`, reactionSheetBtn, async (glyph) => {
+          await Services.Feed.reactToPost(pid, glyph);
+          renderAll();
+          animatePop(document.querySelector(`[data-toggle-like="${pid}"]`));
         });
         return;
       }

@@ -66,15 +66,18 @@ window.StudentHub.Modules.Feed = (() => {
 
   function renderPostReactionStackHtml(post) {
     const counts = post.reactionCounts && typeof post.reactionCounts === "object" ? post.reactionCounts : {};
+    /* A reaction is either one of the named ones or an emoji picked from the
+       full list, which is stored as the glyph itself. */
+    const emojiFor = (k) => REACTION_MAP[k]?.emoji || (/[^\x00-\x7F]/.test(k) ? k : null);
     const activeEntries = Object.entries(counts)
-      .filter(([k, count]) => Number(count) > 0 && Boolean(REACTION_MAP[k]))
+      .filter(([k, count]) => Number(count) > 0 && Boolean(emojiFor(k)))
       .sort((a, b) => Number(b[1]) - Number(a[1]));
 
-    let emojis = activeEntries.map(([k]) => REACTION_MAP[k].emoji);
+    let emojis = activeEntries.map(([k]) => emojiFor(k));
 
     if (!emojis.length && (post.myReaction || post.likedByMe)) {
       const k = post.myReaction || "like";
-      if (REACTION_MAP[k]?.emoji) emojis = [REACTION_MAP[k].emoji];
+      if (emojiFor(k)) emojis = [emojiFor(k)];
     }
 
     if (!emojis.length) {
@@ -93,7 +96,13 @@ window.StudentHub.Modules.Feed = (() => {
     const groupObj = post.group_id ? s.data.groups.find((g) => g.group_id === post.group_id) : null;
     const commentsOpen = s.openCommentPostIds.has(post.post_id);
     const myReaction = post.myReaction || (post.likedByMe ? "like" : null);
-    const reactMeta = myReaction ? REACTION_MAP[myReaction] || REACTION_MAP.like : null;
+    const reactMeta = myReaction
+      ? REACTION_MAP[myReaction] || {
+          emoji: /[^\x00-\x7F]/.test(myReaction) ? myReaction : null,
+          labelKey: "reactLike",
+          cls: "liked"
+        }
+      : null;
 
     const safeMediaUrl = post.media ? sanitizeUrl(post.media.url) : "";
     const mediaHtml =

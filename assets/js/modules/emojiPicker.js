@@ -266,7 +266,11 @@ window.StudentHub.Modules.EmojiPicker = (() => {
       <div class="sh-wa-emoji-scroll px-2 pb-2">${gridHtml}</div>`;
   }
 
-  function open(targetKey, triggerEl) {
+  /* A caller can take the pick instead of having it typed into a field: the
+     reaction row uses this so the full emoji list can set a reaction. */
+  let activePickHandler = null;
+
+  function open(targetKey, triggerEl, onPick) {
     const pop = getPopoverEl();
     if (currentTargetId === targetKey && !pop.classList.contains("d-none")) {
       close();
@@ -274,6 +278,7 @@ window.StudentHub.Modules.EmojiPicker = (() => {
     }
     currentTargetId = targetKey;
     activeTriggerEl = triggerEl;
+    activePickHandler = typeof onPick === "function" ? onPick : null;
     searchQuery = "";
     pop.classList.remove("d-none");
     renderPopoverContent();
@@ -285,6 +290,7 @@ window.StudentHub.Modules.EmojiPicker = (() => {
     if (pop) pop.classList.add("d-none");
     currentTargetId = null;
     activeTriggerEl = null;
+    activePickHandler = null;
     searchQuery = "";
   }
 
@@ -311,6 +317,13 @@ window.StudentHub.Modules.EmojiPicker = (() => {
       const pickBtn = e.target.closest("[data-pick-emoji]");
       if (pickBtn) {
         const glyph = pickBtn.dataset.pickEmoji;
+        if (activePickHandler) {
+          const cb = activePickHandler;
+          close();
+          recordRecentEmoji(glyph);
+          cb(glyph);
+          return;
+        }
         const inputEl = resolveInputByTarget(currentTargetId);
         if (inputEl) {
           insertTextAtCursor(inputEl, glyph);

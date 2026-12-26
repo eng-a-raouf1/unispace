@@ -517,24 +517,15 @@ window.StudentHub.Modules.FeedEvents = (() => {
 
       const reactionSheetBtn = e.target.closest("[data-open-reaction-sheet]");
       if (reactionSheetBtn) {
+        /* The plus opens the full emoji list, not the six quick reactions:
+           any emoji he picks becomes the reaction on the post. */
         const pid = Number(reactionSheetBtn.dataset.openReactionSheet);
-        const post = s.data.posts.find((p) => p.post_id === pid);
-        const current = post?.myReaction || (post?.likedByMe ? "like" : null);
         window.clearTimeout(trayTimer);
         closeReactionTrays();
-        Modules.Picker.open({
-          grid: true,
-          items: Object.entries(window.StudentHub.Config.REACTION_MAP).map(([k, r]) => ({
-            value: k,
-            label: t(r.labelKey),
-            emoji: r.emoji,
-            selected: current === k
-          })),
-          onPick: async (key) => {
-            await Services.Feed.reactToPost(pid, key);
-            renderAll();
-            animatePop(document.querySelector(`[data-toggle-like="${pid}"]`));
-          }
+        Modules.EmojiPicker.open(`reaction:${pid}`, reactionSheetBtn, async (glyph) => {
+          await Services.Feed.reactToPost(pid, glyph);
+          renderAll();
+          animatePop(document.querySelector(`[data-toggle-like="${pid}"]`));
         });
         return;
       }
