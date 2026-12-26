@@ -644,9 +644,17 @@ html[data-bs-theme] .us-tagline {
 .us-lockup__text {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 3px;
   min-width: 0;
+}
+
+/* The wordmark is 79px wide and the tagline 112px, so a flush-start
+   lockup left the tagline hanging 33px past the wordmark on one side
+   only. Centred, both lines share one axis and the space each line
+   leaves on its two sides is equal. */
+.us-lockup__text .us-tagline {
+  text-align: center;
 }
 
 .us-logo {
@@ -2833,23 +2841,35 @@ html[data-bs-theme="light"] .sh-search-dropdown .sh-search-cat-btn:not(.active) 
 
 /* --- 15.1 Emoji surfaces --------------------------------
    Every surface that can carry an emoji gets the explicit stack
-   (colour emoji families first, see --us-emoji-font) plus
-   font-variant-emoji, so a text face or an icon face can never
-   claim the codepoint and paint it as an outline or a box.
-   font-variant-emoji also forces emoji presentation for the
-   codepoints that have a text form (heart, check, star...). */
+   (colour emoji families first, see --us-emoji-font), so a text
+   face or an icon face can never claim an emoji codepoint and
+   paint it as an outline or a box.
+
+   `font-variant-emoji: emoji` is NOT set here any more. It asks the
+   platform for the emoji presentation of every character, and the
+   emoji presentation of an ASCII digit (and of #, * and the colon)
+   is the keycap, so on a device with a colour emoji font every
+   number on the page came out as a coloured keycap: post times,
+   counts, file sizes, chat times, the messages dropdown. The emoji
+   faces are first in --us-font and are ranged to emoji codepoints,
+   so real emoji still arrive in colour without the property. */
 html[data-bs-theme] .sh-post-body,
 html[data-bs-theme] .sh-comment-bubble,
 html[data-bs-theme] .sh-comment-text,
 html[data-bs-theme] .sh-chat-msg,
-html[data-bs-theme] .sh-msg-react-chip,
 html[data-bs-theme] .sh-msg-hover-actions .btn,
+html[data-bs-theme] .sh-active-now-pill,
+html[data-bs-theme] .sh-file-chip {
+  font-family: var(--us-font);
+}
+
+/* Surfaces whose whole content is emoji: the forced emoji
+   presentation is correct there and cannot touch a digit. */
+html[data-bs-theme] .sh-msg-react-chip,
 html[data-bs-theme] .sh-wa-emoji-item,
 html[data-bs-theme] .sh-wa-cat-btn,
-html[data-bs-theme] .sh-active-now-pill,
 html[data-bs-theme] .sh-reaction-emoji-chip,
 html[data-bs-theme] .sh-reaction-emoji-btn,
-html[data-bs-theme] .sh-file-chip,
 html[data-bs-theme] .us-emoji {
   font-family: var(--us-font);
   font-variant-emoji: emoji;
@@ -2866,7 +2886,6 @@ html[data-bs-theme] .sh-chat-composer-bar input,
 html[data-bs-theme] .sh-search-item,
 html[data-bs-theme] .sh-dropdown-scroll {
   font-family: var(--us-font);
-  font-variant-emoji: emoji;
 }
 
 /* --- 15.2 Menu glass: opaque enough to read over content ---
